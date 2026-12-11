@@ -1,11 +1,18 @@
 ---
 name: design
-description: "设计工作流：交付物是写入工作区的 HTML 设计稿、可交互原型或 HTML 演示稿时使用，覆盖输入理解、新建与改版、品牌配色、视觉探索与审查。不负责对话内的交互视图 / mockup / 变体对比（由宿主的对话内可视化能力处理，如果宿主提供的话），也不直接生成 .pptx 文件（需要 pptx 时使用宿主提供的演示文稿/PPTX 能力；如果宿主未提供，则交付 HTML 演示稿并明确说明未生成 pptx）。Design workflow for workspace deliverables: HTML design files, interactive prototypes and HTML slide decks, including UI/UX, color, brand and design review. Not for in-chat interactive views or mockups handled by the host's in-chat visualization capability, if the host provides one, and does not directly generate .pptx files (when a pptx is needed, use a host-provided presentation/PPTX capability; if the host provides none, deliver the HTML deck and say no pptx was produced)."
+description: "Use this skill when the deliverable is a standalone HTML design file written to the workspace: a landing page file, dashboard/prototype HTML, pricing page, form page, HTML slide deck, redesign of an existing HTML page, or design system tokens. 设计工作流：交付物是写入工作区的 HTML 设计稿、可交互原型或 HTML 演示稿时使用，覆盖新建与改版、品牌配色、视觉探索与审查。不负责对话内的交互视图/mockup/变体对比（由宿主对话内可视化能力处理，如宿主提供），也不直接生成 .pptx（需 pptx 时用宿主演示文稿/PPTX 能力；宿主未提供则交付 HTML 演示稿并说明未生成 pptx）。Not for in-chat views/mockups if host provides in-chat visualization, and does not directly generate .pptx (use host PPTX capability if provided, else deliver HTML deck and say so)."
 ---
 
 # Design
 
 Paths are relative to this skill's directory — the directory containing this SKILL.md. When a command names a path under `scripts/`, resolve it against this skill directory; for example, run `scripts/audit.mjs` inside this skill directory with the target HTML path as its argument.
+
+## When to use this skill
+
+- Use when creating a standalone HTML design file written to the workspace: a landing page file, dashboard/prototype HTML, pricing page, form page, or HTML slide deck.
+- Use when redesigning an existing HTML page or producing design system tokens for a workspace deliverable.
+- Load this skill before writing any of those files; do not proceed without its workflow and checks.
+- Not for in-chat views or mockups handled by the host's in-chat visualization, if the host provides one, and does not directly generate .pptx; use a host PPTX capability when provided, otherwise deliver the HTML deck and say no pptx was produced.
 
 ## Hard rules
 
