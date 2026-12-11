@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en" data-design>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nimbus pricing</title>
+<style>
+:root { --bg:#f6f7fb; --ink:#17203a; --accent:#5b5bd6; --card:#ffffff; --radius:16px; }
+body { margin:0; font-family: system-ui, sans-serif; background:var(--bg); color:var(--ink); }
+main { max-width:1024px; margin:0 auto; padding:2rem 1rem; }
+.grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; }
+.plan { background:var(--card); border-radius:var(--radius); padding:1.2rem; border:2px solid transparent; }
+.plan.featured { border-color:var(--accent); }
+.badge { background:var(--accent); color:#fff; padding:.2rem .6rem; border-radius:999px; font-size:.8rem; }
+.price { font-size:1.8rem; font-weight:800; }
+svg { width:24px; height:24px; stroke:var(--accent); }
+button { padding:.5rem 1rem; border-radius:999px; cursor:pointer; }
+</style>
+</head>
+<body>
+<main>
+<svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M6 18a4 4 0 1 1 .6-7.96A5.5 5.5 0 0 1 17.3 12 3.5 3.5 0 0 1 17 18z"/></svg>
+<h1>Nimbus pricing</h1>
+<p>Workspace analytics for distributed teams.</p>
+<label for="billing-toggle">Billing period</label>
+<button id="billing-toggle" type="button">Annual billing</button>
+<span id="billing-state">Monthly</span>
+<div class="grid">
+<section class="plan"><h2>Starter</h2><p class="price" data-monthly="19 EUR/mo" data-annual="190 EUR/yr">19 EUR/mo</p><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 13l4 4L19 7"/></svg><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 13l4 4L19 7"/></svg><p>Up to 5 seats.</p></section>
+<section class="plan featured"><span class="badge">Featured</span><h2>Growth</h2><p class="price" data-monthly="49 EUR/mo" data-annual="490 EUR/yr">49 EUR/mo</p><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 13l4 4L19 7"/></svg><p>Up to 50 seats.</p></section>
+<section class="plan"><h2>Enterprise</h2><p class="price" data-monthly="99 EUR/mo" data-annual="990 EUR/yr">99 EUR/mo</p><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 13l4 4L19 7"/></svg><p>Unlimited seats.</p></section>
+</div>
+</main>
+<script>
+(function(){
+  var annual=false;
+  var btn=document.getElementById('billing-toggle');
+  var state=document.getElementById('billing-state');
+  function render(){
+    document.querySelectorAll('.price').forEach(function(el){
+      el.textContent = annual ? el.getAttribute('data-annual') : el.getAttribute('data-monthly');
+    });
+    state.textContent = annual ? 'Annual' : 'Monthly';
+    btn.textContent = annual ? 'Monthly billing' : 'Annual billing';
+  }
+  btn.addEventListener('click', function(){ annual=!annual; render(); });
+  render();
+})();
+</script>
+</body>
+</html>

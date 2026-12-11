@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en" data-design>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clarity Ops</title>
+<style>
+:root { --bg:#101820; --ink:#e8f0f2; --accent:#35d0ba; --card:#1b2836; --radius:12px; }
+body { margin:0; font-family: system-ui, sans-serif; background:var(--bg); color:var(--ink); }
+main { max-width:1100px; margin:0 auto; padding:1.5rem 1rem; }
+.kpis { display:grid; grid-template-columns:repeat(4,1fr); gap:1rem; }
+.kpi { background:var(--card); border-radius:var(--radius); padding:1rem; }
+.kpi strong { font-size:1.6rem; display:block; }
+table { border-collapse:collapse; width:100%; margin-top:1rem; }
+th, td { border-bottom:1px solid #33475e; padding:.5rem; text-align:left; }
+select { padding:.4rem; }
+</style>
+</head>
+<body>
+<main>
+<h1>Clarity Ops</h1>
+<p>Operations overview. Demo values.</p>
+<div class="kpis">
+<div class="kpi"><span>Active users</span><strong>1,284</strong></div>
+<div class="kpi"><span>Revenue</span><strong>48,210 EUR</strong></div>
+<div class="kpi"><span>Open tickets</span><strong>37</strong></div>
+<div class="kpi"><span>Uptime</span><strong>99.95%</strong></div>
+</div>
+<h2>Weekly orders</h2>
+<svg viewBox="0 0 320 120" width="320" height="120" role="img" aria-label="Orders per day bar chart">
+<rect x="10" y="60" width="30" height="60" fill="#35d0ba"/>
+<rect x="55" y="40" width="30" height="80" fill="#35d0ba"/>
+<rect x="100" y="75" width="30" height="45" fill="#35d0ba"/>
+<rect x="145" y="25" width="30" height="95" fill="#35d0ba"/>
+<rect x="190" y="50" width="30" height="70" fill="#35d0ba"/>
+<rect x="235" y="85" width="30" height="35" fill="#35d0ba"/>
+</svg>
+<label for="status-filter">Status filter</label>
+<select id="status-filter">
+<option value="">All</option>
+<option value="paid">Paid</option>
+<option value="pending">Pending</option>
+<option value="shipped">Shipped</option>
+</select>
+<table id="orders">
+<thead><tr><th>Order</th><th>Customer</th><th>Total</th><th>Status</th></tr></thead>
+<tbody>
+<tr data-status="paid"><td>ORD-1042</td><td>Ana</td><td>120 EUR</td><td>paid</td></tr>
+<tr data-status="pending"><td>ORD-1043</td><td>Luis</td><td>86 EUR</td><td>pending</td></tr>
+<tr data-status="shipped"><td>ORD-1044</td><td>Mara</td><td>240 EUR</td><td>shipped</td></tr>
+<tr data-status="paid"><td>ORD-1045</td><td>Ivo</td><td>59 EUR</td><td>paid</td></tr>
+<tr data-status="pending"><td>ORD-1046</td><td>Sara</td><td>310 EUR</td><td>pending</td></tr>
+<tr data-status="shipped"><td>ORD-1047</td><td>Teo</td><td>145 EUR</td><td>shipped</td></tr>
+<tr data-status="paid"><td>ORD-1048</td><td>Nia</td><td>98 EUR</td><td>paid</td></tr>
+<tr data-status="pending"><td>ORD-1049</td><td>Oto</td><td>172 EUR</td><td>pending</td></tr>
+</tbody>
+</table>
+</main>
+<script>
+(function(){
+  var filter=document.getElementById('status-filter');
+  filter.addEventListener('change', function(){
+    var v=filter.value;
+    document.querySelectorAll('#orders tbody tr').forEach(function(row){
+      row.style.display = (!v || row.getAttribute('data-status')===v) ? '' : 'none';
+    });
+  });
+})();
+</script>
+</body>
+</html>

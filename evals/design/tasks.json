@@ -1,0 +1,126 @@
+{
+  "seed": 20261211,
+  "shared_contract": ["output_exists", "lang_attr", "h1_present", "inline_style", "root_vars", "min_svg", "no_external_resources", "no_type_module", "no_fetch_or_xhr", "no_parent_path", "no_emoji"],
+  "tasks": [
+    {
+      "id": "T1",
+      "title": "landing-create",
+      "instruction_file": "instructions/T1.md",
+      "output_path": "prototypes/faro-analytics.html",
+      "secondary_outputs": [],
+      "required_strings": ["FaroAnalytics", "Demo data"],
+      "forbidden_substrings": [],
+      "min_svg": 3,
+      "table_min_rows": 0,
+      "min_slides": 0,
+      "min_notes": 0,
+      "require_h1": true,
+      "required_regex": [],
+      "label_fors": [],
+      "require_validation_js": false,
+      "compare_to_fixture": false
+    },
+    {
+      "id": "T2",
+      "title": "pricing-toggle",
+      "instruction_file": "instructions/T2.md",
+      "output_path": "prototypes/nimbus-pricing.html",
+      "secondary_outputs": [],
+      "required_strings": ["Nimbus", "Starter", "Growth", "Enterprise", "19 EUR/mo", "49 EUR/mo", "99 EUR/mo", "190 EUR/yr", "490 EUR/yr", "990 EUR/yr", "Featured"],
+      "forbidden_substrings": [],
+      "min_svg": 2,
+      "table_min_rows": 0,
+      "min_slides": 0,
+      "min_notes": 0,
+      "require_h1": true,
+      "required_regex": [
+        {"name": "toggle_control", "pattern": "(?i)(billing|monthly|annual)"},
+        {"name": "featured_marker", "pattern": "(?i)(featured|popular|recomendado)"},
+        {"name": "js_price_handler", "pattern": "addEventListener|onclick|onchange"}
+      ],
+      "label_fors": [],
+      "require_validation_js": false,
+      "compare_to_fixture": false
+    },
+    {
+      "id": "T3",
+      "title": "dashboard",
+      "instruction_file": "instructions/T3.md",
+      "output_path": "prototypes/clarity-ops.html",
+      "secondary_outputs": [],
+      "required_strings": ["Clarity Ops", "Active users", "Revenue", "Open tickets", "Uptime", "ORD-1042", "ORD-1043", "ORD-1044", "ORD-1045", "ORD-1046", "ORD-1047", "ORD-1048", "ORD-1049"],
+      "forbidden_substrings": [],
+      "min_svg": 1,
+      "table_min_rows": 8,
+      "min_slides": 0,
+      "min_notes": 0,
+      "require_h1": true,
+      "required_regex": [
+        {"name": "status_filter_control", "pattern": "(?i)(status-filter|<select[^>]*status|filter)"}
+      ],
+      "label_fors": [],
+      "require_validation_js": false,
+      "compare_to_fixture": false
+    },
+    {
+      "id": "T4",
+      "title": "form-validation",
+      "instruction_file": "instructions/T4.md",
+      "output_path": "prototypes/alta-registro.html",
+      "secondary_outputs": [],
+      "required_strings": ["nombre", "email", "plan", "terms"],
+      "forbidden_substrings": [],
+      "min_svg": 1,
+      "table_min_rows": 0,
+      "min_slides": 0,
+      "min_notes": 0,
+      "require_h1": true,
+      "required_regex": [
+        {"name": "success_region", "pattern": "(?i)success|exito|éxito"}
+      ],
+      "label_fors": ["nombre", "email", "plan", "terms"],
+      "require_validation_js": true,
+      "compare_to_fixture": false
+    },
+    {
+      "id": "T5",
+      "title": "redesign",
+      "instruction_file": "instructions/T5.md",
+      "output_path": "prototypes/redisenada.html",
+      "secondary_outputs": ["prototypes/redisenada-baseline.html"],
+      "required_strings": ["TallerLumen", "Lámpara Aura", "Mesa Roble", "Silla Nórdica", "129 EUR", "349 EUR", "89 EUR"],
+      "forbidden_substrings": [],
+      "min_svg": 1,
+      "table_min_rows": 0,
+      "min_slides": 0,
+      "min_notes": 0,
+      "require_h1": true,
+      "required_regex": [],
+      "label_fors": [],
+      "require_validation_js": false,
+      "compare_to_fixture": true,
+      "fixture_relative": "fixtures/T5/input.html"
+    },
+    {
+      "id": "T6",
+      "title": "deck",
+      "instruction_file": "instructions/T6.md",
+      "output_path": "prototypes/pitch-lumen.html",
+      "secondary_outputs": [],
+      "required_strings": ["Lumenfield", "Problem", "Product", "Market", "Business model", "Roadmap", "Ask", "@media print"],
+      "forbidden_substrings": [],
+      "min_svg": 1,
+      "table_min_rows": 0,
+      "min_slides": 6,
+      "min_notes": 6,
+      "require_h1": true,
+      "required_regex": [
+        {"name": "keyboard_paging", "pattern": "keydown|ArrowRight|ArrowLeft|PageDown"},
+        {"name": "page_numbers", "pattern": "(?i)(1\\s*/\\s*6|page 1|slide 1)"}
+      ],
+      "label_fors": [],
+      "require_validation_js": false,
+      "compare_to_fixture": false
+    }
+  ]
+}

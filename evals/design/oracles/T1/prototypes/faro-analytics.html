@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en" data-design>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FaroAnalytics</title>
+<style>
+:root { --bg:#0b2239; --ink:#eaf4ff; --accent:#ffb703; --muted:#9fc3e8; --radius:14px; }
+body { margin:0; font-family: system-ui, sans-serif; background:var(--bg); color:var(--ink); }
+header, section { max-width:960px; margin:0 auto; padding:2rem 1rem; }
+h1 { font-size:2.6rem; }
+.cta { display:inline-block; background:var(--accent); color:#14213d; padding:.8rem 1.4rem; border-radius:var(--radius); font-weight:700; text-decoration:none; }
+.grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; }
+.card { border:1px solid var(--muted); border-radius:var(--radius); padding:1rem; }
+svg { width:28px; height:28px; stroke:var(--accent); }
+small { color:var(--muted); }
+</style>
+</head>
+<body>
+<header>
+<svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 3v18M5 8l-2 13M19 8l2 13M8 21h8"/></svg>
+<h1>FaroAnalytics — see the shoals before you ship</h1>
+<p>Product analytics for small e-commerce teams, lit like a lighthouse path.</p>
+<a class="cta" href="#precios">Start free</a>
+<p><small>Demo data: figures on this page are invented for a fictional product.</small></p>
+</header>
+<section>
+<h2>Features</h2>
+<div class="grid">
+<div class="card"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M3 17l6-6 4 4 8-8"/></svg><h3>Funnel beacons</h3><p>See where baskets leak, step by step.</p></div>
+<div class="card"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg><h3>Weekly tide reports</h3><p>A Monday digest in plain language.</p></div>
+<div class="card"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="4" y="4" width="16" height="16"/></svg><h3>Segment lanterns</h3><p>Slice by channel, cohort or cart size.</p></div>
+</div>
+</section>
+<section id="precios">
+<h2>Pricing</h2>
+<div class="grid">
+<div class="card"><h3>Starter</h3><p>9 EUR/mo</p></div>
+<div class="card"><h3>Growth</h3><p>29 EUR/mo</p></div>
+<div class="card"><h3>Harbour</h3><p>79 EUR/mo</p></div>
+</div>
+<p><small>Demo data.</small></p>
+</section>
+<section>
+<h2>FAQ</h2>
+<h3>How long does setup take?</h3><p>One script tag; Demo data says most teams see events within a day.</p>
+<h3>Is my store data private?</h3><p>Aggregates only, hosted in the EU.</p>
+<h3>Can I cancel anytime?</h3><p>Yes, monthly plans cancel in two clicks.</p>
+</section>
+</body>
+</html>

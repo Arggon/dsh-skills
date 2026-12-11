@@ -42,10 +42,18 @@ convention later, adapt the frontmatter here rather than forking content.
 scripts/run-evals.sh design
 ```
 
-The runner is currently a stub (see `scripts/run-evals.sh`); the eval
-suites are built in a later wave. Each trial runs an isolated workspace,
+The design suite lives in evals/design (tasks, instructions, deterministic
+grader, oracles, runner, aggregator). Each trial runs an isolated workspace,
 once without the skill (baseline) and once with it, so the delta is the
-skill's contribution, not the model's.
+skill's contribution, not the model's. The runner parses each transcript for
+an actual skill invocation and records it; an untriggered with-skill trial is
+retried once, then counted as a trigger failure. Smoke test:
+
+    scripts/run-evals.sh design --tasks T2 --trials 1 --jobs 2 --run-id smoke1
+
+Full suite: scripts/run-evals.sh design (6 tasks x 3 trials x 2 arms).
+Options: --arm both|with_skill|without_skill, --skill-dir PATH,
+--tasks T1,T2, --trials N, --jobs N, --run-id ID. See evals/design/README.md.
 
 **Convergence rule:** stop optimizing a skill when iteration-to-iteration
 change is < 1 percentage point after at least 2 iterations. Two flat
