@@ -1,0 +1,15 @@
+# Trial outputs: large, regenerable, machine-specific. Eval suites and
+# summaries live directly under evals/<name>/ and stay tracked.
+evals/*/results/
+evals/*/trials/
+.tmp/
+*.tmp/
+
+__pycache__/
+*.py[cod]
+node_modules/
+
+.DS_Store
+.env
+.env.*
+!.env.example

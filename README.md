@@ -1,0 +1,98 @@
+# dsh-skills
+
+Skills for deepseek-harness: generate, port, update, and optimize agent
+skills, and measure whether a change actually helps before keeping it.
+
+## Layout
+
+```text
+skills/<name>/       one skill per directory (SKILL.md + references/, scripts/, resources)
+evals/<name>/        eval suite for a skill: tasks, graders, summaries
+scripts/             repo-level runners (run-evals.sh)
+```
+
+## Skill format (assumption)
+
+Skills use the standard, host-neutral `SKILL.md` with `name` +
+`description` YAML frontmatter — the same shape as the local
+`~/.agents/skills` convention. This was adopted as the reversible default
+for deepseek-harness conventions; if deepseek-harness declares a different
+convention later, adapt the frontmatter here rather than forking content.
+
+## Adding or porting a skill
+
+1. Copy the source skill into `skills/<name>/`. Never edit a source cache
+   or upstream checkout in place — this repo holds the port.
+2. Make it host-neutral: no absolute home paths, no host-plugin names baked
+   into routing, no host-specific tool contracts presented as required,
+   no placeholder literals for the skill directory. Resolve script paths
+   relative to the directory containing `SKILL.md`.
+3. Degrade host-specific capabilities honestly: use the host's tool if it
+   provides one, otherwise say it is unavailable and fall back (for
+   images: the user's own image or drawn SVG, marked as a stand-in;
+   never pass a fallback off as the generated thing).
+4. Preserve licences and notices shipped with the source. Record porting
+   decisions (exclusions, renamed markers, degraded contracts) below or in
+   the skill's own notice files.
+5. Add `evals/<name>/` and commit in small, verifiable steps.
+
+## Running evals
+
+```bash
+scripts/run-evals.sh design
+```
+
+The runner is currently a stub (see `scripts/run-evals.sh`); the eval
+suites are built in a later wave. Each trial runs an isolated workspace,
+once without the skill (baseline) and once with it, so the delta is the
+skill's contribution, not the model's.
+
+**Convergence rule:** stop optimizing a skill when iteration-to-iteration
+change is < 1 percentage point after at least 2 iterations. Two flat
+iterations in a row means further edits are noise, not signal.
+
+Trial outputs under `evals/<name>/results/` are git-ignored (they are
+large, regenerable, and machine-specific), while eval suites and their
+summary files at `evals/<name>/` level are kept — the suite is the
+reusable asset, the raw trial transcripts are not.
+
+## Skills
+
+### design (v0 port)
+
+Ported from the ZCode official `design` plugin, version 0.8.0, as cached
+under `~/.zcode/cli/plugins/cache/zcode-plugins-official/design/0.8.0/skills/design`
+at port time. Upstream attribution and third-party licences for the
+bundled resources are retained in
+`skills/design/design-resources/NOTICE.md` and
+`skills/design/design-resources/LICENSE.md` (Apache-2.0) and the
+per-directory licences beside them. The repo-level `LICENSE` (MIT,
+Copyright (c) 2026 Arggon) covers this repo's own scaffolding; it does
+not replace those upstream notices, which travel with the files.
+
+Porting decisions for v0:
+
+- Excluded skeletons were **not copied**: `live-artifact`,
+  `live-dashboard`, `hyperframes`, `video-shortform`. They need host
+  runtimes this port does not assume; re-add them deliberately, with
+  their runtime requirements stated, if a target host provides them.
+- Delivered-design marker renamed from the source host's attribute to
+  `data-design` on `<html>`.
+- Plugin routing rewritten host-neutrally: in-chat views are the host's
+  job if it offers them, and this skill never generates `.pptx` directly
+  (use a host presentation capability if present, else deliver the HTML
+  deck and say no pptx was produced).
+- Image generation degraded to "the host's image tool, if any": if none
+  is available, say so and fall back to the user's image or SVG stand-ins,
+  preserving the original honesty rules.
+- `BRAND-DISCLAIMER.md` count corrected from 149 to the 23 design systems
+  actually shipped in this port.
+- Everything else — triggers, CREATE/REDESIGN/interact routing, hard
+  rules, quality bar, and output contracts (standalone `file://` HTML,
+  inline CSS and classic script) — is preserved from 0.8.0.
+
+## Licence
+
+MIT for this repository's own material; see `LICENSE`. Upstream and
+third-party material inside `skills/` keeps its original licences and
+notices, shipped beside it.
