@@ -313,5 +313,74 @@
   "evals/design/results/iter2D/results.jsonl",
   "evals/design/results/iter2D/summary.json"
  ],
+ "final_fresh_verification": {
+  "run": "evals/design/results/finalverify",
+  "source_results_jsonl": "evals/design/results/finalverify/results.jsonl",
+  "canonical_head_at_run": "0219d1d",
+  "docs_commit_since_run": "ed603bf",
+  "aggregate_fix_commit": "819df3a",
+  "n_total": 36,
+  "variant_tree_hash": "a78ffdfaaf4f",
+  "baseline": {
+   "n": 18,
+   "artifact_passes": 7,
+   "artifact_rate": 0.3889,
+   "triggered_n": 0,
+   "end_to_end_n": 7,
+   "static_passes": 18,
+   "wilson95_artifact": [0.203, 0.6138],
+   "sem_artifact_binary": 0.1182,
+   "mean_time_s": 57.1,
+   "per_task_artifact_passes": {"T1": 0, "T2": 2, "T3": 0, "T4": 3, "T5": 2, "T6": 0}
+  },
+  "with_skill_canonical": {
+   "n": 18,
+   "artifact_passes": 16,
+   "artifact_rate": 0.8889,
+   "triggered_n": 15,
+   "end_to_end_n": 15,
+   "static_passes": 18,
+   "wilson95_artifact": [0.672, 0.969],
+   "sem_artifact_binary": 0.0762,
+   "mean_time_s": 153.8,
+   "per_task_artifact_passes": {"T1": 2, "T2": 3, "T3": 2, "T4": 3, "T5": 3, "T6": 3},
+   "notable_trials": ["T1-t1 artifact fail, untriggered", "T3-t3 artifact fail, untriggered", "T4-t2 artifact pass, untriggered (e2e fail)"],
+   "triggered_artifact_passes": "15/15 triggered trials artifact-pass; untriggered with-skill trials 1/3 artifact-pass"
+  },
+  "delta_pp": 50.0,
+  "normalized_gain": 0.8182,
+  "bootstrap_delta_ci95": [0.2222, 0.7222],
+  "bootstrap_delta_ci95_pp": [22.22, 72.22],
+  "bootstrap_seed": 20261211,
+  "bootstrap_reps": 10000,
+  "bootstrap_unit": "tasks",
+  "comparison_to_prior": {
+   "iter1A": "18/18 artifact, 18/18 triggered, Wilson [0.8241, 1.0]; fresh with-skill Wilson [0.672, 0.969] overlaps",
+   "baseline_v2_regrade": "5/18 artifact, Wilson [0.125, 0.5087]; fresh baseline Wilson [0.203, 0.6138] overlaps",
+   "note": "model sampling is not seed-controlled; discrepancy is consistent with run-to-run trigger/sampling variance (inferred), both fresh with-skill artifact failures are untriggered trials (measured)"
+  },
+  "pooled_derived": {
+   "provenance": "arithmetic over distinct trials verified from disk: baseline = v2 regrade 5/18 (results-summary-v2.json per-task sum) + fresh 7/18; with-skill = iter1A 18/18 + fresh 16/18; mixed provenance, not a new run",
+   "baseline_n": 36,
+   "baseline_artifact_passes": 12,
+   "baseline_artifact_rate": 0.3333,
+   "baseline_wilson95_artifact": [0.2021, 0.4967],
+   "with_skill_n": 36,
+   "with_skill_artifact_passes": 34,
+   "with_skill_artifact_rate": 0.9444,
+   "with_skill_wilson95_artifact": [0.8186, 0.9846],
+   "delta_pp": 61.11,
+   "normalized_gain": 0.9167
+  },
+  "aggregate_bug": {
+   "mechanism": "pre-fix aggregate.py computed micro/macro/SEM/task means, delta_pp, normalized_gain and bootstrap from pass_rate (static fraction, 1.0 on all finalverify trials); Wilson/passes were already artifact pass-based",
+   "before_finalverify": "delta_pp=0.0 normalized_gain=None bootstrap95=[0.0, 0.0] sem=0.0 (micro/macro 1.0 both arms beside artifact 0.3889/0.8889)",
+   "fix_commit": "819df3a",
+   "after_finalverify": "delta_pp=50.0 normalized_gain=0.8182 bootstrap95=[0.2222, 0.7222], sem 0.1182/0.0762",
+   "old_rows_caveat": "v1 rows without pass_v2 fall back to v1 pass in the fixed aggregator (baseline 18/18 static binary); they do not reproduce the v2 regrade 5/18 from results.jsonl alone",
+   "stored_summary_note": "per-run summary.json files predate the fix and still show pass_rate-based values; committed summary Wilson/SEM values were verified against binary artifact counts (all six conditions match) and are unchanged"
+  },
+  "conclusion": "unchanged: final >> baseline in the fresh run; convergence was an iter2 point estimate at the 100% ceiling, and the fresh run shows residual trigger variance for canonical A across its two runs (triggered 83.3% fresh vs 100% iter1A) -- do not overclaim at n=18/arm"
+ },
  "note": "results/ trees are git-ignored (large, regenerable, machine-specific); this file is the committed machine-readable lever output. Regenerate/verify by recomputing from the on-disk results listed above (Wilson z=1.96 per arm from binary artifact passes; SEM per uncertainty note)."
 }

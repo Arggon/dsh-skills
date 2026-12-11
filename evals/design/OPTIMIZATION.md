@@ -211,6 +211,106 @@ of 0.8241 is the honest statement of what 18/18 at n=18 proves.
   iter1/iter2 numbers are v2-native runner runs. Both go through
   the same v2 grader definition above.
 
+## Final fresh verification (post-iteration)
+
+Measured: a fresh both-arm run after the iteration loop,
+`results/finalverify/results.jsonl` (36 rows; canonical HEAD at run
+`0219d1d`, docs commit `ed603bf` since). With-skill variant tree
+hash `a78ffdfaaf4f` (canonical A), baseline `baseline-none`. This
+run postdates the convergence decision above and does not change
+it (see Conclusion below).
+
+| arm (fresh) | T1 | T2 | T3 | T4 | T5 | T6 | artifact | triggered | e2e | Wilson 95% | SEM (binary) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| baseline | 0/3 | 2/3 | 0/3 | 3/3 | 2/3 | 0/3 | 7/18 (38.9%) | 0/18 | 7/18 | [0.203, 0.6138] | 0.1182 |
+| with-skill (canonical A) | 2/3 | 3/3 | 2/3 | 3/3 | 3/3 | 3/3 | 16/18 (88.9%) | 15/18 (83.3%) | 15/18 | [0.672, 0.969] | 0.0762 |
+
+Static pass was 18/18 in both arms and the probe passed 12/12
+applicable in both arms, so the audit gate again discriminated
+(measured). Mean trial time: baseline 57.1 s, with-skill 153.8 s
+(measured). With-skill failures (measured): T1-t1 and T3-t3 are
+artifact failures on untriggered trials (trigger failed after
+retry); T4-t2 is an artifact pass on an untriggered trial, so
+it counts for artifact but not e2e. Equivalently, triggered
+with-skill trials were 15/15 artifact-pass and untriggered
+with-skill trials 1/3.
+
+Derived (measured arithmetic, via the fixed `aggregate.py`):
+delta **+50.0 pp**, normalized gain **0.8182**, task-bootstrap
+95% CI **[22.22, 72.22] pp** (seed 20261211, 10000 reps, tasks
+resampled; raw [0.2222, 0.7222]).
+
+### Discrepancy vs prior runs
+
+- Canonical A was 18/18 artifact and 18/18 triggered in iter1A;
+  the fresh run is 16/18 and 15/18. Both fresh artifact failures
+  are untriggered trials (above).
+- Baseline v2 regrade was 5/18 (27.8%); fresh baseline is 7/18
+  (38.9%).
+- Wilson intervals overlap in both comparisons: with-skill
+  fresh [0.672, 0.969] vs iter1A [0.8241, 1.0]; baseline fresh
+  [0.203, 0.6138] vs regrade [0.125, 0.5087] (measured). The
+  fresh arms separate from each other ([0.203, 0.6138] vs
+  [0.672, 0.969]).
+- Model sampling is not seed-controlled (`opencode run` exposes
+  no seed flag; 20261211 is recorded for analysis only), so
+  run-to-run trigger/sampling variance is expected (inferred).
+  The two fresh artifact failures being untriggered is
+  consistent with trigger stochasticity rather than a
+  triggered-trial quality regression (inferred from the
+  measured 15/15 triggered artifact passes above).
+
+Pooled arithmetic over distinct trials (derived; mixed
+provenance, verified from disk): baseline regrade 5/18
+(`results-summary-v2.json` per-task sum) + fresh 7/18 = **12/36
+(33.3%)**, Wilson [0.2021, 0.4967]; canonical with-skill iter1A
+18/18 + fresh 16/18 = **34/36 (94.4%)**, Wilson [0.8186, 0.9846];
+pooled delta **+61.11 pp**, normalized gain 0.9167. Pooling mixes
+a regrade with v2-native runs; it is arithmetic over the listed
+trials, not a new run.
+
+### Aggregate bug found and fixed
+
+Pre-fix `aggregate.py` computed micro/macro/SEM, per-task means,
+`delta_pp`, `normalized_gain` and the bootstrap from `pass_rate`
+-- the static-contract fraction, 1.0 on every finalverify trial --
+while Wilson/passes were already counted from `pass`. On
+finalverify it printed `delta_pp=0.0 normalized_gain=None
+bootstrap95=[0.0, 0.0]` with `sem=0.0` and micro/macro 1.0 in both
+arms next to artifact 0.3889/0.8889 (measured, reproduced before
+the fix). Fix commit `819df3a` ("fix: compute eval aggregate
+delta on artifact pass"): primary metrics now use the binary
+artifact pass (explicit `artifact_pass`, then `pass_v2`, then
+`pass`, which equals `pass_v2` in v2-native rows); `pass_rate` is
+reported separately as `static_micro`/`static_macro`/`static_sem`
+/`static_task_means` and `static_delta_pp`. Wilson unchanged.
+Post-fix finalverify output (measured): `delta_pp=50.0
+normalized_gain=0.8182 bootstrap95=[0.2222, 0.7222]`, SEM
+0.1182/0.0762, matching the independent recomputation above.
+
+Caveats: (1) stored per-run `summary.json` files predate the fix
+and still show pass_rate-based micro/macro/SEM/delta for their
+runs (regenerate with the fixed aggregator; results trees are
+git-ignored). (2) Old v1 rows (`base1`, `skillv0`) have no
+`pass_v2`, so the aggregator falls back to v1 `pass` for them
+(baseline 18/18 static binary) -- that does **not** reproduce
+the v2 regrade baseline 5/18 from `results.jsonl` alone; the
+regrade source remains `results-summary-v2.json`. (3) The
+committed `results-summary-final.json` / `results-summary-v2.json`
+Wilson/SEM values were recomputed from the artifact indicator
+and verified against the binary counts for all six conditions
+(measured check, all match); unchanged by the fix.
+
+### Conclusion (unchanged, not overclaimed)
+
+Final >> baseline holds in the fresh run (+50.0 pp, bootstrap CI
+excludes 0, Wilson intervals disjoint). Convergence was an
+iter2 point estimate at the 100% ceiling; the fresh run shows
+residual trigger variance for canonical A across its two runs:
+triggered 15/18 (83.3%) fresh vs 18/18 (100%) iter1A, artifact
+16/18 vs 18/18. Canonical remains A; no new promotion decision
+follows from one fresh run at n=18/arm.
+
 ## Sources
 
 - `evals/design/results-summary-v2.json` — v2 regrade of base1+skillv0.
@@ -218,5 +318,11 @@ of 0.8241 is the honest statement of what 18/18 at n=18 proves.
   and `summary.json` — per-trial rows (git-ignored; regenerable).
 - `evals/design/results-summary-final.json` — committed
   machine-readable summary of all conditions, including the
-  recomputed Wilson/SEM values above.
+  recomputed Wilson/SEM values above and the
+  `final_fresh_verification` record.
+- `evals/design/results/finalverify/results.jsonl` — fresh
+  post-iteration both-arm run behind the final-verification
+  section (git-ignored tree; numbers also in
+  `results-summary-final.json`).
 - `git show 0219d1d` — Variant A promotion diff.
+- `git show 819df3a` — aggregate.py artifact-pass fix.
