@@ -1,0 +1,317 @@
+{
+ "schema": "design-eval-final-summary/1",
+ "primary_metric": {
+  "name": "v2 artifact pass rate",
+  "definition": "static pass AND rendered audit must-fix total == 0 AND interaction probe pass (probe applicable on T2/T3/T4/T6; T1/T5 audit/static only), intention-to-treat over assigned trials; triggered rate and end-to-end rate reported separately, trigger failure never folded into artifact pass",
+  "audit_widths": "1440,390 for pages; T6 deck native 1920 via audit default",
+  "no_llm_judge": true,
+  "graders_deterministic": [
+   "static contract (grade.py)",
+   "rendered audit (skills/design/scripts/audit.mjs via grade.py --v2)",
+   "interaction probe (probe.mjs, headless Chromium)"
+  ]
+ },
+ "protocol": {
+  "tasks": "T1-T6 (6 tasks) x 3 trials = 18 per arm/condition",
+  "n_per_arm": 18,
+  "paired": "same tasks, same model settings, same opencode trial harness across arms/iterations",
+  "seed_recorded": 20261211,
+  "model_sampling_seed_controlled": false,
+  "seed_note": "seed recorded per row for analysis reproducibility (bootstrap/task sampling); opencode run exposes no seed flag, so model sampling itself is not seed-controlled",
+  "isolation": "isolated workspace per trial under /tmp/opencode/eval-trials/<run-id>/; with-skill copy at .agents/skills/design; oracles never shown to the model"
+ },
+ "premise_v1": {
+  "source": "evals/design/results/base1/results.jsonl, evals/design/results/skillv0/results.jsonl, evals/design/results-summary-v2.json:premise_v1",
+  "baseline_static_binary": "18/18",
+  "with_skill_v0_static_artifact": "17/18",
+  "with_skill_v0_binary_incl_trigger_fail_forced_pass_false": "14/18",
+  "with_skill_v0_runner_micro_pass_rate": 0.9933,
+  "conclusion": "v1 static grader was at ceiling in the baseline arm and could not discriminate skill value; premise test was the v2 regrade of the same 36 artifacts with no new trials"
+ },
+ "uncertainty": {
+  "wilson95": "Wilson score interval, z=1.96, computed per arm from binary artifact passes (aggregate.py wilson() formula applied to the v2 artifact indicator)",
+  "sem_artifact_binary": "aggregate.py sem() (sample SD / sqrt(n)) applied to the 0/1 artifact indicator, not to v1 pass_rate fractions; SEM is 0.0 in-sample at 100% by construction and must not be read as zero uncertainty (see Wilson)",
+  "warning": "summary.json files under results/<run>/ store v1 pass/pass_rate-based intervals (e.g. base1 Wilson [0.8241,1.0] is its v1 18/18, skillv0 SEM 0.0067 is pass_rate-based); do not copy those for v2-regraded arms. Values here were recomputed from disk (see evals/design/OPTIMIZATION.md)."
+ },
+ "conditions": [
+  {
+   "condition_id": "baseline-v2",
+   "label": "baseline (no skill), v1 run regraded under v2",
+   "iteration": 0,
+   "hypothesis": "Control: no skill loaded.",
+   "based_on": null,
+   "n": 18,
+   "artifact_passes": 5,
+   "artifact_rate": 0.2778,
+   "triggered_n": 0,
+   "triggered_rate": 0.0,
+   "end_to_end_n": 5,
+   "end_to_end_rate": 0.2778,
+   "static_passes": 18,
+   "audit_passes": 5,
+   "probe_applicable_n": 12,
+   "probe_pass_applicable_n": 12,
+   "wilson95_artifact": [
+    0.125,
+    0.5087
+   ],
+   "sem_artifact_binary": 0.1086,
+   "mean_time_s": 61.2,
+   "variant_tree_hash": "baseline-none",
+   "delta_vs_baseline_pp": null,
+   "delta_vs_previous_best_pp": null,
+   "previous_best_condition_id": null,
+   "decision": "control (not a promotion candidate)",
+   "source_results": {
+    "results_summary_v2": "evals/design/results-summary-v2.json",
+    "results_jsonl": "evals/design/results/base1/results.jsonl",
+    "summary_json": "evals/design/results/base1/summary.json"
+   }
+  },
+  {
+   "condition_id": "skillv0",
+   "label": "with-skill v0 (ported design skill, pre-optimization), v1 run regraded under v2",
+   "iteration": 0,
+   "hypothesis": "Ported design skill as-is.",
+   "based_on": null,
+   "n": 18,
+   "artifact_passes": 15,
+   "artifact_rate": 0.8333,
+   "triggered_n": 14,
+   "triggered_rate": 0.7778,
+   "end_to_end_n": 14,
+   "end_to_end_rate": 0.7778,
+   "static_passes": 17,
+   "audit_passes": 15,
+   "probe_applicable_n": 12,
+   "probe_pass_applicable_n": 12,
+   "wilson95_artifact": [
+    0.6078,
+    0.9416
+   ],
+   "sem_artifact_binary": 0.0904,
+   "mean_time_s": 178.6,
+   "variant_tree_hash": "0f80b0326e0b",
+   "delta_vs_baseline_pp": 55.6,
+   "delta_vs_previous_best_pp": null,
+   "previous_best_condition_id": null,
+   "decision": "previous best before iteration 1",
+   "source_results": {
+    "results_summary_v2": "evals/design/results-summary-v2.json",
+    "results_jsonl": "evals/design/results/skillv0/results.jsonl",
+    "summary_json": "evals/design/results/skillv0/summary.json"
+   }
+  },
+  {
+   "condition_id": "iter1A",
+   "label": "Variant A",
+   "iteration": 1,
+   "hypothesis": "Frontmatter trigger rewrite plus a When-to-use body section.",
+   "based_on": "skillv0",
+   "n": 18,
+   "artifact_passes": 18,
+   "artifact_rate": 1.0,
+   "triggered_n": 18,
+   "triggered_rate": 1.0,
+   "end_to_end_n": 18,
+   "end_to_end_rate": 1.0,
+   "static_passes": 18,
+   "audit_passes": 18,
+   "probe_applicable_n": 12,
+   "probe_pass_applicable_n": 12,
+   "wilson95_artifact": [
+    0.8241,
+    1.0
+   ],
+   "sem_artifact_binary": 0.0,
+   "mean_time_s": 181.8,
+   "variant_tree_hash": "a78ffdfaaf4f",
+   "delta_vs_baseline_pp": 72.2,
+   "delta_vs_previous_best_pp": 16.7,
+   "previous_best_condition_id": "skillv0",
+   "decision": "PROMOTED (commit 0219d1d)",
+   "source_results": {
+    "results_jsonl": "evals/design/results/iter1A/results.jsonl",
+    "summary_json": "evals/design/results/iter1A/summary.json"
+   }
+  },
+  {
+   "condition_id": "iter1B",
+   "label": "Variant B",
+   "iteration": 1,
+   "hypothesis": "Body-only mandatory workflow; frontmatter unchanged.",
+   "based_on": "skillv0",
+   "n": 18,
+   "artifact_passes": 14,
+   "artifact_rate": 0.7778,
+   "triggered_n": 15,
+   "triggered_rate": 0.8333,
+   "end_to_end_n": 14,
+   "end_to_end_rate": 0.7778,
+   "static_passes": 17,
+   "audit_passes": 15,
+   "probe_applicable_n": 12,
+   "probe_pass_applicable_n": 12,
+   "wilson95_artifact": [
+    0.5478,
+    0.91
+   ],
+   "sem_artifact_binary": 0.1008,
+   "mean_time_s": 135.9,
+   "variant_tree_hash": "50add107a30c",
+   "delta_vs_baseline_pp": 50.0,
+   "delta_vs_previous_best_pp": -5.6,
+   "previous_best_condition_id": "skillv0",
+   "decision": "not promoted",
+   "source_results": {
+    "results_jsonl": "evals/design/results/iter1B/results.jsonl",
+    "summary_json": "evals/design/results/iter1B/summary.json"
+   }
+  },
+  {
+   "condition_id": "iter2C",
+   "label": "Variant C",
+   "iteration": 2,
+   "hypothesis": "Variant A plus a Delivery gate checklist.",
+   "based_on": "iter1A",
+   "n": 18,
+   "artifact_passes": 18,
+   "artifact_rate": 1.0,
+   "triggered_n": 18,
+   "triggered_rate": 1.0,
+   "end_to_end_n": 18,
+   "end_to_end_rate": 1.0,
+   "static_passes": 18,
+   "audit_passes": 18,
+   "probe_applicable_n": 12,
+   "probe_pass_applicable_n": 12,
+   "wilson95_artifact": [
+    0.8241,
+    1.0
+   ],
+   "sem_artifact_binary": 0.0,
+   "mean_time_s": 212.2,
+   "variant_tree_hash": "cef7ec003e95",
+   "delta_vs_baseline_pp": 72.2,
+   "delta_vs_previous_best_pp": 0.0,
+   "previous_best_condition_id": "iter1A",
+   "decision": "not promoted (tie at 100%)",
+   "source_results": {
+    "results_jsonl": "evals/design/results/iter2C/results.jsonl",
+    "summary_json": "evals/design/results/iter2C/summary.json"
+   }
+  },
+  {
+   "condition_id": "iter2D",
+   "label": "Variant D",
+   "iteration": 2,
+   "hypothesis": "Variant A frontmatter only; body section trimmed.",
+   "based_on": "iter1A",
+   "n": 18,
+   "artifact_passes": 18,
+   "artifact_rate": 1.0,
+   "triggered_n": 18,
+   "triggered_rate": 1.0,
+   "end_to_end_n": 18,
+   "end_to_end_rate": 1.0,
+   "static_passes": 18,
+   "audit_passes": 18,
+   "probe_applicable_n": 12,
+   "probe_pass_applicable_n": 12,
+   "wilson95_artifact": [
+    0.8241,
+    1.0
+   ],
+   "sem_artifact_binary": 0.0,
+   "mean_time_s": 212.5,
+   "variant_tree_hash": "9e8454f94808",
+   "delta_vs_baseline_pp": 72.2,
+   "delta_vs_previous_best_pp": 0.0,
+   "previous_best_condition_id": "iter1A",
+   "decision": "not promoted (tie at 100%)",
+   "source_results": {
+    "results_jsonl": "evals/design/results/iter2D/results.jsonl",
+    "summary_json": "evals/design/results/iter2D/summary.json"
+   }
+  }
+ ],
+ "canonical": {
+  "condition_id": "iter1A",
+  "label": "Variant A, promoted",
+  "commit": "0219d1d (feat: sharpen design skill trigger description)",
+  "skill_md_sha256": "877b2f5c38fefd44ec3a9a4d5db63a267862f52485dbde299558111026c38bcf",
+  "skill_tree_hash_short": "a78ffdfaaf4f",
+  "skill_tree_hash_note": "runner.tree_hash(skills/design) recomputed from the current tree equals iter1A variant a78ffdfaaf4f; SKILL.md sha256 measured with sha256sum at HEAD 0219d1d",
+  "metrics_alias_of": "iter1A",
+  "n": 18,
+  "artifact_passes": 18,
+  "artifact_rate": 1.0,
+  "triggered_n": 18,
+  "triggered_rate": 1.0,
+  "end_to_end_n": 18,
+  "end_to_end_rate": 1.0,
+  "wilson95_artifact": [
+   0.8241,
+   1.0
+  ],
+  "sem_artifact_binary": 0.0,
+  "mean_time_s": 181.8
+ },
+ "convergence": {
+  "rule": "stop when iteration-to-iteration change is < 1 percentage point after at least 2 iterations, with at least 2 variants per iteration",
+  "threshold_pp": 1.0,
+  "iterations_evaluated": 2,
+  "variants_per_iteration": {
+   "iter1": 2,
+   "iter2": 2
+  },
+  "iter1_best_improvement_vs_previous_best_pp": 16.7,
+  "iter2_best_improvement_vs_previous_best_pp": 0.0,
+  "formally_met_after_iter2": true,
+  "ceiling_caveat": "At 100% (18/18) no variant can strictly beat the previous best, so the iter2 improvement is capped at 0.0pp and convergence is partly ceiling-forced. This is not proof that A, C and D are equivalent; they are indistinguishable on this suite at n=18 (Wilson95 for 18/18 is [0.8241,1.0])."
+ },
+ "leakage_guard": {
+  "checked_strings": [
+   "FaroAnalytics",
+   "Nimbus",
+   "Clarity Ops",
+   "ORD-1042",
+   "TallerLumen",
+   "Lumenfield",
+   "faro-analytics.html",
+   "nimbus-pricing.html",
+   "clarity-ops.html",
+   "alta-registro.html",
+   "redisenada.html",
+   "pitch-lumen.html"
+  ],
+  "hits_in_skills_design": 0,
+  "method": "grep -riF per string over skills/design (recomputed for this summary); word 'clarity' alone occurs in upstream skeleton text and is not the task magic string 'Clarity Ops'",
+  "instructions": "task instructions use realistic user phrasing and never name the skill"
+ },
+ "limitations": [
+  "n=18 per arm/condition is a screening sample: Wilson intervals are wide (18/18 -> [0.8241, 1.0])",
+  "no separate holdout: the same 6 tasks drove iteration decisions and the final estimate, so selection/overfitting risk remains",
+  "grader is static + rendered audit + interaction probe only; no visual-quality judge, so aesthetics beyond must-fix audit hints are unmeasured (probe was saturated 12/12 applicable in every arm here; the audit gate discriminated)",
+  "model sampling is not seed-controlled (seed 20261211 is recorded for the analysis only)",
+  "deepseek-harness loading is proxied by the .agents/skills copy inside the opencode trial harness; real deepseek-harness behaviour was not tested",
+  "baseline/v0 v2 numbers are a regrade of v1-run artifacts (source: results-summary-v2.json); iter1/iter2 numbers are v2-native runner runs (source: each run's results.jsonl)",
+  "mean_time_s is trial wall time from results.jsonl (v1 time_s for the regraded arms) and is reported for context, not as the primary metric"
+ ],
+ "sources_on_disk": [
+  "evals/design/results-summary-v2.json",
+  "evals/design/results/base1/results.jsonl",
+  "evals/design/results/base1/summary.json",
+  "evals/design/results/skillv0/results.jsonl",
+  "evals/design/results/skillv0/summary.json",
+  "evals/design/results/iter1A/results.jsonl",
+  "evals/design/results/iter1A/summary.json",
+  "evals/design/results/iter1B/results.jsonl",
+  "evals/design/results/iter1B/summary.json",
+  "evals/design/results/iter2C/results.jsonl",
+  "evals/design/results/iter2C/summary.json",
+  "evals/design/results/iter2D/results.jsonl",
+  "evals/design/results/iter2D/summary.json"
+ ],
+ "note": "results/ trees are git-ignored (large, regenerable, machine-specific); this file is the committed machine-readable lever output. Regenerate/verify by recomputing from the on-disk results listed above (Wilson z=1.96 per arm from binary artifact passes; SEM per uncertainty note)."
+}

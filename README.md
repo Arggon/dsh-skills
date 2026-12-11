@@ -63,6 +63,23 @@ Options: --arm both|with_skill|without_skill, --skill-dir PATH,
 change is < 1 percentage point after at least 2 iterations. Two flat
 iterations in a row means further edits are noise, not signal.
 
+Design optimization loop (v2 artifact rate, n=18/arm; details,
+Wilson/SEM, and caveats in
+[evals/design/OPTIMIZATION.md](evals/design/OPTIMIZATION.md)):
+
+| condition | artifact | triggered | e2e |
+| --- | --- | --- | --- |
+| baseline (v2 regrade) | 27.8% (5/18) | 0% | 27.8% |
+| with-skill v0 (v2 regrade) | 83.3% (15/18) | 77.8% | 77.8% |
+| iter1 A (promoted, canonical) | 100% (18/18) | 100% | 100% |
+| iter1 B | 77.8% (14/18) | 83.3% | 77.8% |
+| iter2 C / D (on A) | 100% (18/18) each | 100% | 100% |
+
+Best iter2 improvement over A was 0.0 pp (< 1 pp) after 2 iterations,
+so the rule above is formally met — with the ceiling caveat that at
+100% no variant can strictly beat the best (see OPTIMIZATION.md).
+Machine-readable numbers: `evals/design/results-summary-final.json`.
+
 Trial outputs under `evals/<name>/results/` are git-ignored (they are
 large, regenerable, and machine-specific), while eval suites and their
 summary files at `evals/<name>/` level are kept — the suite is the
