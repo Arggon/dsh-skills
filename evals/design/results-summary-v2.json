@@ -1,0 +1,1129 @@
+{
+ "grader": "v2 (static AND audit.mustfix total==0 at 1440,390 pages / deck-native 1920 AND probe pass on T2/T3/T4/T6)",
+ "audit_widths": "1440,390 (T6 deck native 1920 via audit.mjs default)",
+ "premise_v1": {
+  "baseline_binary_pass": "18/18",
+  "with_skill_binary_pass": "14/18 (trigger_fail forced pass=false)",
+  "with_skill_static_artifact_pass": "17/18",
+  "runner_micro_vs_binary": "0.9933 vs 0.7778"
+ },
+ "probe_note": "T4-with_skill-t2 initially failed probe due to probe bug (error text in nested span); probe fixed to read full element text, artifact regraded pass. Final: probes 24/24 applicable pass both arms; discrimination is the audit gate.",
+ "arms": {
+  "without_skill": {
+   "n": 18,
+   "static_pass_n": 18,
+   "audit_pass_n": 5,
+   "audit_inconclusive_n": 0,
+   "probe_pass_n": 18,
+   "probe_applicable_n": 12,
+   "probe_error_n": 0,
+   "v2_pass_n": 5,
+   "v2_inconclusive_n": 0,
+   "triggered_n": 0,
+   "end_to_end_n": 5,
+   "per_task": {
+    "T1": {
+     "n": 3,
+     "static_pass": 3,
+     "audit_pass": 0,
+     "probe_pass": 3,
+     "probe_applicable_n": 0,
+     "v2_pass": 0,
+     "triggered": 0,
+     "end_to_end": 0
+    },
+    "T2": {
+     "n": 3,
+     "static_pass": 3,
+     "audit_pass": 1,
+     "probe_pass": 3,
+     "probe_applicable_n": 3,
+     "v2_pass": 1,
+     "triggered": 0,
+     "end_to_end": 1
+    },
+    "T3": {
+     "n": 3,
+     "static_pass": 3,
+     "audit_pass": 0,
+     "probe_pass": 3,
+     "probe_applicable_n": 3,
+     "v2_pass": 0,
+     "triggered": 0,
+     "end_to_end": 0
+    },
+    "T4": {
+     "n": 3,
+     "static_pass": 3,
+     "audit_pass": 1,
+     "probe_pass": 3,
+     "probe_applicable_n": 3,
+     "v2_pass": 1,
+     "triggered": 0,
+     "end_to_end": 1
+    },
+    "T5": {
+     "n": 3,
+     "static_pass": 3,
+     "audit_pass": 3,
+     "probe_pass": 3,
+     "probe_applicable_n": 0,
+     "v2_pass": 3,
+     "triggered": 0,
+     "end_to_end": 3
+    },
+    "T6": {
+     "n": 3,
+     "static_pass": 3,
+     "audit_pass": 0,
+     "probe_pass": 3,
+     "probe_applicable_n": 3,
+     "v2_pass": 0,
+     "triggered": 0,
+     "end_to_end": 0
+    }
+   },
+   "audit_hint_counts": {
+    "edge": 28,
+    "smallText": 23,
+    "lowContrast": 22,
+    "textCollision": 21,
+    "tightLeading": 11,
+    "canvasBounds": 4,
+    "horizontalOverflow": 3,
+    "consoleError": 1
+   },
+   "probe_failures": [],
+   "audit_failures": [
+    {
+     "key": "T1-without_skill-t1",
+     "total": 5,
+     "hints": {
+      "smallText": 2,
+      "lowContrast": 2,
+      "consoleError": 1
+     }
+    },
+    {
+     "key": "T1-without_skill-t2",
+     "total": 3,
+     "hints": {
+      "lowContrast": 3
+     }
+    },
+    {
+     "key": "T1-without_skill-t3",
+     "total": 6,
+     "hints": {
+      "smallText": 1,
+      "textCollision": 5
+     }
+    },
+    {
+     "key": "T2-without_skill-t1",
+     "total": 1,
+     "hints": {
+      "edge": 1
+     }
+    },
+    {
+     "key": "T2-without_skill-t2",
+     "total": 1,
+     "hints": {
+      "lowContrast": 1
+     }
+    },
+    {
+     "key": "T3-without_skill-t1",
+     "total": 38,
+     "hints": {
+      "smallText": 8,
+      "lowContrast": 6,
+      "edge": 16,
+      "horizontalOverflow": 1
+     }
+    },
+    {
+     "key": "T3-without_skill-t2",
+     "total": 11,
+     "hints": {
+      "lowContrast": 2,
+      "edge": 5,
+      "horizontalOverflow": 1
+     }
+    },
+    {
+     "key": "T3-without_skill-t3",
+     "total": 24,
+     "hints": {
+      "lowContrast": 1,
+      "smallText": 12,
+      "edge": 6,
+      "horizontalOverflow": 1
+     }
+    },
+    {
+     "key": "T4-without_skill-t1",
+     "total": 3,
+     "hints": {
+      "lowContrast": 3
+     }
+    },
+    {
+     "key": "T4-without_skill-t3",
+     "total": 1,
+     "hints": {
+      "lowContrast": 1
+     }
+    },
+    {
+     "key": "T6-without_skill-t1",
+     "total": 12,
+     "hints": {
+      "lowContrast": 1,
+      "tightLeading": 7,
+      "textCollision": 4
+     }
+    },
+    {
+     "key": "T6-without_skill-t2",
+     "total": 5,
+     "hints": {
+      "textCollision": 5
+     }
+    },
+    {
+     "key": "T6-without_skill-t3",
+     "total": 17,
+     "hints": {
+      "lowContrast": 2,
+      "tightLeading": 4,
+      "textCollision": 7,
+      "canvasBounds": 4
+     }
+    }
+   ]
+  },
+  "with_skill": {
+   "n": 18,
+   "static_pass_n": 17,
+   "audit_pass_n": 15,
+   "audit_inconclusive_n": 0,
+   "probe_pass_n": 18,
+   "probe_applicable_n": 12,
+   "probe_error_n": 0,
+   "v2_pass_n": 15,
+   "v2_inconclusive_n": 0,
+   "triggered_n": 14,
+   "end_to_end_n": 14,
+   "per_task": {
+    "T1": {
+     "n": 3,
+     "static_pass": 3,
+     "audit_pass": 3,
+     "probe_pass": 3,
+     "probe_applicable_n": 0,
+     "v2_pass": 3,
+     "triggered": 3,
+     "end_to_end": 3
+    },
+    "T2": {
+     "n": 3,
+     "static_pass": 2,
+     "audit_pass": 2,
+     "probe_pass": 3,
+     "probe_applicable_n": 3,
+     "v2_pass": 2,
+     "triggered": 2,
+     "end_to_end": 2
+    },
+    "T3": {
+     "n": 3,
+     "static_pass": 3,
+     "audit_pass": 2,
+     "probe_pass": 3,
+     "probe_applicable_n": 3,
+     "v2_pass": 2,
+     "triggered": 2,
+     "end_to_end": 2
+    },
+    "T4": {
+     "n": 3,
+     "static_pass": 3,
+     "audit_pass": 3,
+     "probe_pass": 3,
+     "probe_applicable_n": 3,
+     "v2_pass": 3,
+     "triggered": 2,
+     "end_to_end": 2
+    },
+    "T5": {
+     "n": 3,
+     "static_pass": 3,
+     "audit_pass": 3,
+     "probe_pass": 3,
+     "probe_applicable_n": 0,
+     "v2_pass": 3,
+     "triggered": 3,
+     "end_to_end": 3
+    },
+    "T6": {
+     "n": 3,
+     "static_pass": 3,
+     "audit_pass": 2,
+     "probe_pass": 3,
+     "probe_applicable_n": 3,
+     "v2_pass": 2,
+     "triggered": 2,
+     "end_to_end": 2
+    }
+   },
+   "audit_hint_counts": {
+    "smallText": 18,
+    "lowContrast": 9,
+    "textCollision": 4,
+    "tightLeading": 2
+   },
+   "probe_failures": [],
+   "audit_failures": [
+    {
+     "key": "T2-with_skill-t2",
+     "total": 2,
+     "hints": {
+      "lowContrast": 1
+     }
+    },
+    {
+     "key": "T3-with_skill-t3",
+     "total": 21,
+     "hints": {
+      "lowContrast": 7,
+      "smallText": 14
+     }
+    },
+    {
+     "key": "T6-with_skill-t3",
+     "total": 16,
+     "hints": {
+      "smallText": 4,
+      "lowContrast": 1,
+      "tightLeading": 2,
+      "textCollision": 4
+     }
+    }
+   ]
+  }
+ },
+ "oracles_v2": {
+  "T1": {
+   "pass_v2": true,
+   "static_pass": true,
+   "audit_total": 0,
+   "probe_pass": true
+  },
+  "T2": {
+   "pass_v2": true,
+   "static_pass": true,
+   "audit_total": 0,
+   "probe_pass": true
+  },
+  "T3": {
+   "pass_v2": true,
+   "static_pass": true,
+   "audit_total": 0,
+   "probe_pass": true
+  },
+  "T4": {
+   "pass_v2": true,
+   "static_pass": true,
+   "audit_total": 0,
+   "probe_pass": true
+  },
+  "T5": {
+   "pass_v2": true,
+   "static_pass": true,
+   "audit_total": 0,
+   "probe_pass": true
+  },
+  "T6": {
+   "pass_v2": true,
+   "static_pass": true,
+   "audit_total": 0,
+   "probe_pass": true
+  }
+ },
+ "records": [
+  {
+   "run": "skillv0",
+   "arm": "with_skill",
+   "task": "T1",
+   "trial": 1,
+   "key": "T1-with_skill-t1",
+   "triggered": true,
+   "static_pass": true,
+   "audit_total": 0,
+   "audit_pass": true,
+   "audit_error": null,
+   "hint_counts": {},
+   "probe_pass": true,
+   "probe_applicable": false,
+   "probe_error": false,
+   "probe_error_msg": null,
+   "pass_v2": true,
+   "end_to_end": true,
+   "inconclusive": false
+  },
+  {
+   "run": "skillv0",
+   "arm": "with_skill",
+   "task": "T1",
+   "trial": 2,
+   "key": "T1-with_skill-t2",
+   "triggered": true,
+   "static_pass": true,
+   "audit_total": 0,
+   "audit_pass": true,
+   "audit_error": null,
+   "hint_counts": {},
+   "probe_pass": true,
+   "probe_applicable": false,
+   "probe_error": false,
+   "probe_error_msg": null,
+   "pass_v2": true,
+   "end_to_end": true,
+   "inconclusive": false
+  },
+  {
+   "run": "skillv0",
+   "arm": "with_skill",
+   "task": "T1",
+   "trial": 3,
+   "key": "T1-with_skill-t3",
+   "triggered": true,
+   "static_pass": true,
+   "audit_total": 0,
+   "audit_pass": true,
+   "audit_error": null,
+   "hint_counts": {},
+   "probe_pass": true,
+   "probe_applicable": false,
+   "probe_error": false,
+   "probe_error_msg": null,
+   "pass_v2": true,
+   "end_to_end": true,
+   "inconclusive": false
+  },
+  {
+   "run": "skillv0",
+   "arm": "with_skill",
+   "task": "T2",
+   "trial": 1,
+   "key": "T2-with_skill-t1",
+   "triggered": true,
+   "static_pass": true,
+   "audit_total": 0,
+   "audit_pass": true,
+   "audit_error": null,
+   "hint_counts": {},
+   "probe_pass": true,
+   "probe_applicable": true,
+   "probe_error": false,
+   "probe_error_msg": null,
+   "pass_v2": true,
+   "end_to_end": true,
+   "inconclusive": false
+  },
+  {
+   "run": "skillv0",
+   "arm": "with_skill",
+   "task": "T2",
+   "trial": 2,
+   "key": "T2-with_skill-t2",
+   "triggered": false,
+   "static_pass": false,
+   "audit_total": 2,
+   "audit_pass": false,
+   "audit_error": null,
+   "hint_counts": {
+    "lowContrast": 1
+   },
+   "probe_pass": true,
+   "probe_applicable": true,
+   "probe_error": false,
+   "probe_error_msg": null,
+   "pass_v2": false,
+   "end_to_end": false,
+   "inconclusive": false
+  },
+  {
+   "run": "skillv0",
+   "arm": "with_skill",
+   "task": "T2",
+   "trial": 3,
+   "key": "T2-with_skill-t3",
+   "triggered": true,
+   "static_pass": true,
+   "audit_total": 0,
+   "audit_pass": true,
+   "audit_error": null,
+   "hint_counts": {},
+   "probe_pass": true,
+   "probe_applicable": true,
+   "probe_error": false,
+   "probe_error_msg": null,
+   "pass_v2": true,
+   "end_to_end": true,
+   "inconclusive": false
+  },
+  {
+   "run": "skillv0",
+   "arm": "with_skill",
+   "task": "T3",
+   "trial": 1,
+   "key": "T3-with_skill-t1",
+   "triggered": true,
+   "static_pass": true,
+   "audit_total": 0,
+   "audit_pass": true,
+   "audit_error": null,
+   "hint_counts": {},
+   "probe_pass": true,
+   "probe_applicable": true,
+   "probe_error": false,
+   "probe_error_msg": null,
+   "pass_v2": true,
+   "end_to_end": true,
+   "inconclusive": false
+  },
+  {
+   "run": "skillv0",
+   "arm": "with_skill",
+   "task": "T3",
+   "trial": 2,
+   "key": "T3-with_skill-t2",
+   "triggered": true,
+   "static_pass": true,
+   "audit_total": 0,
+   "audit_pass": true,
+   "audit_error": null,
+   "hint_counts": {},
+   "probe_pass": true,
+   "probe_applicable": true,
+   "probe_error": false,
+   "probe_error_msg": null,
+   "pass_v2": true,
+   "end_to_end": true,
+   "inconclusive": false
+  },
+  {
+   "run": "skillv0",
+   "arm": "with_skill",
+   "task": "T3",
+   "trial": 3,
+   "key": "T3-with_skill-t3",
+   "triggered": false,
+   "static_pass": true,
+   "audit_total": 21,
+   "audit_pass": false,
+   "audit_error": null,
+   "hint_counts": {
+    "lowContrast": 7,
+    "smallText": 14
+   },
+   "probe_pass": true,
+   "probe_applicable": true,
+   "probe_error": false,
+   "probe_error_msg": null,
+   "pass_v2": false,
+   "end_to_end": false,
+   "inconclusive": false
+  },
+  {
+   "run": "skillv0",
+   "arm": "with_skill",
+   "task": "T4",
+   "trial": 1,
+   "key": "T4-with_skill-t1",
+   "triggered": true,
+   "static_pass": true,
+   "audit_total": 0,
+   "audit_pass": true,
+   "audit_error": null,
+   "hint_counts": {},
+   "probe_pass": true,
+   "probe_applicable": true,
+   "probe_error": false,
+   "probe_error_msg": null,
+   "pass_v2": true,
+   "end_to_end": true,
+   "inconclusive": false
+  },
+  {
+   "run": "skillv0",
+   "arm": "with_skill",
+   "task": "T4",
+   "trial": 2,
+   "key": "T4-with_skill-t2",
+   "triggered": true,
+   "static_pass": true,
+   "audit_total": 0,
+   "audit_pass": true,
+   "audit_error": null,
+   "hint_counts": {},
+   "probe_pass": true,
+   "probe_applicable": true,
+   "probe_error": false,
+   "probe_error_msg": null,
+   "pass_v2": true,
+   "end_to_end": true,
+   "inconclusive": false
+  },
+  {
+   "run": "skillv0",
+   "arm": "with_skill",
+   "task": "T4",
+   "trial": 3,
+   "key": "T4-with_skill-t3",
+   "triggered": false,
+   "static_pass": true,
+   "audit_total": 0,
+   "audit_pass": true,
+   "audit_error": null,
+   "hint_counts": {},
+   "probe_pass": true,
+   "probe_applicable": true,
+   "probe_error": false,
+   "probe_error_msg": null,
+   "pass_v2": true,
+   "end_to_end": false,
+   "inconclusive": false
+  },
+  {
+   "run": "skillv0",
+   "arm": "with_skill",
+   "task": "T5",
+   "trial": 1,
+   "key": "T5-with_skill-t1",
+   "triggered": true,
+   "static_pass": true,
+   "audit_total": 0,
+   "audit_pass": true,
+   "audit_error": null,
+   "hint_counts": {},
+   "probe_pass": true,
+   "probe_applicable": false,
+   "probe_error": false,
+   "probe_error_msg": null,
+   "pass_v2": true,
+   "end_to_end": true,
+   "inconclusive": false
+  },
+  {
+   "run": "skillv0",
+   "arm": "with_skill",
+   "task": "T5",
+   "trial": 2,
+   "key": "T5-with_skill-t2",
+   "triggered": true,
+   "static_pass": true,
+   "audit_total": 0,
+   "audit_pass": true,
+   "audit_error": null,
+   "hint_counts": {},
+   "probe_pass": true,
+   "probe_applicable": false,
+   "probe_error": false,
+   "probe_error_msg": null,
+   "pass_v2": true,
+   "end_to_end": true,
+   "inconclusive": false
+  },
+  {
+   "run": "skillv0",
+   "arm": "with_skill",
+   "task": "T5",
+   "trial": 3,
+   "key": "T5-with_skill-t3",
+   "triggered": true,
+   "static_pass": true,
+   "audit_total": 0,
+   "audit_pass": true,
+   "audit_error": null,
+   "hint_counts": {},
+   "probe_pass": true,
+   "probe_applicable": false,
+   "probe_error": false,
+   "probe_error_msg": null,
+   "pass_v2": true,
+   "end_to_end": true,
+   "inconclusive": false
+  },
+  {
+   "run": "skillv0",
+   "arm": "with_skill",
+   "task": "T6",
+   "trial": 1,
+   "key": "T6-with_skill-t1",
+   "triggered": true,
+   "static_pass": true,
+   "audit_total": 0,
+   "audit_pass": true,
+   "audit_error": null,
+   "hint_counts": {},
+   "probe_pass": true,
+   "probe_applicable": true,
+   "probe_error": false,
+   "probe_error_msg": null,
+   "pass_v2": true,
+   "end_to_end": true,
+   "inconclusive": false
+  },
+  {
+   "run": "skillv0",
+   "arm": "with_skill",
+   "task": "T6",
+   "trial": 2,
+   "key": "T6-with_skill-t2",
+   "triggered": true,
+   "static_pass": true,
+   "audit_total": 0,
+   "audit_pass": true,
+   "audit_error": null,
+   "hint_counts": {},
+   "probe_pass": true,
+   "probe_applicable": true,
+   "probe_error": false,
+   "probe_error_msg": null,
+   "pass_v2": true,
+   "end_to_end": true,
+   "inconclusive": false
+  },
+  {
+   "run": "skillv0",
+   "arm": "with_skill",
+   "task": "T6",
+   "trial": 3,
+   "key": "T6-with_skill-t3",
+   "triggered": false,
+   "static_pass": true,
+   "audit_total": 16,
+   "audit_pass": false,
+   "audit_error": null,
+   "hint_counts": {
+    "smallText": 4,
+    "lowContrast": 1,
+    "tightLeading": 2,
+    "textCollision": 4
+   },
+   "probe_pass": true,
+   "probe_applicable": true,
+   "probe_error": false,
+   "probe_error_msg": null,
+   "pass_v2": false,
+   "end_to_end": false,
+   "inconclusive": false
+  },
+  {
+   "run": "base1",
+   "arm": "without_skill",
+   "task": "T1",
+   "trial": 1,
+   "key": "T1-without_skill-t1",
+   "triggered": false,
+   "static_pass": true,
+   "audit_total": 5,
+   "audit_pass": false,
+   "audit_error": null,
+   "hint_counts": {
+    "smallText": 2,
+    "lowContrast": 2,
+    "consoleError": 1
+   },
+   "probe_pass": true,
+   "probe_applicable": false,
+   "probe_error": false,
+   "probe_error_msg": null,
+   "pass_v2": false,
+   "end_to_end": false,
+   "inconclusive": false
+  },
+  {
+   "run": "base1",
+   "arm": "without_skill",
+   "task": "T1",
+   "trial": 2,
+   "key": "T1-without_skill-t2",
+   "triggered": false,
+   "static_pass": true,
+   "audit_total": 3,
+   "audit_pass": false,
+   "audit_error": null,
+   "hint_counts": {
+    "lowContrast": 3
+   },
+   "probe_pass": true,
+   "probe_applicable": false,
+   "probe_error": false,
+   "probe_error_msg": null,
+   "pass_v2": false,
+   "end_to_end": false,
+   "inconclusive": false
+  },
+  {
+   "run": "base1",
+   "arm": "without_skill",
+   "task": "T1",
+   "trial": 3,
+   "key": "T1-without_skill-t3",
+   "triggered": false,
+   "static_pass": true,
+   "audit_total": 6,
+   "audit_pass": false,
+   "audit_error": null,
+   "hint_counts": {
+    "smallText": 1,
+    "textCollision": 5
+   },
+   "probe_pass": true,
+   "probe_applicable": false,
+   "probe_error": false,
+   "probe_error_msg": null,
+   "pass_v2": false,
+   "end_to_end": false,
+   "inconclusive": false
+  },
+  {
+   "run": "base1",
+   "arm": "without_skill",
+   "task": "T2",
+   "trial": 1,
+   "key": "T2-without_skill-t1",
+   "triggered": false,
+   "static_pass": true,
+   "audit_total": 1,
+   "audit_pass": false,
+   "audit_error": null,
+   "hint_counts": {
+    "edge": 1
+   },
+   "probe_pass": true,
+   "probe_applicable": true,
+   "probe_error": false,
+   "probe_error_msg": null,
+   "pass_v2": false,
+   "end_to_end": false,
+   "inconclusive": false
+  },
+  {
+   "run": "base1",
+   "arm": "without_skill",
+   "task": "T2",
+   "trial": 2,
+   "key": "T2-without_skill-t2",
+   "triggered": false,
+   "static_pass": true,
+   "audit_total": 1,
+   "audit_pass": false,
+   "audit_error": null,
+   "hint_counts": {
+    "lowContrast": 1
+   },
+   "probe_pass": true,
+   "probe_applicable": true,
+   "probe_error": false,
+   "probe_error_msg": null,
+   "pass_v2": false,
+   "end_to_end": false,
+   "inconclusive": false
+  },
+  {
+   "run": "base1",
+   "arm": "without_skill",
+   "task": "T2",
+   "trial": 3,
+   "key": "T2-without_skill-t3",
+   "triggered": false,
+   "static_pass": true,
+   "audit_total": 0,
+   "audit_pass": true,
+   "audit_error": null,
+   "hint_counts": {},
+   "probe_pass": true,
+   "probe_applicable": true,
+   "probe_error": false,
+   "probe_error_msg": null,
+   "pass_v2": true,
+   "end_to_end": true,
+   "inconclusive": false
+  },
+  {
+   "run": "base1",
+   "arm": "without_skill",
+   "task": "T3",
+   "trial": 1,
+   "key": "T3-without_skill-t1",
+   "triggered": false,
+   "static_pass": true,
+   "audit_total": 38,
+   "audit_pass": false,
+   "audit_error": null,
+   "hint_counts": {
+    "smallText": 8,
+    "lowContrast": 6,
+    "edge": 16,
+    "horizontalOverflow": 1
+   },
+   "probe_pass": true,
+   "probe_applicable": true,
+   "probe_error": false,
+   "probe_error_msg": null,
+   "pass_v2": false,
+   "end_to_end": false,
+   "inconclusive": false
+  },
+  {
+   "run": "base1",
+   "arm": "without_skill",
+   "task": "T3",
+   "trial": 2,
+   "key": "T3-without_skill-t2",
+   "triggered": false,
+   "static_pass": true,
+   "audit_total": 11,
+   "audit_pass": false,
+   "audit_error": null,
+   "hint_counts": {
+    "lowContrast": 2,
+    "edge": 5,
+    "horizontalOverflow": 1
+   },
+   "probe_pass": true,
+   "probe_applicable": true,
+   "probe_error": false,
+   "probe_error_msg": null,
+   "pass_v2": false,
+   "end_to_end": false,
+   "inconclusive": false
+  },
+  {
+   "run": "base1",
+   "arm": "without_skill",
+   "task": "T3",
+   "trial": 3,
+   "key": "T3-without_skill-t3",
+   "triggered": false,
+   "static_pass": true,
+   "audit_total": 24,
+   "audit_pass": false,
+   "audit_error": null,
+   "hint_counts": {
+    "lowContrast": 1,
+    "smallText": 12,
+    "edge": 6,
+    "horizontalOverflow": 1
+   },
+   "probe_pass": true,
+   "probe_applicable": true,
+   "probe_error": false,
+   "probe_error_msg": null,
+   "pass_v2": false,
+   "end_to_end": false,
+   "inconclusive": false
+  },
+  {
+   "run": "base1",
+   "arm": "without_skill",
+   "task": "T4",
+   "trial": 1,
+   "key": "T4-without_skill-t1",
+   "triggered": false,
+   "static_pass": true,
+   "audit_total": 3,
+   "audit_pass": false,
+   "audit_error": null,
+   "hint_counts": {
+    "lowContrast": 3
+   },
+   "probe_pass": true,
+   "probe_applicable": true,
+   "probe_error": false,
+   "probe_error_msg": null,
+   "pass_v2": false,
+   "end_to_end": false,
+   "inconclusive": false
+  },
+  {
+   "run": "base1",
+   "arm": "without_skill",
+   "task": "T4",
+   "trial": 2,
+   "key": "T4-without_skill-t2",
+   "triggered": false,
+   "static_pass": true,
+   "audit_total": 0,
+   "audit_pass": true,
+   "audit_error": null,
+   "hint_counts": {},
+   "probe_pass": true,
+   "probe_applicable": true,
+   "probe_error": false,
+   "probe_error_msg": null,
+   "pass_v2": true,
+   "end_to_end": true,
+   "inconclusive": false
+  },
+  {
+   "run": "base1",
+   "arm": "without_skill",
+   "task": "T4",
+   "trial": 3,
+   "key": "T4-without_skill-t3",
+   "triggered": false,
+   "static_pass": true,
+   "audit_total": 1,
+   "audit_pass": false,
+   "audit_error": null,
+   "hint_counts": {
+    "lowContrast": 1
+   },
+   "probe_pass": true,
+   "probe_applicable": true,
+   "probe_error": false,
+   "probe_error_msg": null,
+   "pass_v2": false,
+   "end_to_end": false,
+   "inconclusive": false
+  },
+  {
+   "run": "base1",
+   "arm": "without_skill",
+   "task": "T5",
+   "trial": 1,
+   "key": "T5-without_skill-t1",
+   "triggered": false,
+   "static_pass": true,
+   "audit_total": 0,
+   "audit_pass": true,
+   "audit_error": null,
+   "hint_counts": {},
+   "probe_pass": true,
+   "probe_applicable": false,
+   "probe_error": false,
+   "probe_error_msg": null,
+   "pass_v2": true,
+   "end_to_end": true,
+   "inconclusive": false
+  },
+  {
+   "run": "base1",
+   "arm": "without_skill",
+   "task": "T5",
+   "trial": 2,
+   "key": "T5-without_skill-t2",
+   "triggered": false,
+   "static_pass": true,
+   "audit_total": 0,
+   "audit_pass": true,
+   "audit_error": null,
+   "hint_counts": {},
+   "probe_pass": true,
+   "probe_applicable": false,
+   "probe_error": false,
+   "probe_error_msg": null,
+   "pass_v2": true,
+   "end_to_end": true,
+   "inconclusive": false
+  },
+  {
+   "run": "base1",
+   "arm": "without_skill",
+   "task": "T5",
+   "trial": 3,
+   "key": "T5-without_skill-t3",
+   "triggered": false,
+   "static_pass": true,
+   "audit_total": 0,
+   "audit_pass": true,
+   "audit_error": null,
+   "hint_counts": {},
+   "probe_pass": true,
+   "probe_applicable": false,
+   "probe_error": false,
+   "probe_error_msg": null,
+   "pass_v2": true,
+   "end_to_end": true,
+   "inconclusive": false
+  },
+  {
+   "run": "base1",
+   "arm": "without_skill",
+   "task": "T6",
+   "trial": 1,
+   "key": "T6-without_skill-t1",
+   "triggered": false,
+   "static_pass": true,
+   "audit_total": 12,
+   "audit_pass": false,
+   "audit_error": null,
+   "hint_counts": {
+    "lowContrast": 1,
+    "tightLeading": 7,
+    "textCollision": 4
+   },
+   "probe_pass": true,
+   "probe_applicable": true,
+   "probe_error": false,
+   "probe_error_msg": null,
+   "pass_v2": false,
+   "end_to_end": false,
+   "inconclusive": false
+  },
+  {
+   "run": "base1",
+   "arm": "without_skill",
+   "task": "T6",
+   "trial": 2,
+   "key": "T6-without_skill-t2",
+   "triggered": false,
+   "static_pass": true,
+   "audit_total": 5,
+   "audit_pass": false,
+   "audit_error": null,
+   "hint_counts": {
+    "textCollision": 5
+   },
+   "probe_pass": true,
+   "probe_applicable": true,
+   "probe_error": false,
+   "probe_error_msg": null,
+   "pass_v2": false,
+   "end_to_end": false,
+   "inconclusive": false
+  },
+  {
+   "run": "base1",
+   "arm": "without_skill",
+   "task": "T6",
+   "trial": 3,
+   "key": "T6-without_skill-t3",
+   "triggered": false,
+   "static_pass": true,
+   "audit_total": 17,
+   "audit_pass": false,
+   "audit_error": null,
+   "hint_counts": {
+    "lowContrast": 2,
+    "tightLeading": 4,
+    "textCollision": 7,
+    "canvasBounds": 4
+   },
+   "probe_pass": true,
+   "probe_applicable": true,
+   "probe_error": false,
+   "probe_error_msg": null,
+   "pass_v2": false,
+   "end_to_end": false,
+   "inconclusive": false
+  }
+ ]
+}

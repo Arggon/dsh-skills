@@ -47,7 +47,11 @@ grader, oracles, runner, aggregator). Each trial runs an isolated workspace,
 once without the skill (baseline) and once with it, so the delta is the
 skill's contribution, not the model's. The runner parses each transcript for
 an actual skill invocation and records it; an untriggered with-skill trial is
-retried once, then counted as a trigger failure. Smoke test:
+retried once, then recorded as a trigger failure separate from the artifact
+outcome. The primary metric is the v2 artifact pass rate (static contract
+AND rendered audit AND interaction probe, intention-to-treat over assigned
+trials); triggered rate and end-to-end rate are reported alongside it.
+Smoke test:
 
     scripts/run-evals.sh design --tasks T2 --trials 1 --jobs 2 --run-id smoke1
 

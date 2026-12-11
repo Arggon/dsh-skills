@@ -45,13 +45,24 @@ def wilson(k, n):
     return [round(max(0.0, centre - half), 4), round(min(1.0, centre + half), 4)]
 
 
+def _end_to_end(r):
+    if "end_to_end_pass" in r and r["end_to_end_pass"] is not None:
+        return bool(r["end_to_end_pass"])
+    return bool(r.get("pass") and (r.get("arm") in (None, "without_skill", "baseline") or r.get("triggered")))
+
+
 def arm_stats(rows):
     rates = [float(r.get("pass_rate", 1.0 if r.get("pass") else 0.0)) for r in rows]
     passes = sum(1 for r in rows if r.get("pass"))
+    triggered_n = sum(1 for r in rows if r.get("triggered"))
+    e2e_n = sum(1 for r in rows if _end_to_end(r))
     by_task = {}
+    art_by_task = {}
     for r in rows:
         by_task.setdefault(r["task"], []).append(float(r.get("pass_rate", 1.0 if r.get("pass") else 0.0)))
+        art_by_task.setdefault(r["task"], []).append(1.0 if r.get("pass") else 0.0)
     task_means = {t: mean(v) for t, v in by_task.items()}
+    art_task_means = {t: mean(v) for t, v in art_by_task.items()}
     return {
         "n": len(rows),
         "passes": passes,
@@ -61,6 +72,12 @@ def arm_stats(rows):
         "wilson95": wilson(passes, len(rows)),
         "pass_at_1": round(passes / len(rows), 4) if rows else 0.0,
         "task_means": {t: round(v, 4) for t, v in sorted(task_means.items())},
+        "artifact_pass_rate": round(passes / len(rows), 4) if rows else 0.0,
+        "artifact_task_means": {t: round(v, 4) for t, v in sorted(art_task_means.items())},
+        "triggered_n": triggered_n,
+        "triggered_rate": round(triggered_n / len(rows), 4) if rows else 0.0,
+        "end_to_end_n": e2e_n,
+        "end_to_end_rate": round(e2e_n / len(rows), 4) if rows else 0.0,
     }
 
 
@@ -114,6 +131,8 @@ def main(argv=None):
             "task": t,
             "baseline_pass_rate": b,
             "with_skill_pass_rate": w,
+            "baseline_artifact_pass_rate": base["artifact_task_means"].get(t),
+            "with_skill_artifact_pass_rate": wth["artifact_task_means"].get(t),
             "delta_pp": round((w - b) * 100, 2) if (b is not None and w is not None) else None,
             "n_baseline": sum(1 for r in base_rows if r["task"] == t),
             "n_with_skill": sum(1 for r in with_rows if r["task"] == t),
@@ -143,8 +162,8 @@ def main(argv=None):
         def fmt(v):
             return "-" if v is None else str(v)
         print("| " + row["task"] + " | " + fmt(row["baseline_pass_rate"]) + " | " + fmt(row["with_skill_pass_rate"]) + " | " + fmt(row["delta_pp"]) + " |")
-    print("baseline micro=" + str(base["micro_pass_rate"]) + " macro=" + str(base["macro_pass_rate"]) + " sem=" + str(base["sem"]) + " wilson95=" + str(base["wilson95"]) + " pass@1=" + str(base["pass_at_1"]) + " n=" + str(base["n"]))
-    print("with-skill micro=" + str(wth["micro_pass_rate"]) + " macro=" + str(wth["macro_pass_rate"]) + " sem=" + str(wth["sem"]) + " wilson95=" + str(wth["wilson95"]) + " pass@1=" + str(wth["pass_at_1"]) + " n=" + str(wth["n"]))
+    print("baseline micro=" + str(base["micro_pass_rate"]) + " macro=" + str(base["macro_pass_rate"]) + " sem=" + str(base["sem"]) + " wilson95=" + str(base["wilson95"]) + " pass@1=" + str(base["pass_at_1"]) + " n=" + str(base["n"]) + " artifact=" + str(base["artifact_pass_rate"]) + " triggered=" + str(base["triggered_rate"]) + " e2e=" + str(base["end_to_end_rate"]))
+    print("with-skill micro=" + str(wth["micro_pass_rate"]) + " macro=" + str(wth["macro_pass_rate"]) + " sem=" + str(wth["sem"]) + " wilson95=" + str(wth["wilson95"]) + " pass@1=" + str(wth["pass_at_1"]) + " n=" + str(wth["n"]) + " artifact=" + str(wth["artifact_pass_rate"]) + " triggered=" + str(wth["triggered_rate"]) + " e2e=" + str(wth["end_to_end_rate"]))
     print("delta_pp=" + str(delta_pp) + " normalized_gain=" + str(gain) + " bootstrap95=" + str(summary["bootstrap_delta_ci95"]))
     return 0
 

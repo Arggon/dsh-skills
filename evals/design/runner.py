@@ -134,7 +134,12 @@ def execute_trial(job):
             break
     graded = grader.grade_task(task, ws, base_dir)
     trigger_fail = bool(with_skill and not triggered)
-    passed = bool(graded["pass"] and not trigger_fail)
+    v2 = None
+    if job.get("grade_v2"):
+        v2 = grader.grade_v2(task, ws, base_dir)
+        passed = bool(v2["pass_v2"])
+    else:
+        passed = bool(graded["pass"])
     trial_out = out_dir / "trials" / key
     trial_out.mkdir(parents=True, exist_ok=True)
     (trial_out / "transcript.jsonl").write_text(stdout_text, encoding="utf-8")
@@ -154,9 +159,14 @@ def execute_trial(job):
         "triggered": bool(triggered),
         "trigger_fail": trigger_fail,
         "pass": passed,
+        "static_pass": bool(graded["pass"]),
+        "pass_v2": passed if v2 is not None else None,
         "pass_rate": graded["pass_rate"],
         "checks": graded["checks"],
-        "audit": None,
+        "audit": ({"total": v2["audit"].get("total"), "per_width": v2["audit"].get("per_width"), "hint_counts": v2["audit"].get("hint_counts"), "error": v2["audit"].get("error")} if v2 is not None else None),
+        "audit_mustfix": (v2["audit"].get("total") if v2 is not None else None),
+        "probe": ({"pass": v2["probe"].get("pass"), "applicable": v2["probe"].get("applicable"), "probe_error": v2["probe"].get("probe_error"), "evidence": v2["probe"].get("evidence"), "error": v2["probe"].get("error")} if v2 is not None else None),
+        "end_to_end_pass": bool(passed and (not with_skill or triggered)),
         "time_s": elapsed,
         "exit": exit_code,
         "timed_out": timed_out,
@@ -168,7 +178,7 @@ def execute_trial(job):
     with job["lock"]:
         with open(out_dir / "results.jsonl", "a", encoding="utf-8") as fh:
             fh.write(json.dumps(row, ensure_ascii=False) + chr(10))
-    print(key + " triggered=" + str(row["triggered"]) + " pass=" + str(passed) + " rate=" + str(graded["pass_rate"]) + " time_s=" + str(elapsed) + " exit=" + str(exit_code), flush=True)
+    print(key + " triggered=" + str(row["triggered"]) + " pass=" + str(passed) + " static=" + str(graded["pass"]) + " e2e=" + str(row["end_to_end_pass"]) + " rate=" + str(graded["pass_rate"]) + " time_s=" + str(elapsed) + " exit=" + str(exit_code), flush=True)
     return row
 
 
@@ -181,6 +191,7 @@ def main(argv=None):
     ap.add_argument("--jobs", type=int, default=3)
     ap.add_argument("--run-id", default=None)
     ap.add_argument("--out", default=None)
+    ap.add_argument("--grade-v2", action=argparse.BooleanOptionalAction, default=True, help="Grade with audit+probe (pass = v2 artifact pass; trigger separate). Default on.")
     args = ap.parse_args(argv)
     base_dir = Path(__file__).resolve().parent
     skill_dir = Path(args.skill_dir).resolve() if args.skill_dir else (base_dir / ".." / ".." / "skills" / "design").resolve()
@@ -204,7 +215,7 @@ def main(argv=None):
                     "task": tasks_by_id[tid], "arm": arm, "trial": trial,
                     "base_dir": base_dir, "out_dir": out_dir, "skill_dir": skill_dir,
                     "run_id": run_id, "variant": variant_hash if arm == "with_skill" else "baseline-none",
-                    "lock": lock,
+                    "lock": lock, "grade_v2": bool(args.grade_v2),
                 })
     print("run_id=" + run_id + " out=" + str(out_dir) + " jobs=" + str(len(jobs)) + " variant=" + variant_hash, flush=True)
     results = []
