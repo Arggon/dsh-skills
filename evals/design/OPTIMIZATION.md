@@ -12,10 +12,10 @@ Evidence labels used below:
   `results-summary-final.json` (`results-summary-v2.json` records for
   the regraded arms; `results/<run>/results.jsonl` + `summary.json`
   for the v2-native runs), or from `git show` / `sha256sum` at
-  HEAD `0219d1d`.
+  HEAD `50c37af`.
 - **Recorded** — the iteration hypothesis/decision as recorded for
   that run when it was made. Variant tree hashes are measured from
-  `results.jsonl`; only Variant A's diff is in git (commit `0219d1d`),
+  `results.jsonl`; only Variant A's diff is in git (commit `50c37af`),
   the B/C/D variants exist only as run hashes + recorded intent.
 - **Inferred / caveat** — interpretation. Flagged where it matters;
   in particular the convergence result at the 100% ceiling.
@@ -25,7 +25,7 @@ sha256 `877b2f5c38fefd44ec3a9a4d5db63a267862f52485dbde299558111026c38bcf`
 (measured, `sha256sum skills/design/SKILL.md`), skill-tree short hash
 `a78ffdfaaf4f` (measured: the runner's `tree_hash(skills/design)`
 recomputed today equals iter1A's recorded variant). Promoted in
-commit `0219d1d` ("feat: sharpen design skill trigger description").
+commit `50c37af` ("feat: sharpen design skill trigger description").
 
 ## Primary metric and protocol
 
@@ -92,7 +92,7 @@ Measured artifact/triggered/e2e counts and times; Wilson 95% and
 SEM recomputed per arm from the binary artifact indicator (see
 "Uncertainty"). Deltas are exact-fraction percentage points.
 Hypotheses are as recorded for each run (Variant A's wording is
-confirmed by the `0219d1d` diff).
+confirmed by the `50c37af` diff).
 
 | condition | hypothesis | artifact % (n=18) | Δ vs baseline | Δ vs previous best | triggered % | e2e % | mean time |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -118,7 +118,7 @@ Rule applied: promote only a strict improvement over the previous
 best on the primary metric (recorded); a tie keeps the incumbent
 (simpler, already-canonical A).
 
-- **Iter1 A → PROMOTED** (`0219d1d`). 100% vs previous best 83.3%
+- **Iter1 A → PROMOTED** (`50c37af`). 100% vs previous best 83.3%
   (+16.7 pp), triggered and e2e both 18/18. Its diff adds the
   trigger rewrite plus the "When to use this skill" body section.
 - **Iter1 B → not promoted.** 77.8%, −5.6 pp vs previous best.
@@ -215,7 +215,7 @@ of 0.8241 is the honest statement of what 18/18 at n=18 proves.
 
 Measured: a fresh both-arm run after the iteration loop,
 `results/finalverify/results.jsonl` (36 rows; canonical HEAD at run
-`0219d1d`, docs commit `ed603bf` since). With-skill variant tree
+`50c37af`, docs commit `525d99f` since). With-skill variant tree
 hash `a78ffdfaaf4f` (canonical A), baseline `baseline-none`. This
 run postdates the convergence decision above and does not change
 it (see Conclusion below).
@@ -278,7 +278,7 @@ while Wilson/passes were already counted from `pass`. On
 finalverify it printed `delta_pp=0.0 normalized_gain=None
 bootstrap95=[0.0, 0.0]` with `sem=0.0` and micro/macro 1.0 in both
 arms next to artifact 0.3889/0.8889 (measured, reproduced before
-the fix). Fix commit `819df3a` ("fix: compute eval aggregate
+the fix). Fix commit `aeb5049` ("fix: compute eval aggregate
 delta on artifact pass"): primary metrics now use the binary
 artifact pass (explicit `artifact_pass`, then `pass_v2`, then
 `pass`, which equals `pass_v2` in v2-native rows); `pass_rate` is
@@ -324,5 +324,11 @@ follows from one fresh run at n=18/arm.
   post-iteration both-arm run behind the final-verification
   section (git-ignored tree; numbers also in
   `results-summary-final.json`).
-- `git show 0219d1d` — Variant A promotion diff.
-- `git show 819df3a` — aggregate.py artifact-pass fix.
+- `git show 50c37af` — Variant A promotion diff.
+- `git show aeb5049` — aggregate.py artifact-pass fix.
+
+Note (measured): a pre-push GH007 email-privacy rejection rewrote
+the author/committer email to the GitHub noreply address on the
+then-unpublished history; the tree hash is unchanged
+(`efed50173ead59b90121ff91c86a407328a3efb8`). Hashes in this doc
+are post-rewrite.

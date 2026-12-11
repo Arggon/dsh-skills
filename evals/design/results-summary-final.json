@@ -129,7 +129,7 @@
    "delta_vs_baseline_pp": 72.2,
    "delta_vs_previous_best_pp": 16.7,
    "previous_best_condition_id": "skillv0",
-   "decision": "PROMOTED (commit 0219d1d)",
+   "decision": "PROMOTED (commit 50c37af)",
    "source_results": {
     "results_jsonl": "evals/design/results/iter1A/results.jsonl",
     "summary_json": "evals/design/results/iter1A/summary.json"
@@ -238,10 +238,10 @@
  "canonical": {
   "condition_id": "iter1A",
   "label": "Variant A, promoted",
-  "commit": "0219d1d (feat: sharpen design skill trigger description)",
+  "commit": "50c37af (feat: sharpen design skill trigger description)",
   "skill_md_sha256": "877b2f5c38fefd44ec3a9a4d5db63a267862f52485dbde299558111026c38bcf",
   "skill_tree_hash_short": "a78ffdfaaf4f",
-  "skill_tree_hash_note": "runner.tree_hash(skills/design) recomputed from the current tree equals iter1A variant a78ffdfaaf4f; SKILL.md sha256 measured with sha256sum at HEAD 0219d1d",
+  "skill_tree_hash_note": "runner.tree_hash(skills/design) recomputed from the current tree equals iter1A variant a78ffdfaaf4f; SKILL.md sha256 measured with sha256sum at HEAD 50c37af",
   "metrics_alias_of": "iter1A",
   "n": 18,
   "artifact_passes": 18,
@@ -316,9 +316,9 @@
  "final_fresh_verification": {
   "run": "evals/design/results/finalverify",
   "source_results_jsonl": "evals/design/results/finalverify/results.jsonl",
-  "canonical_head_at_run": "0219d1d",
-  "docs_commit_since_run": "ed603bf",
-  "aggregate_fix_commit": "819df3a",
+  "canonical_head_at_run": "50c37af",
+  "docs_commit_since_run": "525d99f",
+  "aggregate_fix_commit": "aeb5049",
   "n_total": 36,
   "variant_tree_hash": "a78ffdfaaf4f",
   "baseline": {
@@ -375,7 +375,7 @@
   "aggregate_bug": {
    "mechanism": "pre-fix aggregate.py computed micro/macro/SEM/task means, delta_pp, normalized_gain and bootstrap from pass_rate (static fraction, 1.0 on all finalverify trials); Wilson/passes were already artifact pass-based",
    "before_finalverify": "delta_pp=0.0 normalized_gain=None bootstrap95=[0.0, 0.0] sem=0.0 (micro/macro 1.0 both arms beside artifact 0.3889/0.8889)",
-   "fix_commit": "819df3a",
+   "fix_commit": "aeb5049",
    "after_finalverify": "delta_pp=50.0 normalized_gain=0.8182 bootstrap95=[0.2222, 0.7222], sem 0.1182/0.0762",
    "old_rows_caveat": "v1 rows without pass_v2 fall back to v1 pass in the fixed aggregator (baseline 18/18 static binary); they do not reproduce the v2 regrade 5/18 from results.jsonl alone",
    "stored_summary_note": "per-run summary.json files predate the fix and still show pass_rate-based values; committed summary Wilson/SEM values were verified against binary artifact counts (all six conditions match) and are unchanged"
