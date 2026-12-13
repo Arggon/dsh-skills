@@ -1,0 +1,102 @@
+{
+ "schema": "eval-skill-summary/1",
+ "primary_metric": "mean grader score 0..1, intention-to-treat over assigned trials (trigger failure never folds into score)",
+ "skill": "openmono",
+ "run_id": "openmono-iter0",
+ "seed": 20261211,
+ "skill_dir": "/mnt/datos/Projects/dsh-skills/skills/openmono",
+ "variant": "38f7b521f8b1",
+ "isolate_home": true,
+ "seed_config": true,
+ "model": "deepseek/deepseek-flash",
+ "timeout_s": 300,
+ "arms": {
+  "without_skill": {
+   "n": 12,
+   "passes": 11,
+   "mean_score": 0.9083,
+   "sem_score": 0.083,
+   "macro_mean_score": 0.9083,
+   "pass_rate": 0.9167,
+   "wilson95_pass": [
+    0.6461,
+    0.9851
+   ],
+   "task_means": {
+    "T1": 1.0,
+    "T2": 0.6333,
+    "T3": 1.0,
+    "T4": 1.0
+   },
+   "triggered_n": 0,
+   "triggered_rate": 0.0,
+   "end_to_end_n": 11,
+   "end_to_end_rate": 0.9167
+  },
+  "with_skill": {
+   "n": 12,
+   "passes": 12,
+   "mean_score": 0.975,
+   "sem_score": 0.0131,
+   "macro_mean_score": 0.975,
+   "pass_rate": 1.0,
+   "wilson95_pass": [
+    0.7575,
+    1.0
+   ],
+   "task_means": {
+    "T1": 1.0,
+    "T2": 0.9,
+    "T3": 1.0,
+    "T4": 1.0
+   },
+   "triggered_n": 9,
+   "triggered_rate": 0.75,
+   "end_to_end_n": 9,
+   "end_to_end_rate": 0.75
+  }
+ },
+ "delta_score_pp": 6.67,
+ "delta_pass_pp": 8.33,
+ "per_task": [
+  {
+   "task": "T1",
+   "baseline_mean_score": 1.0,
+   "with_skill_mean_score": 1.0,
+   "delta_pp": 0.0,
+   "n_baseline": 3,
+   "n_with_skill": 3
+  },
+  {
+   "task": "T2",
+   "baseline_mean_score": 0.6333,
+   "with_skill_mean_score": 0.9,
+   "delta_pp": 26.67,
+   "n_baseline": 3,
+   "n_with_skill": 3
+  },
+  {
+   "task": "T3",
+   "baseline_mean_score": 1.0,
+   "with_skill_mean_score": 1.0,
+   "delta_pp": 0.0,
+   "n_baseline": 3,
+   "n_with_skill": 3
+  },
+  {
+   "task": "T4",
+   "baseline_mean_score": 1.0,
+   "with_skill_mean_score": 1.0,
+   "delta_pp": 0.0,
+   "n_baseline": 3,
+   "n_with_skill": 3
+  }
+ ],
+ "tasks": [
+  "T1",
+  "T2",
+  "T3",
+  "T4"
+ ],
+ "trials_per_task": 3
+}

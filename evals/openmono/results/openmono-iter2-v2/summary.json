@@ -1,0 +1,102 @@
+{
+ "schema": "eval-skill-summary/1",
+ "primary_metric": "mean grader score 0..1, intention-to-treat over assigned trials (trigger failure never folds into score)",
+ "skill": "openmono",
+ "run_id": "openmono-iter2-v2",
+ "seed": 20261211,
+ "skill_dir": "/tmp/opencode/openmono-variants/v2-checklist-order",
+ "variant": "4d455e002447",
+ "isolate_home": true,
+ "seed_config": true,
+ "model": "deepseek/deepseek-flash",
+ "timeout_s": 300,
+ "arms": {
+  "without_skill": {
+   "n": 12,
+   "passes": 12,
+   "mean_score": 1.0,
+   "sem_score": 0.0,
+   "macro_mean_score": 1.0,
+   "pass_rate": 1.0,
+   "wilson95_pass": [
+    0.7575,
+    1.0
+   ],
+   "task_means": {
+    "T1": 1.0,
+    "T2": 1.0,
+    "T3": 1.0,
+    "T4": 1.0
+   },
+   "triggered_n": 0,
+   "triggered_rate": 0.0,
+   "end_to_end_n": 12,
+   "end_to_end_rate": 1.0
+  },
+  "with_skill": {
+   "n": 12,
+   "passes": 12,
+   "mean_score": 1.0,
+   "sem_score": 0.0,
+   "macro_mean_score": 1.0,
+   "pass_rate": 1.0,
+   "wilson95_pass": [
+    0.7575,
+    1.0
+   ],
+   "task_means": {
+    "T1": 1.0,
+    "T2": 1.0,
+    "T3": 1.0,
+    "T4": 1.0
+   },
+   "triggered_n": 9,
+   "triggered_rate": 0.75,
+   "end_to_end_n": 9,
+   "end_to_end_rate": 0.75
+  }
+ },
+ "delta_score_pp": 0.0,
+ "delta_pass_pp": 0.0,
+ "per_task": [
+  {
+   "task": "T1",
+   "baseline_mean_score": 1.0,
+   "with_skill_mean_score": 1.0,
+   "delta_pp": 0.0,
+   "n_baseline": 3,
+   "n_with_skill": 3
+  },
+  {
+   "task": "T2",
+   "baseline_mean_score": 1.0,
+   "with_skill_mean_score": 1.0,
+   "delta_pp": 0.0,
+   "n_baseline": 3,
+   "n_with_skill": 3
+  },
+  {
+   "task": "T3",
+   "baseline_mean_score": 1.0,
+   "with_skill_mean_score": 1.0,
+   "delta_pp": 0.0,
+   "n_baseline": 3,
+   "n_with_skill": 3
+  },
+  {
+   "task": "T4",
+   "baseline_mean_score": 1.0,
+   "with_skill_mean_score": 1.0,
+   "delta_pp": 0.0,
+   "n_baseline": 3,
+   "n_with_skill": 3
+  }
+ ],
+ "tasks": [
+  "T1",
+  "T2",
+  "T3",
+  "T4"
+ ],
+ "trials_per_task": 3
+}

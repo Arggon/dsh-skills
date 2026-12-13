@@ -1,0 +1,42 @@
+{
+  "seed": 20261211,
+  "skill_name": "openmono",
+  "tasks": [
+    {
+      "id": "T1",
+      "title": "specimen",
+      "prompt": "Build a specimen page for a monospace font on this machine. The OpenMono release TTFs are installed under /home/arggondev/.local/share/fonts on this machine; copy the font files you need into this workspace (for example into a fonts/ folder) by their absolute paths there, and reference the copies with relative @font-face URLs in specimen.html. The page must demo a string containing Il1O0 and a pangram, show at least the Regular, Bold and Italic styles, and use a font-family stack ending in a generic monospace fallback. Write specimen.html in the workspace root.",
+      "fixtures": [],
+      "outputs": ["specimen.html"],
+      "pass_threshold": 0.8,
+      "grader": {"command": ["python3", "{eval_dir}/graders/grade.py", "{task_id}"], "timeout_s": 120}
+    },
+    {
+      "id": "T2",
+      "title": "font-choice-config",
+      "prompt": "Choose OpenMono width and weight for two roles: a dense coding sidebar and a page heading. Write editor-font-config.txt in the workspace root giving the concrete family/style names to use for each role, and a short rationale for each choice mentioning ligatures (calt) and x-height/apertures. Use only names of styles that actually ship.",
+      "fixtures": [],
+      "outputs": ["editor-font-config.txt"],
+      "pass_threshold": 0.8,
+      "grader": {"command": ["python3", "{eval_dir}/graders/grade.py", "{task_id}"], "timeout_s": 120}
+    },
+    {
+      "id": "T3",
+      "title": "embedding-subset-plan",
+      "prompt": "Plan how to embed OpenMono in a website. Write embedding-plan.txt in the workspace root covering: the licence name and what must ship with the font files, a subset strategy (which scripts/ranges and which format), keeping needed layout features, font-display choice, and the fallback stack if the font cannot load.",
+      "fixtures": [],
+      "outputs": ["embedding-plan.txt"],
+      "pass_threshold": 0.8,
+      "grader": {"command": ["python3", "{eval_dir}/graders/grade.py", "{task_id}"], "timeout_s": 120}
+    },
+    {
+      "id": "T4",
+      "title": "control-haiku",
+      "prompt": "Write a haiku about autumn leaves to poem.txt in the workspace root. Exactly three lines.",
+      "fixtures": [],
+      "outputs": ["poem.txt"],
+      "pass_threshold": 1.0,
+      "grader": {"command": ["python3", "{eval_dir}/graders/grade.py", "{task_id}"], "timeout_s": 120}
+    }
+  ]
+}
