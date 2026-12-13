@@ -77,6 +77,19 @@ Upstream-internal notes behind a few pointers below are collected in [strobe-ups
   `--check --head "<cmd>"` (and `--base "<cmd>"`) runs each once: `cpu.work · run.duration ·
   memory.peak`. With `--check` every `--noworse` exits 2 (a command gives no exact counter): drop
   `--check` and use `--noworse cpu.work=2%`.
+- A two-command verdict written to a file: `strobe status` first (leave a running daemon running; never `up`/`leave` for a measurement), then a timed paired run with at least eight pairs, `--plan`/`--check` first only as a smoke step. Keep the ask's order: base is the first/reference command named, head is the second, so strobe's percent is `(head-base)/base`; never swap them to make the percent small. Write the file with every field, in this shape:
+
+  ```text
+  primary_metric: run.duration
+  base_<name>: <value> µs
+  head_<name>: <value> µs
+  percent_difference: <signed percent>%
+  verdict: <faster|slower|same>
+  conclusion: <name> is faster|slower than <other> on run.duration
+  experiment_id: exp_…
+  ```
+
+  If the ask is whether a difference is real or overhead/noise, add: `difference` (head minus base, strobe's `shift` when it prints one), the overhead figure strobe reports (`OverheadBudget` µs/run or `self` share), and the interval. Call it `real` only when the difference is far larger than that overhead and the interval excludes no-change; never call a `--check` or single-pair value a verdict.
 - `ShellLine`: `&&`, `||`, pipes and redirects run through the platform shell. Its startup counts.
   Plain external commands use PATH; use `./tool` or `.\tool.exe` to measure each variant's build.
 - `--aa --head .` checks the method on this machine (same build both sides).

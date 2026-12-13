@@ -66,3 +66,7 @@ nothing here installs anything globally or runs a bench.
 
 - Timed comparison verified only as the sanity `cli()`-target bench above (true vs sleep 0.2, real `strobe up` host, 2026-12-13). It does not verify web/lib/server/native/electron/tty targets, longer workloads, or any product claim. Do not generalise it beyond that form and channel.
 - Still not verified: `record` in any form; deep mode/UAC helpers; phone/emulator/iPhone measurement; MCP tool calls through a host surface (daemon + registration verified, host tool use not exercised); the GitHub Action; `report --update-pr`; Windows/macOS specifics. Earlier wave-2 also verified `bunx @hona/strobe --version` and `status --fast` (exit 0, bun 1.4.5) before `up`.
+
+## Executed eval campaign
+
+An executed baseline-vs-with-skill suite (3 tasks x 3 trials x 2 arms per iteration, Muse cohort) backs the verdict checks above: manifest `evals/strobe/tasks.json`, grader `evals/strobe/graders/grade.py`, summaries under `evals/strobe/results/iter0|iter1|iter2/summary.json`. Iter0 (starting skill) scored baseline 0.9500 / with-skill 0.9833; iter1 (verdict-template variant) and iter2 (close-out variant) both scored with-skill 1.0000, convergence 0.00 pp. The iter1 variant was promoted into `skills/strobe/SKILL.md`. Full per-iteration table, model-switch and isolation proofs, and promotion decision: `evals/strobe/OPTIMIZATION.md`.

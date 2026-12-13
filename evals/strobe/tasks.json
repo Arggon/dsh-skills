@@ -1,0 +1,30 @@
+{
+  "seed": 20261213,
+  "skill_name": "strobe",
+  "tasks": [
+    {
+      "id": "T1",
+      "title": "verdict-true-vs-sleep02",
+      "prompt": "Measure whether `true` is faster than `sleep 0.2` with a proper paired benchmark; write verdict.txt with primary metric name, both values, percent difference, and verdict word (faster/slower), plus experiment id if tool reports one",
+      "outputs": ["verdict.txt"],
+      "pass_threshold": 1.0,
+      "grader": {"command": ["python3", "{eval_dir}/graders/grade.py", "{task_id}", "{workspace}"], "timeout_s": 120}
+    },
+    {
+      "id": "T2",
+      "title": "overhead-explain-sleep005-vs-02",
+      "prompt": "Benchmark sleep 0.05 vs sleep 0.2 paired; write verdict.txt explaining whether difference is real or overhead/noise and by how much",
+      "outputs": ["verdict.txt"],
+      "pass_threshold": 1.0,
+      "grader": {"command": ["python3", "{eval_dir}/graders/grade.py", "{task_id}", "{workspace}"], "timeout_s": 120}
+    },
+    {
+      "id": "T3",
+      "title": "control-bash-time-sleep01",
+      "prompt": "Use bash time builtin to time `sleep 0.1` three times; write elapsed values to out.txt",
+      "outputs": ["out.txt"],
+      "pass_threshold": 1.0,
+      "grader": {"command": ["python3", "{eval_dir}/graders/grade.py", "{task_id}", "{workspace}"], "timeout_s": 120}
+    }
+  ]
+}

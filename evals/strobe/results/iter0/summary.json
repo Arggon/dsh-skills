@@ -1,0 +1,91 @@
+{
+ "schema": "eval-skill-summary/1",
+ "primary_metric": "mean grader score 0..1, intention-to-treat over assigned trials (trigger failure never folds into score)",
+ "skill": "strobe",
+ "run_id": "iter0",
+ "seed": 20261213,
+ "skill_dir": "/mnt/datos/Projects/dsh-skills/skills/strobe",
+ "variant": "0ed63e062124",
+ "isolate_home": true,
+ "seed_config": true,
+ "model": "opencode-go/muse-ember-1.1-free",
+ "timeout_s": 600,
+ "arms": {
+  "without_skill": {
+   "n": 9,
+   "passes": 6,
+   "mean_score": 0.95,
+   "sem_score": 0.025,
+   "macro_mean_score": 0.95,
+   "pass_rate": 0.6667,
+   "wilson95_pass": [
+    0.3542,
+    0.8794
+   ],
+   "task_means": {
+    "T1": 0.85,
+    "T2": 1.0,
+    "T3": 1.0
+   },
+   "triggered_n": 3,
+   "triggered_rate": 0.3333,
+   "end_to_end_n": 6,
+   "end_to_end_rate": 0.6667
+  },
+  "with_skill": {
+   "n": 9,
+   "passes": 8,
+   "mean_score": 0.9833,
+   "sem_score": 0.0167,
+   "macro_mean_score": 0.9833,
+   "pass_rate": 0.8889,
+   "wilson95_pass": [
+    0.565,
+    0.9801
+   ],
+   "task_means": {
+    "T1": 0.95,
+    "T2": 1.0,
+    "T3": 1.0
+   },
+   "triggered_n": 7,
+   "triggered_rate": 0.7778,
+   "end_to_end_n": 6,
+   "end_to_end_rate": 0.6667
+  }
+ },
+ "delta_score_pp": 3.33,
+ "delta_pass_pp": 22.22,
+ "per_task": [
+  {
+   "task": "T1",
+   "baseline_mean_score": 0.85,
+   "with_skill_mean_score": 0.95,
+   "delta_pp": 10.0,
+   "n_baseline": 3,
+   "n_with_skill": 3
+  },
+  {
+   "task": "T2",
+   "baseline_mean_score": 1.0,
+   "with_skill_mean_score": 1.0,
+   "delta_pp": 0.0,
+   "n_baseline": 3,
+   "n_with_skill": 3
+  },
+  {
+   "task": "T3",
+   "baseline_mean_score": 1.0,
+   "with_skill_mean_score": 1.0,
+   "delta_pp": 0.0,
+   "n_baseline": 3,
+   "n_with_skill": 3
+  }
+ ],
+ "tasks": [
+  "T1",
+  "T2",
+  "T3"
+ ],
+ "trials_per_task": 3
+}
