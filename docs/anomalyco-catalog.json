@@ -1484,8 +1484,8 @@
     "tier": "B",
     "tier_reason": "upstream skill found; drives isolated OpenCode instances",
     "skill_status": "ported",
-    "smoke_status": "PASS bun 1.4.5 bunx --help/--version; clone bun run check",
-    "status_notes": "Ported; wave-2 bun on PATH, launch still unverified.",
+    "smoke_status": "PASS bun 1.4.5 bunx --help/--version; clone bun run check; Wave-1 scripted run PASS screenshot; live start PARTIAL port held by host Rune",
+    "status_notes": "Ported; Wave-1 scripted launch PASS, live start/send/stop blocked by managed port conflict; GUI/Desktop unverified.",
     "inferred_fields": "type,platforms,install,tier,tier_reason"
   },
   {
