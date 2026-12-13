@@ -203,9 +203,11 @@ of 0.8241 is the honest statement of what 18/18 at n=18 proves.
   (12/12 applicable in every arm here), so the audit gate is what
   discriminated.
 - **Model sampling unseeded** (see seed note above).
-- **Harness proxy.** deepseek-harness loading is proxied by the
-  `.agents/skills` copy inside the opencode trial harness; real
-  deepseek-harness behaviour was not tested.
+- **Harness proxy (earlier runs).** deepseek-harness loading in the
+  earlier eval runs was proxied by the `.agents/skills` copy inside
+  the opencode trial harness; real deepseek-harness behaviour was
+  not tested in those runs. The native deepseek-harness run below
+  supersedes the harness-loading evidence for that limitation.
 - **Mixed provenance.** Baseline/v0 v2 numbers are a regrade of
   v1-run artifacts (`results-summary-v2.json` is the source);
   iter1/iter2 numbers are v2-native runner runs. Both go through
@@ -332,3 +334,72 @@ the author/committer email to the GitHub noreply address on the
 then-unpublished history; the tree hash is unchanged
 (`efed50173ead59b90121ff91c86a407328a3efb8`). Hashes in this doc
 are post-rewrite.
+
+## Native deepseek-harness verification (2026-12-13)
+
+Measured (native run, reproduced from raw artifacts by an
+independent verification pass and an evidence hunt; numbers below
+were spot-checked again before this doc was written — clone HEAD,
+artifact size, and skill SHA all matched):
+
+- **Evidence level:** native CLI, headless profile. This is the
+  first run in this repo that loaded the skill inside a real
+  deepseek-harness process rather than the opencode trial harness
+  proxy described in Limitations above.
+- **Harness:** deepseek-harness v0.2.3-alpha.4 at
+  `~/Projects/deepseek-harness`, invoked as
+  `node apps/cli/lib/bin.js headless --patch <muse.patch> --json --approval-policy never`
+  (no model flag; model selection is patch-based).
+- **Model-selection arbiter:** `--dump-config` with the patch file
+  showed provider `opencode-go` and model
+  `opencode-go/muse-ember-1.1-free` selected (a patched-by line
+  naming `muse.patch.yml`); `glm-5.3` appeared only as an
+  available model id.
+- **Fresh clone:** `git clone` HEAD
+  `6d9956bd9109f2a7e3c2a78cd267dde4e8c463e9` at
+  `/tmp/opencode/dsh-native-test` (canonical repo clean at that
+  HEAD before the run).
+- **Skill install:** copied the clone's `skills/design` to
+  `.agents/skills/design` inside the clone (dsh discovers skills
+  at rank-200 root `.agents/skills`; the clone's `skills/` alone
+  is not discovered). `SKILL.md` sha256
+  `877b2f5c38fefd44ec3a9a4d5db63a267862f52485dbde299558111026c38bcf`.
+- **Session and serving evidence:** session
+  `session-e1f5ee57-10a7-438b-917f-b1cc6d6aaa86`, stored generically
+  at `~/.dsh/sessions/.../session.v4.jsonl.zstd` (no credential
+  files were read for this record). Harness-recorded fields:
+  request/header and request/context config provider/model =
+  `opencode-go` / `opencode-go/muse-ember-1.1-free`; per-message
+  source fields the same; system message "powered by the
+  opencode-go/muse-ember-1.1-free model". Counts in the store:
+  provider x55, model x53. Caveat: this is harness-recorded
+  attribution; no upstream HTTP receipt was inspected.
+- **Prompt naturalness:** the stored user prompt (user/message
+  seq 9) is a natural Río Fit request with no explicit
+  skill-load instruction.
+- **Skill load:** the first tool call in the transcript is the
+  skill tool loading design, completed, with base dir the clone's
+  `.agents/skills/design`; then the create/page/check references
+  were read and an audit loop ran to must-fix none.
+- **Artifact (in the test clone, not committed):**
+  `prototypes/rio-fit.html` (34352 bytes; path in the test clone
+  was `/tmp/opencode/dsh-native-test/prototypes/rio-fit.html`).
+- **Grades:** static checks 26/26 pass (execution and independent
+  re-check). Cloned audit rerun by the independent verifier:
+  exit 0, total 0, per-width `[[1440, 0], [390, 0]]`,
+  sha-identical to the claimed audit (`78ca1ffe…`). Advisories
+  (not must-fix, still open): repeatedText, leftEdge@390, and
+  unverifiedContrast 17/width.
+- **Caveats:** single task, single run; harness-recorded model
+  attribution only (no upstream HTTP receipt); advisories above
+  remain.
+- **Cleanup:** the CLI test path started no web server; a
+  pre-existing `127.0.0.1:3080` listener (pid 2932936, a
+  pre-existing user instance found again on the spot-check) was
+  untouched; the canonical repo was clean at
+  `6d9956bd9109f2a7e3c2a78cd267dde4e8c463e9` before this doc edit.
+
+Machine-readable record:
+`evals/design/results-summary-native.json`. No skill or eval
+code changed for this verification; the `/tmp` artifact,
+transcripts, and session stores are not committed.

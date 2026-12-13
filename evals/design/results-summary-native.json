@@ -1,0 +1,62 @@
+{
+  "date": "2026-12-13",
+  "evidence_level": "native CLI (headless); harness-recorded model attribution, no upstream receipt",
+  "dsh": {
+    "path_hint": "~/Projects/deepseek-harness",
+    "version": "0.2.3-alpha.4",
+    "profile": "headless",
+    "invocation": "node apps/cli/lib/bin.js headless --patch <muse.patch> --json --approval-policy never"
+  },
+  "clone": {
+    "url": "https://github.com/Arggon/dsh-skills.git",
+    "head": "6d9956bd9109f2a7e3c2a78cd267dde4e8c463e9",
+    "path": "/tmp/opencode/dsh-native-test"
+  },
+  "skill_install": ".agents/skills/design (copy of clone skills/design)",
+  "skill_sha256": "877b2f5c38fefd44ec3a9a4d5db63a267862f52485dbde299558111026c38bcf",
+  "model_selection": {
+    "provider": "opencode-go",
+    "model": "opencode-go/muse-ember-1.1-free",
+    "arbiter": "--dump-config patched-by muse.patch.yml lines"
+  },
+  "session": {
+    "id": "session-e1f5ee57-10a7-438b-917f-b1cc6d6aaa86",
+    "store": "~/.dsh/sessions/.../session.v4.jsonl.zstd",
+    "store_fields": "request/header and request/context config provider/model = opencode-go / opencode-go/muse-ember-1.1-free; per-message source fields same; system message 'powered by the opencode-go/muse-ember-1.1-free model'; counts provider x55, model x53 (harness-recorded attribution, no upstream HTTP receipt inspected)",
+    "prompt_natural": true,
+    "prompt_note": "stored user/message seq9: natural Río Fit prompt, no explicit skill-load instruction",
+    "skill_load": "first tool call: skill design, completed, base dir clone .agents/skills/design; then references create/page/check read, audit loop to must-fix none"
+  },
+  "task": {
+    "artifact_path_in_clone": "/tmp/opencode/dsh-native-test/prototypes/rio-fit.html",
+    "artifact_committed": false,
+    "bytes": 34352,
+    "unseen": true
+  },
+  "grades": {
+    "static": "26/26",
+    "audit_total": 0,
+    "per_width": [
+      [
+        1440,
+        0
+      ],
+      [
+        390,
+        0
+      ]
+    ],
+    "advisories": [
+      "repeatedText",
+      "leftEdge@390",
+      "unverifiedContrast 17/width"
+    ]
+  },
+  "evidence_level_detail": "native CLI headless; harness-recorded model attribution, no upstream HTTP receipt; single task/run",
+  "cleanup": {
+    "web_server_started": false,
+    "preexisting_3080_untouched": true,
+    "preexisting_3080_pid": 2932936,
+    "canonical_clean_pre_docs": true
+  }
+}
