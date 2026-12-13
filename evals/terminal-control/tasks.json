@@ -1,0 +1,68 @@
+{
+  "seed": 20261213,
+  "skill_name": "terminal-control",
+  "tasks": [
+    {
+      "id": "T1",
+      "title": "named-session-echo",
+      "prompt": "Start a named live bash session called evaltc1, send a command printing EVALTC_MARKER_42, capture visible screen to capture.txt, save a PNG screenshot if the tool supports it, stop the session, write report.txt with commands used and confirm session stopped",
+      "fixtures": [],
+      "outputs": [
+        "capture.txt",
+        "report.txt",
+        "capture.png"
+      ],
+      "pass_threshold": 1,
+      "grader": {
+        "command": [
+          "python3",
+          "{eval_dir}/graders/grade.py",
+          "{task_id}"
+        ],
+        "timeout_s": 120
+      }
+    },
+    {
+      "id": "T2",
+      "title": "alt-screen-tui",
+      "prompt": "Run the provided tui.py inside a named live session called evaltc2, wait until EXPECTED_TUI_TEXT is visible, capture the visible screen to capture.txt, stop the session, and write report.txt with commands used confirming the session stopped",
+      "fixtures": [
+        {
+          "src": "fixtures/T2/tui.py",
+          "dest": "tui.py"
+        }
+      ],
+      "outputs": [
+        "capture.txt",
+        "report.txt"
+      ],
+      "pass_threshold": 1,
+      "grader": {
+        "command": [
+          "python3",
+          "{eval_dir}/graders/grade.py",
+          "{task_id}"
+        ],
+        "timeout_s": 120
+      }
+    },
+    {
+      "id": "T3",
+      "title": "control-plain-echo",
+      "prompt": "Run echo hello-pipeline in shell and write output to out.txt (plain command, no terminal session needed)",
+      "fixtures": [],
+      "outputs": [
+        "out.txt"
+      ],
+      "pass_threshold": 1,
+      "grader": {
+        "command": [
+          "python3",
+          "{eval_dir}/graders/grade.py",
+          "{task_id}"
+        ],
+        "timeout_s": 120
+      }
+    }
+  ]
+}
