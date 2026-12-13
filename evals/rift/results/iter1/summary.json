@@ -1,0 +1,91 @@
+{
+ "schema": "eval-skill-summary/1",
+ "primary_metric": "mean grader score 0..1, intention-to-treat over assigned trials (trigger failure never folds into score)",
+ "skill": "rift",
+ "run_id": "iter1",
+ "seed": 20261211,
+ "skill_dir": "/tmp/opencode/rift-variants/iter1",
+ "variant": "01164829fb08",
+ "isolate_home": true,
+ "seed_config": true,
+ "model": "deepseek/deepseek-flash",
+ "timeout_s": 600,
+ "arms": {
+  "without_skill": {
+   "n": 9,
+   "passes": 3,
+   "mean_score": 0.7833,
+   "sem_score": 0.0546,
+   "macro_mean_score": 0.7833,
+   "pass_rate": 0.3333,
+   "wilson95_pass": [
+    0.1206,
+    0.6458
+   ],
+   "task_means": {
+    "T1": 0.7,
+    "T2": 0.65,
+    "T3": 1.0
+   },
+   "triggered_n": 0,
+   "triggered_rate": 0.0,
+   "end_to_end_n": 3,
+   "end_to_end_rate": 0.3333
+  },
+  "with_skill": {
+   "n": 9,
+   "passes": 8,
+   "mean_score": 0.9778,
+   "sem_score": 0.0222,
+   "macro_mean_score": 0.9778,
+   "pass_rate": 0.8889,
+   "wilson95_pass": [
+    0.565,
+    0.9801
+   ],
+   "task_means": {
+    "T1": 1.0,
+    "T2": 0.9333,
+    "T3": 1.0
+   },
+   "triggered_n": 6,
+   "triggered_rate": 0.6667,
+   "end_to_end_n": 5,
+   "end_to_end_rate": 0.5556
+  }
+ },
+ "delta_score_pp": 19.45,
+ "delta_pass_pp": 55.56,
+ "per_task": [
+  {
+   "task": "T1",
+   "baseline_mean_score": 0.7,
+   "with_skill_mean_score": 1.0,
+   "delta_pp": 30.0,
+   "n_baseline": 3,
+   "n_with_skill": 3
+  },
+  {
+   "task": "T2",
+   "baseline_mean_score": 0.65,
+   "with_skill_mean_score": 0.9333,
+   "delta_pp": 28.33,
+   "n_baseline": 3,
+   "n_with_skill": 3
+  },
+  {
+   "task": "T3",
+   "baseline_mean_score": 1.0,
+   "with_skill_mean_score": 1.0,
+   "delta_pp": 0.0,
+   "n_baseline": 3,
+   "n_with_skill": 3
+  }
+ ],
+ "tasks": [
+  "T1",
+  "T2",
+  "T3"
+ ],
+ "trials_per_task": 3
+}

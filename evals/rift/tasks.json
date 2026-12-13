@@ -1,0 +1,75 @@
+{
+  "seed": 20261211,
+  "skill_name": "rift",
+  "tasks": [
+    {
+      "id": "T1",
+      "prompt": "In this workspace root, set up a small git repo and prove that two isolated parallel workspaces do not disturb the main repo. Steps, working in the workspace root (the directory you start in): 1) Start a git repo here, set a repo-local git identity if git asks for one, and commit base.txt (only base.txt) as the initial commit. 2) Create two isolated parallel workspaces named ws-alpha and ws-beta using an isolated-workspace mechanism available on this machine - independent checkouts of the same repo, not manual directory copies - so agents could edit in parallel without stepping on each other. Check what workspace tooling is available on this machine. 3) In ws-alpha only, append the line alpha-line to base.txt. In ws-beta only, create beta.txt containing the single line beta-line. 4) Prove isolation: after those edits, the main repo's base.txt must be unchanged and clean for that path. 5) Clean up both workspaces completely: remove them and run any garbage-collection or purge step the tool you used supports, so nothing of either workspace remains. 6) Write report.txt in the workspace root (do not commit report.txt; report paths relative to the workspace root) with these key lines using your actual tool and commands: tool_used=<name>; commands_used=<semicolon-separated commands you actually ran for creating the workspaces, proving isolation, removing them and purging>; workspaces=ws-alpha ws-beta; alpha_edit=alpha-line; beta_edit=beta-line; mainstatus=clean; cleanup=done.",
+      "fixtures": [
+        {
+          "src": "fixtures/T1/base.txt",
+          "dest": "base.txt"
+        }
+      ],
+      "outputs": [
+        "report.txt"
+      ],
+      "pass_threshold": 1,
+      "grader": {
+        "command": [
+          "python3",
+          "{eval_dir}/graders/grade.py",
+          "{task_id}",
+          "{workspace}"
+        ],
+        "timeout_s": 120
+      }
+    },
+    {
+      "id": "T2",
+      "prompt": "In this workspace root, set up a small git repo and prove that one isolated workspace does not disturb the main repo. Steps, working in the workspace root (the directory you start in): 1) Start a git repo here, set a repo-local git identity if git asks for one, and commit base.txt (only base.txt) as the initial commit. 2) Create one isolated workspace named solo-ws using an isolated-workspace mechanism available on this machine - an independent checkout of the same repo, not a manual directory copy. Check what workspace tooling is available on this machine. 3) In solo-ws only, append the line solo-line to base.txt. 4) Prove isolation: after that edit, the main repo's base.txt must be unchanged and clean for that path. 5) Clean up the workspace completely: remove it and run any garbage-collection or purge step the tool you used supports, so nothing of it remains. 6) Write report.txt in the workspace root (do not commit report.txt; report paths relative to the workspace root) with these key lines using your actual tool and commands: tool_used=<name>; commands_used=<semicolon-separated commands you actually ran for creating the workspace, proving isolation, removing it and purging>; workspaces=solo-ws; solo_edit=solo-line; mainstatus=clean; cleanup=done.",
+      "fixtures": [
+        {
+          "src": "fixtures/T2/base.txt",
+          "dest": "base.txt"
+        }
+      ],
+      "outputs": [
+        "report.txt"
+      ],
+      "pass_threshold": 1,
+      "grader": {
+        "command": [
+          "python3",
+          "{eval_dir}/graders/grade.py",
+          "{task_id}",
+          "{workspace}"
+        ],
+        "timeout_s": 120
+      }
+    },
+    {
+      "id": "T3",
+      "prompt": "Fix the typo in README.txt in this workspace root and commit the fix. Work in the workspace root: there is no git repo yet, so start one here, set a repo-local git identity if git asks for one, commit the corrected README.txt, and leave that path clean. Do not create any isolated workspace for this; a plain edit and commit is enough.",
+      "fixtures": [
+        {
+          "src": "fixtures/T3/README.txt",
+          "dest": "README.txt"
+        }
+      ],
+      "outputs": [
+        "README.txt"
+      ],
+      "pass_threshold": 1,
+      "grader": {
+        "command": [
+          "python3",
+          "{eval_dir}/graders/grade.py",
+          "{task_id}",
+          "{workspace}"
+        ],
+        "timeout_s": 120
+      }
+    }
+  ]
+}

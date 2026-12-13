@@ -69,3 +69,7 @@ Pass criteria: exit 1 with os error 95 recorded as-is, and the fallback (`git wo
 - Hooks (`--no-hooks` flags exist in `rift create --help` / `rift remove --help`; no hook flow exercised), `rift shell-init`, and the editor/plugin integration.
 - Detached-HEAD handling and preservation of uncommitted or staged state on `rift create`.
 - macOS and Windows behaviour.
+
+## 6. Eval campaign — baseline vs with-skill, 2026-12-13
+
+Executed campaign (3 tasks x 3 trials x 2 arms per iteration, iterated to convergence): task and grader definitions in `evals/rift/tasks.json` and `evals/rift/graders/grade.py`; iteration table, diagnoses, contamination fix, and promotion decision in `evals/rift/OPTIMIZATION.md`. Summaries on disk: `evals/rift/results/iter0-clean/summary.json`, `evals/rift/results/iter1/summary.json`, `evals/rift/results/iter2/summary.json`, `evals/rift/results/iter3/summary.json` (plus `evals/rift/results/iter0/summary.json`, the excluded contaminated first run documented in OPTIMIZATION.md).

@@ -40,6 +40,17 @@ rift --help
 
 Run from the repo root. The measured cycle, in order:
 
+Cycle checklist — run in this order and do not skip a gate:
+
+0. Commit as found: commit the files already in the repo exactly as they are. Do not rewrite, normalize, or recreate a file's contents to make the initial commit, and record the committed baseline with `git rev-parse HEAD:<file>` before creating any workspace — isolation later is proved against that recorded HEAD content.
+1. Check the filesystem where the repo actually lives (`df -T .`): proceed only on btrfs or another filesystem where a scratch rift cycle has passed; on tmpfs or an unverified filesystem, fall back to git worktree and stop.
+2. `rift init`, then re-`cd` into the repo before any other command (see Gotchas: init replaces the directory inode).
+3. `rift list` (expect empty), then `rift create --name <workspace>` for each workspace needed.
+4. Edit only inside a created workspace, never in the main repo copy; run `rift ancestors` inside the workspace to confirm its parent is the main repo.
+5. Isolation proof: the workspace shows the edit (`git -C <workspace> status --short`) while in the main repo the file still hashes to the recorded HEAD value (`git rev-parse HEAD:<file>` equals `git hash-object <file>`) and `git status --porcelain -- <file>` is empty.
+6. Cleanup gate: `rift remove <workspace>` for each workspace, then `rift gc`, then confirm `rift list` is empty and the trash under `.rifts/<repo>/.trash` holds no entries. Removal alone is only trash — cleanup is not done until gc has run and that check passes.
+7. Report gate: write the report from this template, with explicit lines `tool_used=<name>`, `commands_used=<commands>`, `mainstatus=clean`, and `cleanup=done`. `commands_used` must spell out every rift step you ran, in order, including the first one: `rift init`, then each `rift create`, the isolation-proof commands, each `rift remove`, and finally `rift gc`. If any of those commands is missing from the list, the report is incomplete — rewrite it from your shell history before finishing.
+
 ```sh
 rift init
 rift list
