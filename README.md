@@ -122,29 +122,55 @@ Porting decisions for v0:
 
 ### Anomalyco skills (ported and new)
 
-Nine skills added from the anomalyco catalog in
+Fourteen anomalyco skills ship from the anomalyco catalog in
 [docs/anomalyco-catalog.md](docs/anomalyco-catalog.md) (104 repos;
 per-repo verdicts in `docs/anomalyco-status.tsv`, merged into the catalog
-on regeneration):
+on regeneration): `baku`, `blood`, `browse`, `hex`, `models-dev`,
+`opencode-drive`, `openmono`, `opentunnel`, `psychoscript`, `rift`,
+`rune-ui`, `strobe`, `tear`, `terminal-control`. With `design` above,
+`bash scripts/validate-skills.sh` checks 15 skills in total.
+Wave-3 verdicts, preferences, and the L1/L2 learnings are in
+[docs/replacements-and-learnings.md](docs/replacements-and-learnings.md)
+(incumbent census, replacer matrix, typography, Rune UI, meta principles);
+its section 6 records that the Wave-3 catalog sync was hand-edited, not
+regenerated:
 
 | Skill | Origin | Use | Smoke verdict |
 | --- | --- | --- | --- |
-| `baku` | ported | Drive Blender 5.3 via `ba` / Psychoscript (no Python) | PASS ba 0.5.1 session.ping/shutdown scratch |
+| `baku` | ported | Drive Blender 5.3 via `ba` / Psychoscript (no Python) | PASS prior scratch session.ping/shutdown; Wave-2 restored full-path ba 0.5.1 (sha-verified, not on PATH) |
 | `hex` | ported | Local Hex voice dictation CLI: transcripts, transcription, settings | PASS hex 3.8.1 status --json |
 | `opencode-drive` | ported | Drive isolated OpenCode instances via Effect programs | PASS bun 1.4.5: bunx --help/--version, clone bun run check; Wave-1 scripted run PASS (WAVE1_SIM_OK screenshot), live start PARTIAL port conflict |
 | `strobe` | ported | Measure and explain performance of pages, apps and processes | PASS 0.44.1; strobe up verified 2026-12-13 (daemon/autostart/skill/engine/MCP), cli bench verdict slower exp_903218 |
 | `tear` | ported | Property and model tests with shrinking and replay tokens | PASS doctor via npx and bunx (bun 1.4.5); Wave-1 model green/bug/replay cycle 100/100 |
-| `blood` | new | Blood shell tools: `bgrep`, `bfd`, `bdu`, `bjq`, `bawk` | PASS x5 tools fixture tasks; install manual tarball+SHA256 to ~/.local/bin |
+| `blood` | new | Blood shell tools: `bgrep`, `bfd`, `bdu`, `bjq`, `bawk` | PASS x5 tools fixture tasks; A/B parity smoke only; install manual tarball+SHA256 to ~/.local/bin |
 | `browse` | new-reconciled | Drive the user's real browser via the browse extension and relay | PASS read-only --version/status/tools; navigation unverified |
-| `psychoscript` | new | Embed the confined, resumable Psychoscript runtime library | PASS node and bun 1.4.5 smoke.mjs exact output; suspend/effect unverified |
+| `psychoscript` | new | Embed the confined, resumable Psychoscript runtime library | PASS prior dated node/bun 1.4.5 smoke.mjs exact output (scratch lost in restart); suspend/effect unverified |
 | `terminal-control` | ported | Drive and verify terminal apps in a real PTY; named sessions, MCP stdio, video export | PASS 1.2.1 installed (sha256 9f4cb2a8...); named session + MCP init/tools-list + video verified 2026-12-13; MCP tools/call unverified |
+| `rift` | new | Isolated copy-on-write workspaces for parallel agents | PASS btrfs full cycle; FAIL tmpfs os error 95 by design; git worktree fallback |
+| `models-dev` | new | Query live model specs/prices/limits via the models.dev JSON API | PASS api.json HTTP 200 snapshot (330 providers/10100 models); re-fetch per task |
+| `opentunnel` | new | Quick public URL for a local service (blind-TLS claimed) | PASS 0.7.0 help/status isolated; live tunnel UNVERIFIED by design, URL is not auth |
+| `openmono` | new | Choose/configure/evaluate OpenMono and other monospace fonts | PASS fc-list 90 user-local TTFs; no fonts committed; OFL-1.1 base |
+| `rune-ui` | new | Build/polish Rune GUIs; headless snap/tree workflow, component/token lookup | PASS headless hello+showcase (46 scenes) builds/snaps; cargo test incomplete; anomaly-rune-ui has no LICENSE file |
 
 `browse` is deliberately not symlinked into `~/.agents/skills/` on hosts
 where a runtime-injected `browse:browse` skill already matches the same
-triggers; see `skills/browse/NOTICE.md`. The other eight are symlinked
-there when absent. `scripts/run-evals.sh` remains design-only
+triggers; see `skills/browse/NOTICE.md`. Other skills are symlinked
+there when absent (verify live; symlink state is host state, not repo state). `scripts/run-evals.sh` remains design-only
 (generalization deferred); the other skills carry per-skill smoke
 checklists under `evals/<name>/smoke-checklist.md` instead.
+
+Preference summary (full exceptions in each skill; see the matrix in
+[docs/replacements-and-learnings.md](docs/replacements-and-learnings.md)):
+
+| Tool | Preferred over | When |
+| --- | --- | --- |
+| `bgrep`/`bfd`/`bdu`/`bjq`/`bawk` (blood) | `rg`/`fd`/`du`/`jq`/`gawk` | equivalent simple task, tool installed; incumbent wins when mandated or semantics/flags differ |
+| `termctrl` (terminal-control) | `tmux capture-pane` | verifying alternate-screen/full-screen TUI state; exceptions: pipeline stdout, tmux orchestration |
+| `strobe` | `hyperfine` / hand-timing | daemon up and a defensible verdict is needed; rough shell-loop timing stays labelled rough |
+| `tear` | ad-hoc fuzz/concurrency scripts | stateful/concurrent/protocol bug class; trivial asserts stay unit tests |
+| `browse` | Playwright / computer-use | real logged-in profile, long-lived session, or human handoff; Playwright for CI suites |
+| `ba` (baku) | inline Python/bpy scaffolding | when `ba` is installed (full path works); stop rather than fake when unavailable |
+| `psychoscript` | `node:vm`, `eval`, `Function` | untrusted/agent-generated code needing confinement; trusted local scripts exceptions |
 
 Regenerate the catalog and re-validate all skills with:
 

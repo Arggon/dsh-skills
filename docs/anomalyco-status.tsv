@@ -1,37 +1,49 @@
 name	skill_status	smoke_status	notes
-baku	ported	PASS ba 0.5.1 session.ping/shutdown scratch	Ported; scratch session.ping/shutdown via ba 0.5.1.
+baku	ported	PASS ba 0.5.1 session.ping/shutdown scratch (prior); Wave-2 restored full-path ba 0.5.1 sha-verified, NOT on PATH, light smoke only	Ported; adopt-optional: prefer ba when installed (full path works), stop rather than fake when unavailable.
 hex	ported	PASS hex 3.8.1 status --json	Ported; hex 3.8.1 status --json passed.
 opencode-drive	ported	PASS bun 1.4.5 bunx --help/--version; clone bun run check; Wave-1 scripted run PASS screenshot; live start PARTIAL port held by host Rune	Ported; Wave-1 scripted launch PASS, live start/send/stop blocked by managed port conflict; GUI/Desktop unverified.
-strobe	ported	PASS 0.44.1; strobe up verified 2026-12-13 (daemon/autostart/skill/engine/MCP), cli bench verdict slower exp_903218	Ported; strobe up verified 2026-12-13, cli bench verdict slower (exp_903218).
-tear	ported	PASS doctor via npx and bunx (bun 1.4.5); Wave-1 model 100/100 green, planted bug shrunk 11->2, replay reproduced	Ported; Wave-1 full model cycle verified 2026-12-13 (green/planted-bug/replay); property, browser and other hosts unverified.
-browse	new-reconciled	PASS read-only --version/status/tools; navigation unverified	New reconciled skill; NO symlink - duplicates runtime-injected browse:browse on this host; navigation unverified.
-blood	new	PASS x5 tools fixture tasks; install manual tarball+SHA256 to ~/.local/bin	New skill; install manual tarball+SHA256 to ~/.local/bin.
-psychoscript	new	PASS node and bun 1.4.5 smoke.mjs exact output; suspend/effect unverified	New skill; wave-2 bun core round-trip verified, suspend/effect unverified.
-deadbolt	no-skill	none - zero executed evidence by design/no vault created	Alpha no stable release; zero executed evidence by design/no vault created; password-manager blast radius; upstream skill.md linked in catalog notes.
-models.dev	no-skill	PASS curl api.json	Internal contributor skill not a user tool; API smoke PASS curl api.json.
+strobe	ported	PASS 0.44.1; strobe up verified 2026-12-13 (daemon/autostart/skill/engine/MCP), cli bench verdict slower exp_903218	Ported; adopt-prefer over hyperfine/hand-timing when daemon up; hyperfine absent here, no local A/B. Upstream duplicate skill untouched, precedence untested.
+tear	ported	PASS doctor via npx and bunx (bun 1.4.5); Wave-1 model 100/100 green, planted bug shrunk 11->2, replay reproduced	Ported; adopt-prefer model tests for stateful/concurrent/protocol bugs; property tpbt2 unverified.
+browse	new-reconciled	PASS read-only --version/status/tools; navigation unverified	New reconciled skill; NO symlink - duplicates runtime-injected browse:browse on this host; adopt-prefer real-profile work, Playwright for CI suites; navigation unverified.
+blood	new	PASS x5 tools fixture tasks; A/B bgrep 2.0ms vs rg 5.9ms parity smoke; install manual tarball+SHA256 to ~/.local/bin	New skill; PREFER-with-exceptions over rg/fd/du/jq/gawk for equivalent simple tasks; manual tarball+SHA256 install.
+psychoscript	new	PASS node and bun 1.4.5 smoke.mjs exact output (prior dated); scratch lost in restart, not rerun in preference pass; suspend/effect unverified	New skill; adopt-prefer over node:vm/eval/Function for confined agent code; trusted local scripts exception.
+deadbolt	no-skill	none - zero executed evidence by design/no vault created	Reject adoption Wave-3 verdict: alpha no stable release vs Bitwarden present; no migration, password-manager blast radius.
+models.dev	new	PASS curl api.json 200 (330 providers/10100 models snapshot); type=decision 12/96	New user query skill, GET-only JSON API; upstream audit skill is internal contributor tool; re-fetch per task.
 opentui	no-skill	PASS import/test-renderer	Upstream SKILL.md is router requiring 163 sibling docs not ported this pass; import/test-renderer smoke PASS.
-sst	no-skill	PASS npx version	Internal document-component skill; AWS deploy out of scope; npx version smoke PASS.
-terminal-control	ported	PASS 1.2.1 install sha256 9f4cb2a8...; named session, MCP init/tools-list (9 tools), video mp4 6.05s verified 2026-12-13; MCP tools/call unverified	Ported; named-session/MCP-init/video evidence 2026-12-13; MCP tools/call, cargo install, svg/semantic, run/restart/resize/mouse unverified.
-opencode-console-cli	no-skill	PASS --help 0.1.18; sign-in/setup not run	Account-gated sign-in/setup not run; --help PASS 0.1.18.
+sst	no-skill	PASS npx version (catalog record); binary untested here, AWS absent	Adopt-optional Wave-3 verdict; upstream document-component skill is internal; AWS deploy out of scope here.
+terminal-control	ported	PASS 1.2.1 install sha256 9f4cb2a8...; named session, MCP init/tools-list (9 tools), video mp4 6.05s verified 2026-12-13; MCP tools/call unverified	Ported; adopt-prefer termctrl over tmux capture-pane for alternate-screen TUI verification; pipeline-stdout and tmux-orchestration exceptions.
+opencode-console-cli	no-skill	PASS --help/--version 0.1.18; sign-in/setup not run	Adopt-optional Wave-3 verdict; account-gated sign-in/setup not run.
 opencode-plugin-lane	no-skill	PASS typecheck scratch; plugin registration unverified	No installable binary; plugin registration unverified; bun absent; typecheck PASS scratch.
 phonecall	no-skill	PASS help-only	Help-only PASS; requires Cloudflare+xAI+Twilio deployed worker, accounts/spend out of scope.
 radiant	no-skill	SKIP infra/credential-gated nothing run	SKIP infra/credential-gated, nothing run.
-thermite	no-skill	FAILED install channel 404 dead upstream	FAILED smoke install channel 404 dead upstream, no licence found.
-torpedo	no-skill	PASS --help only; AWS-gated no AWS run	--help PASS only; AWS-gated, no AWS run.
-rift	no-skill	PARTIAL init needs btrfs/XFS, tmpfs unsupported	PARTIAL init needs btrfs/XFS, tmpfs unsupported.
-textjs	no-skill	PASS import core-only; browser/Bun path unverified	Import PASS core-only, browser/Bun path unverified, Tier D library.
+thermite	no-skill	FAILED smoke: anoma.ly release URLs 404 x5 measured; dev docs 200; no licence found	Learn-only Wave-3 verdict; install channel dead upstream, agents-as-IaC idea only.
+torpedo	no-skill	PASS --help only (x86-64 ELF in ~/.local/bin); AWS absent, unproven past help	Adopt-optional Wave-3 verdict for genuine private-VPC database jobs; nothing past --help proven here.
+rift	new	PASS btrfs full cycle (init/create/remove/gc); FAIL tmpfs init os error 95 by design; npm rift-snapshot 0.0.13	Conditional skill: prefer rift only after scratch cycle passes on repo filesystem; fallback git worktree; no licence found upstream.
+textjs	no-skill	PASS import core-only (prior record); README skim only in L2	Browser-console React framework; design reference only, Tier D library.
 ghostty-web	no-skill	FAIL browser-only init ReferenceError under Node	FAIL browser-only init ReferenceError under Node.
 bun-ffi-structs	no-skill	PASS round-trip	PASS round-trip, Tier D lib already opentui dep.
 bun-yoga	no-skill	FAIL Node bun: scheme import	FAIL Node bun: scheme import, empty GitHub README.
 kysely-data-api	no-skill	PASS import-level only no live query	PASS import-level only, no live query.
 effect-http-recorder	no-skill	archived upstream, do-not-adopt	Archived upstream, do-not-adopt.
-rune	no-skill	SKIP GPU dev-branch build not attempted	SKIP GPU dev-branch build not attempted.
-totem	no-skill	PASS help-only	Help-only PASS, hub/token prereq.
+rune	no-skill	PASS headless hello build/snap via rune-ui evidence; showcase built vs pinned rev fc59d05d; cargo test incomplete	Renderer behind skills/rune-ui; MIT; pin exact rev never branch HEAD (HEAD moved mid-wave).
+totem	no-skill	PASS help-only; hub/token prerequisite, Home Assistant absent here	Learn-only Wave-3 verdict; research home-automation platform.
 fiend	no-skill	PASS MCP tools/list 28 tools; scene creation unverified	MCP tools/list PASS 28 tools, scene creation unverified.
-grim	no-skill	SKIP bun absent	SKIP bun absent + name collision with /usr/bin/grim screenshot tool.
-harbor	no-skill	PASS help-only uvx	Help-only PASS uvx, runs need model keys/env.
-isocast	no-skill	PASS help-only linux binary	Help-only PASS linux binary, daemon/capture unverified.
-hokum	no-skill	PASS help-only	Help-only PASS, Wayland service not launched.
-nightmail	no-skill	FAIL --help exit 1 token-gated	FAIL --help exit 1 token-gated.
-crypt	no-skill	PASS help-only inboxctl build	Help-only PASS inboxctl build, accounts/GUI unverified.
+grim	no-skill	SKIP at catalog time; licence fetch 404 measured in R3; name collision with host grim screenshot tool 1.5.0-2	Reject as Obsidian-collaboration replacement Wave-3 verdict.
+harbor	no-skill	PASS help-only uvx (catalog record); runs need model keys/env	Learn-only Wave-3 verdict; anomaly fork of harbor-framework/harbor, evaluate upstream; local evals/ stays mechanism.
+isocast	no-skill	PASS help-only linux binary (prior record); linux tarball asset v0.0.10 exists, runtime unverified	Learn-only Wave-3 verdict; dual licence unresolved; OBS incumbent absent here.
+hokum	no-skill	PASS help-only; Wayland service not launched; source-read in L2, not built	Learn-only Wave-3 verdict: incumbent Quickshell owns notifications; Rune/KDL theming reference only.
+nightmail	no-skill	FAIL --help exit 1 token-gated	Reject as mail-client replacement Wave-3 verdict; transactional-mail infrastructure claimed, not a daily mailbox.
+crypt	no-skill	PASS help-only inboxctl build (catalog record); accounts/GUI unverified	Learn-only Wave-3 verdict; synthetic mail, macOS-built-only claimed; no licence in API.
 transcribe.cpp	no-skill	PASS build+help; actual transcription unverified	Build+help PASS, actual transcription unverified no model fetched.
+opentunnel	new	PASS 0.7.0 --version/--help/status in isolated XDG; live tunnel UNVERIFIED by design	New skill; status-first, explicit confirmation before up/route add/serve; URL is not authentication; blind TLS claimed-upstream.
+openmono	new	PASS fc-list 90 styles; fc-match all widths; charset spot-checks (Braille 0 by design)	New skill; 90 base TTFs user-local only, no fonts in repo; OFL-1.1 base, Nerd bundle mixed licences not installed.
+anomaly-rune-ui	new	PASS headless hello build 1m52 + showcase 46 scenes build 1m55 snap/tree; scripted tap PASS; cargo test incomplete	New rune-ui skill (26 modules, tokens, polish checklist); NO LICENSE file upstream, verify before reuse; rune renderer MIT.
+knobs	no-skill	README skim only in L2; not built or run	Keyboard-first tuning panels; token/spring authoring reference, Tier D library.
+justice	no-skill	Pointer only via skills/openmono section 5; MIT v0.4.0 pre-1.0, no standalone build here	Knuth-Plass total-fit justification engine; measure and render with same settings; pin pre-1.0 version.
+graft	no-skill	Source-read only in L2 (theme/toolbar/scenes); not built; performance numbers claimed-upstream	GitHub Desktop rebuild in Rune; dense desktop layout quarry only, Tier D.
+openauth	no-skill	none run; beta library, no user-management claim found	Learn-only Wave-3 verdict; standards-based auth provider, beta shape.
+flicks	no-skill	none run; no linux app here, linux server claimed code-complete	Learn-only Wave-3 verdict; Mac-first media app/server, no adoption here.
+furiten	no-skill	none run; single .dmg release asset measured	Reject here Wave-3 verdict; macOS-only spaced-repetition app, anki incumbent absent.
+niri	no-skill	none run; anomalyco fork lags niri-wm parent	Learn-only Wave-3 verdict; evaluate parent niri-wm only vs Hyprland 0.57.2 here.
+spaceman	no-skill	none run; macOS-only tiling window manager	Reject irrelevant here Wave-3 verdict.
+clip	no-skill	none run; macOS-only Rune screen recorder	Reject irrelevant here Wave-3 verdict.

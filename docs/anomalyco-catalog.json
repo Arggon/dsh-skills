@@ -40,11 +40,11 @@
     "install": "cargo",
     "upstream_skill_md": [],
     "already_installed_here": "unknown",
-    "tier": "E",
-    "tier_reason": "alpha shared UI showcase; no licence in API",
-    "skill_status": "",
-    "smoke_status": "",
-    "status_notes": "",
+    "tier": "C",
+    "tier_reason": "shipped rune-ui skill; 26 modules plus 46-scene showcase, headless builds PASS; no LICENSE file, verify before reuse",
+    "skill_status": "new",
+    "smoke_status": "PASS headless hello build 1m52 + showcase 46 scenes build 1m55 snap/tree; scripted tap PASS; cargo test incomplete",
+    "status_notes": "New rune-ui skill (26 modules, tokens, polish checklist); NO LICENSE file upstream, verify before reuse; rune renderer MIT.",
     "inferred_fields": "type,platforms,install,tier,tier_reason"
   },
   {
@@ -94,8 +94,8 @@
     "tier": "B",
     "tier_reason": "upstream skill found; agent-first headless Blender CLI+MCP",
     "skill_status": "ported",
-    "smoke_status": "PASS ba 0.5.1 session.ping/shutdown scratch",
-    "status_notes": "Ported; scratch session.ping/shutdown via ba 0.5.1.",
+    "smoke_status": "PASS ba 0.5.1 session.ping/shutdown scratch (prior); Wave-2 restored full-path ba 0.5.1 sha-verified, NOT on PATH, light smoke only",
+    "status_notes": "Ported; adopt-optional: prefer ba when installed (full path works), stop rather than fake when unavailable.",
     "inferred_fields": "type,platforms,install,tier,tier_reason"
   },
   {
@@ -195,11 +195,11 @@
     "install": "none",
     "upstream_skill_md": [],
     "already_installed_here": "unknown",
-    "tier": "E",
-    "tier_reason": "placeholder-sized repo in API (size 2 KiB); no smokeable tool evident",
+    "tier": "C",
+    "tier_reason": "shipped Blood tools skill (bgrep/bfd/bdu/bjq/bawk); prefer-with-exceptions over incumbents; manual tarball install",
     "skill_status": "new",
-    "smoke_status": "PASS x5 tools fixture tasks; install manual tarball+SHA256 to ~/.local/bin",
-    "status_notes": "New skill; install manual tarball+SHA256 to ~/.local/bin.",
+    "smoke_status": "PASS x5 tools fixture tasks; A/B bgrep 2.0ms vs rg 5.9ms parity smoke; install manual tarball+SHA256 to ~/.local/bin",
+    "status_notes": "New skill; PREFER-with-exceptions over rg/fd/du/jq/gawk for equivalent simple tasks; manual tarball+SHA256 install.",
     "inferred_fields": "type,platforms,install,tier,tier_reason"
   },
   {
@@ -223,7 +223,7 @@
     "tier_reason": "agent browser MCP useful on Linux; no upstream SKILL.md found",
     "skill_status": "new-reconciled",
     "smoke_status": "PASS read-only --version/status/tools; navigation unverified",
-    "status_notes": "New reconciled skill; NO symlink - duplicates runtime-injected browse:browse on this host; navigation unverified.",
+    "status_notes": "New reconciled skill; NO symlink - duplicates runtime-injected browse:browse on this host; adopt-prefer real-profile work, Playwright for CI suites; navigation unverified.",
     "inferred_fields": "type,platforms,install,tier,tier_reason"
   },
   {
@@ -341,9 +341,9 @@
     "already_installed_here": "unknown",
     "tier": "E",
     "tier_reason": "macOS-only screen recorder per API description",
-    "skill_status": "",
-    "smoke_status": "",
-    "status_notes": "",
+    "skill_status": "no-skill",
+    "smoke_status": "none run; macOS-only Rune screen recorder",
+    "status_notes": "Reject irrelevant here Wave-3 verdict.",
     "inferred_fields": "type,platforms,install,tier,tier_reason"
   },
   {
@@ -366,8 +366,8 @@
     "tier": "D",
     "tier_reason": "local-first mail client; no licence in API, catalog-only pending platform evidence",
     "skill_status": "no-skill",
-    "smoke_status": "PASS help-only inboxctl build",
-    "status_notes": "Help-only PASS inboxctl build, accounts/GUI unverified.",
+    "smoke_status": "PASS help-only inboxctl build (catalog record); accounts/GUI unverified",
+    "status_notes": "Learn-only Wave-3 verdict; synthetic mail, macOS-built-only claimed; no licence in API.",
     "inferred_fields": "type,platforms,install,tier,tier_reason"
   },
   {
@@ -393,7 +393,7 @@
     "tier_reason": "upstream skill found; local-first password manager alpha",
     "skill_status": "no-skill",
     "smoke_status": "none - zero executed evidence by design/no vault created",
-    "status_notes": "Alpha no stable release; zero executed evidence by design/no vault created; password-manager blast radius; upstream skill.md linked in catalog notes.",
+    "status_notes": "Reject adoption Wave-3 verdict: alpha no stable release vs Bitwarden present; no migration, password-manager blast radius.",
     "inferred_fields": "type,platforms,install,tier,tier_reason"
   },
   {
@@ -545,9 +545,9 @@
     "already_installed_here": "unknown",
     "tier": "D",
     "tier_reason": "media server/app; no licence in API, catalog-only",
-    "skill_status": "",
-    "smoke_status": "",
-    "status_notes": "",
+    "skill_status": "no-skill",
+    "smoke_status": "none run; no linux app here, linux server claimed code-complete",
+    "status_notes": "Learn-only Wave-3 verdict; Mac-first media app/server, no adoption here.",
     "inferred_fields": "type,platforms,install,tier,tier_reason"
   },
   {
@@ -601,9 +601,9 @@
     "already_installed_here": "unknown",
     "tier": "D",
     "tier_reason": "flashcard app; no licence in API, catalog-only",
-    "skill_status": "",
-    "smoke_status": "",
-    "status_notes": "",
+    "skill_status": "no-skill",
+    "smoke_status": "none run; single .dmg release asset measured",
+    "status_notes": "Reject here Wave-3 verdict; macOS-only spaced-repetition app, anki incumbent absent.",
     "inferred_fields": "type,platforms,install,tier,tier_reason"
   },
   {
@@ -649,9 +649,9 @@
     "already_installed_here": "unknown",
     "tier": "D",
     "tier_reason": "GitHub Desktop rebuild desktop app; GUI app, catalog-only",
-    "skill_status": "",
-    "smoke_status": "",
-    "status_notes": "",
+    "skill_status": "no-skill",
+    "smoke_status": "Source-read only in L2 (theme/toolbar/scenes); not built; performance numbers claimed-upstream",
+    "status_notes": "GitHub Desktop rebuild in Rune; dense desktop layout quarry only, Tier D.",
     "inferred_fields": "type,platforms,install,tier,tier_reason"
   },
   {
@@ -674,8 +674,8 @@
     "tier": "E",
     "tier_reason": "no description or licence in API; purpose not identifiable from API",
     "skill_status": "no-skill",
-    "smoke_status": "SKIP bun absent",
-    "status_notes": "SKIP bun absent + name collision with /usr/bin/grim screenshot tool.",
+    "smoke_status": "SKIP at catalog time; licence fetch 404 measured in R3; name collision with host grim screenshot tool 1.5.0-2",
+    "status_notes": "Reject as Obsidian-collaboration replacement Wave-3 verdict.",
     "inferred_fields": "type,platforms,install,tier,tier_reason"
   },
   {
@@ -727,8 +727,8 @@
     "tier": "E",
     "tier_reason": "fork; agent-evaluation framework fork without independent value evident",
     "skill_status": "no-skill",
-    "smoke_status": "PASS help-only uvx",
-    "status_notes": "Help-only PASS uvx, runs need model keys/env.",
+    "smoke_status": "PASS help-only uvx (catalog record); runs need model keys/env",
+    "status_notes": "Learn-only Wave-3 verdict; anomaly fork of harbor-framework/harbor, evaluate upstream; local evals/ stays mechanism.",
     "inferred_fields": "type,platforms,install,tier,tier_reason"
   },
   {
@@ -819,8 +819,8 @@
     "tier": "D",
     "tier_reason": "Wayland notification desktop app; catalog-only",
     "skill_status": "no-skill",
-    "smoke_status": "PASS help-only",
-    "status_notes": "Help-only PASS, Wayland service not launched.",
+    "smoke_status": "PASS help-only; Wayland service not launched; source-read in L2, not built",
+    "status_notes": "Learn-only Wave-3 verdict: incumbent Quickshell owns notifications; Rune/KDL theming reference only.",
     "inferred_fields": "type,platforms,install,tier,tier_reason"
   },
   {
@@ -958,8 +958,8 @@
     "tier": "E",
     "tier_reason": "macOS/Apple-silicon-only per API description and topics, despite MCP surface",
     "skill_status": "no-skill",
-    "smoke_status": "PASS help-only linux binary",
-    "status_notes": "Help-only PASS linux binary, daemon/capture unverified.",
+    "smoke_status": "PASS help-only linux binary (prior record); linux tarball asset v0.0.10 exists, runtime unverified",
+    "status_notes": "Learn-only Wave-3 verdict; dual licence unresolved; OBS incumbent absent here.",
     "inferred_fields": "type,platforms,install,tier,tier_reason"
   },
   {
@@ -1029,9 +1029,9 @@
     "already_installed_here": "unknown",
     "tier": "D",
     "tier_reason": "paragraph justification library and playground; catalog-only",
-    "skill_status": "",
-    "smoke_status": "",
-    "status_notes": "",
+    "skill_status": "no-skill",
+    "smoke_status": "Pointer only via skills/openmono section 5; MIT v0.4.0 pre-1.0, no standalone build here",
+    "status_notes": "Knuth-Plass total-fit justification engine; measure and render with same settings; pin pre-1.0 version.",
     "inferred_fields": "type,platforms,install,tier,tier_reason"
   },
   {
@@ -1053,9 +1053,9 @@
     "already_installed_here": "unknown",
     "tier": "D",
     "tier_reason": "React/Solid tuning-panel library; no licence in API, catalog-only",
-    "skill_status": "",
-    "smoke_status": "",
-    "status_notes": "",
+    "skill_status": "no-skill",
+    "smoke_status": "README skim only in L2; not built or run",
+    "status_notes": "Keyboard-first tuning panels; token/spring authoring reference, Tier D library.",
     "inferred_fields": "type,platforms,install,tier,tier_reason"
   },
   {
@@ -1133,9 +1133,9 @@
     "already_installed_here": "unknown",
     "tier": "B",
     "tier_reason": "upstream skill found; AI model database/API useful to agents",
-    "skill_status": "no-skill",
-    "smoke_status": "PASS curl api.json",
-    "status_notes": "Internal contributor skill not a user tool; API smoke PASS curl api.json.",
+    "skill_status": "new",
+    "smoke_status": "PASS curl api.json 200 (330 providers/10100 models snapshot); type=decision 12/96",
+    "status_notes": "New user query skill, GET-only JSON API; upstream audit skill is internal contributor tool; re-fetch per task.",
     "inferred_fields": "type,platforms,install,tier,tier_reason"
   },
   {
@@ -1212,7 +1212,7 @@
     "tier_reason": "hosted email product; catalog-only",
     "skill_status": "no-skill",
     "smoke_status": "FAIL --help exit 1 token-gated",
-    "status_notes": "FAIL --help exit 1 token-gated.",
+    "status_notes": "Reject as mail-client replacement Wave-3 verdict; transactional-mail infrastructure claimed, not a daily mailbox.",
     "inferred_fields": "type,platforms,install,tier,tier_reason"
   },
   {
@@ -1234,9 +1234,9 @@
     "already_installed_here": "unknown",
     "tier": "E",
     "tier_reason": "fork; Wayland compositor fork",
-    "skill_status": "",
-    "smoke_status": "",
-    "status_notes": "",
+    "skill_status": "no-skill",
+    "smoke_status": "none run; anomalyco fork lags niri-wm parent",
+    "status_notes": "Learn-only Wave-3 verdict; evaluate parent niri-wm only vs Hyprland 0.57.2 here.",
     "inferred_fields": "type,platforms,install,tier,tier_reason"
   },
   {
@@ -1282,9 +1282,9 @@
     "already_installed_here": "unknown",
     "tier": "D",
     "tier_reason": "auth framework/library; catalog-only without a specific agent skill",
-    "skill_status": "",
-    "smoke_status": "",
-    "status_notes": "",
+    "skill_status": "no-skill",
+    "smoke_status": "none run; beta library, no user-management claim found",
+    "status_notes": "Learn-only Wave-3 verdict; standards-based auth provider, beta shape.",
     "inferred_fields": "type,platforms,install,tier,tier_reason"
   },
   {
@@ -1458,8 +1458,8 @@
     "tier": "C",
     "tier_reason": "closest real tool to the nonexistent anomalyco/opencode-cli; connects agents to OpenCode Console; no upstream SKILL.md found",
     "skill_status": "no-skill",
-    "smoke_status": "PASS --help 0.1.18; sign-in/setup not run",
-    "status_notes": "Account-gated sign-in/setup not run; --help PASS 0.1.18.",
+    "smoke_status": "PASS --help/--version 0.1.18; sign-in/setup not run",
+    "status_notes": "Adopt-optional Wave-3 verdict; account-gated sign-in/setup not run.",
     "inferred_fields": "type,platforms,install,tier,tier_reason"
   },
   {
@@ -1699,11 +1699,11 @@
     "install": "manual",
     "upstream_skill_md": [],
     "already_installed_here": "unknown",
-    "tier": "E",
-    "tier_reason": "monospace font family (OFL-1.1), not a tool or skill target",
-    "skill_status": "",
-    "smoke_status": "",
-    "status_notes": "",
+    "tier": "C",
+    "tier_reason": "shipped skill; 90-style OFL-1.1 monospace family installed user-local, no fonts in repo",
+    "skill_status": "new",
+    "smoke_status": "PASS fc-list 90 styles; fc-match all widths; charset spot-checks (Braille 0 by design)",
+    "status_notes": "New skill; 90 base TTFs user-local only, no fonts in repo; OFL-1.1 base, Nerd bundle mixed licences not installed.",
     "inferred_fields": "type,platforms,install,tier,tier_reason"
   },
   {
@@ -1784,11 +1784,11 @@
     "install": "curl-script",
     "upstream_skill_md": [],
     "already_installed_here": "no",
-    "tier": "D",
-    "tier_reason": "no description in API; catalog-only pending README evidence",
-    "skill_status": "",
-    "smoke_status": "",
-    "status_notes": "",
+    "tier": "C",
+    "tier_reason": "shipped skill; MIT CLI tunnel tool, status-first, live tunnel unverified by design",
+    "skill_status": "new",
+    "smoke_status": "PASS 0.7.0 --version/--help/status in isolated XDG; live tunnel UNVERIFIED by design",
+    "status_notes": "New skill; status-first, explicit confirmation before up/route add/serve; URL is not authentication; blind TLS claimed-upstream.",
     "inferred_fields": "type,platforms,install,tier,tier_reason"
   },
   {
@@ -1859,8 +1859,8 @@
     "tier": "D",
     "tier_reason": "confined JavaScript runtime library; catalog-only",
     "skill_status": "new",
-    "smoke_status": "PASS node and bun 1.4.5 smoke.mjs exact output; suspend/effect unverified",
-    "status_notes": "New skill; wave-2 bun core round-trip verified, suspend/effect unverified.",
+    "smoke_status": "PASS node and bun 1.4.5 smoke.mjs exact output (prior dated); scratch lost in restart, not rerun in preference pass; suspend/effect unverified",
+    "status_notes": "New skill; adopt-prefer over node:vm/eval/Function for confined agent code; trusted local scripts exception.",
     "inferred_fields": "type,platforms,install,tier,tier_reason"
   },
   {
@@ -2024,11 +2024,11 @@
     "install": "npm",
     "upstream_skill_md": [],
     "already_installed_here": "no",
-    "tier": "D",
-    "tier_reason": "no description in API; catalog-only pending README evidence",
-    "skill_status": "no-skill",
-    "smoke_status": "PARTIAL init needs btrfs/XFS, tmpfs unsupported",
-    "status_notes": "PARTIAL init needs btrfs/XFS, tmpfs unsupported.",
+    "tier": "C",
+    "tier_reason": "shipped conditional skill; CoW workspaces verified on btrfs, git worktree fallback; no licence found",
+    "skill_status": "new",
+    "smoke_status": "PASS btrfs full cycle (init/create/remove/gc); FAIL tmpfs init os error 95 by design; npm rift-snapshot 0.0.13",
+    "status_notes": "Conditional skill: prefer rift only after scratch cycle passes on repo filesystem; fallback git worktree; no licence found upstream.",
     "inferred_fields": "type,platforms,install,tier,tier_reason"
   },
   {
@@ -2051,8 +2051,8 @@
     "tier": "D",
     "tier_reason": "native UI framework library; catalog-only",
     "skill_status": "no-skill",
-    "smoke_status": "SKIP GPU dev-branch build not attempted",
-    "status_notes": "SKIP GPU dev-branch build not attempted.",
+    "smoke_status": "PASS headless hello build/snap via rune-ui evidence; showcase built vs pinned rev fc59d05d; cargo test incomplete",
+    "status_notes": "Renderer behind skills/rune-ui; MIT; pin exact rev never branch HEAD (HEAD moved mid-wave).",
     "inferred_fields": "type,platforms,install,tier,tier_reason"
   },
   {
@@ -2183,9 +2183,9 @@
     "already_installed_here": "no",
     "tier": "E",
     "tier_reason": "upstream skill exists but macOS-only tiling window manager",
-    "skill_status": "",
-    "smoke_status": "",
-    "status_notes": "",
+    "skill_status": "no-skill",
+    "smoke_status": "none run; macOS-only tiling window manager",
+    "status_notes": "Reject irrelevant here Wave-3 verdict.",
     "inferred_fields": "type,platforms,install,tier,tier_reason"
   },
   {
@@ -2234,8 +2234,8 @@
     "tier": "B",
     "tier_reason": "upstream skill found; full-stack deployment CLI/framework",
     "skill_status": "no-skill",
-    "smoke_status": "PASS npx version",
-    "status_notes": "Internal document-component skill; AWS deploy out of scope; npx version smoke PASS.",
+    "smoke_status": "PASS npx version (catalog record); binary untested here, AWS absent",
+    "status_notes": "Adopt-optional Wave-3 verdict; upstream document-component skill is internal; AWS deploy out of scope here.",
     "inferred_fields": "type,platforms,install,tier,tier_reason"
   },
   {
@@ -2313,7 +2313,7 @@
     "tier_reason": "upstream skill found; agent-native performance measurement CLI+MCP",
     "skill_status": "ported",
     "smoke_status": "PASS 0.44.1; strobe up verified 2026-12-13 (daemon/autostart/skill/engine/MCP), cli bench verdict slower exp_903218",
-    "status_notes": "Ported; strobe up verified 2026-12-13, cli bench verdict slower (exp_903218).",
+    "status_notes": "Ported; adopt-prefer over hyperfine/hand-timing when daemon up; hyperfine absent here, no local A/B. Upstream duplicate skill untouched, precedence untested.",
     "inferred_fields": "type,platforms,install,tier,tier_reason"
   },
   {
@@ -2339,7 +2339,7 @@
     "tier_reason": "upstream skill found; deterministic model and property testing toolkit",
     "skill_status": "ported",
     "smoke_status": "PASS doctor via npx and bunx (bun 1.4.5); Wave-1 model 100/100 green, planted bug shrunk 11->2, replay reproduced",
-    "status_notes": "Ported; Wave-1 full model cycle verified 2026-12-13 (green/planted-bug/replay); property, browser and other hosts unverified.",
+    "status_notes": "Ported; adopt-prefer model tests for stateful/concurrent/protocol bugs; property tpbt2 unverified.",
     "inferred_fields": "type,platforms,install,tier,tier_reason"
   },
   {
@@ -2392,7 +2392,7 @@
     "tier_reason": "upstream skill found; terminal control/inspection CLI+MCP for agents",
     "skill_status": "ported",
     "smoke_status": "PASS 1.2.1 install sha256 9f4cb2a8...; named session, MCP init/tools-list (9 tools), video mp4 6.05s verified 2026-12-13; MCP tools/call unverified",
-    "status_notes": "Ported; named-session/MCP-init/video evidence 2026-12-13; MCP tools/call, cargo install, svg/semantic, run/restart/resize/mouse unverified.",
+    "status_notes": "Ported; adopt-prefer termctrl over tmux capture-pane for alternate-screen TUI verification; pipeline-stdout and tmux-orchestration exceptions.",
     "inferred_fields": "type,platforms,install,tier,tier_reason"
   },
   {
@@ -2415,8 +2415,8 @@
     "tier": "D",
     "tier_reason": "React browser-console framework library; catalog-only",
     "skill_status": "no-skill",
-    "smoke_status": "PASS import core-only; browser/Bun path unverified",
-    "status_notes": "Import PASS core-only, browser/Bun path unverified, Tier D library.",
+    "smoke_status": "PASS import core-only (prior record); README skim only in L2",
+    "status_notes": "Browser-console React framework; design reference only, Tier D library.",
     "inferred_fields": "type,platforms,install,tier,tier_reason"
   },
   {
@@ -2439,8 +2439,8 @@
     "tier": "C",
     "tier_reason": "description says infrastructure as code for agents; no upstream SKILL.md found; no licence in API, needs smokeability check",
     "skill_status": "no-skill",
-    "smoke_status": "FAILED install channel 404 dead upstream",
-    "status_notes": "FAILED smoke install channel 404 dead upstream, no licence found.",
+    "smoke_status": "FAILED smoke: anoma.ly release URLs 404 x5 measured; dev docs 200; no licence found",
+    "status_notes": "Learn-only Wave-3 verdict; install channel dead upstream, agents-as-IaC idea only.",
     "inferred_fields": "type,platforms,install,tier,tier_reason"
   },
   {
@@ -2463,8 +2463,8 @@
     "tier": "C",
     "tier_reason": "private-network database connectivity tool; no upstream SKILL.md found; tiny repo needs smokeability check",
     "skill_status": "no-skill",
-    "smoke_status": "PASS --help only; AWS-gated no AWS run",
-    "status_notes": "--help PASS only; AWS-gated, no AWS run.",
+    "smoke_status": "PASS --help only (x86-64 ELF in ~/.local/bin); AWS absent, unproven past help",
+    "status_notes": "Adopt-optional Wave-3 verdict for genuine private-VPC database jobs; nothing past --help proven here.",
     "inferred_fields": "type,platforms,install,tier,tier_reason"
   },
   {
@@ -2487,8 +2487,8 @@
     "tier": "D",
     "tier_reason": "research home-automation platform; catalog-only",
     "skill_status": "no-skill",
-    "smoke_status": "PASS help-only",
-    "status_notes": "Help-only PASS, hub/token prereq.",
+    "smoke_status": "PASS help-only; hub/token prerequisite, Home Assistant absent here",
+    "status_notes": "Learn-only Wave-3 verdict; research home-automation platform.",
     "inferred_fields": "type,platforms,install,tier,tier_reason"
   },
   {
