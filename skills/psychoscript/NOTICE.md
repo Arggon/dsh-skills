@@ -42,3 +42,7 @@ Date: 2026-12-13. Scratch only; nothing was installed globally and no files were
 - New Tier C/D skill from live-verified evidence only; paths in SKILL.md are relative to the skill directory or to the user's own project, never host-specific absolute paths.
 - Only the Quick start program (`Runtime.make` + `Host.fn` double + `runtime.execute`) is presented as verified. Everything else sourced from the README is explicitly labelled docs-only.
 - Baku note: Baku agents write bpy-style Psychoscript scripts, but driving Blender through `ba` belongs to the baku skill. This skill covers only the standalone library API.
+
+## Wave-2 recheck (2026-12-13)
+
+- Bun 1.4.5 on PATH (/usr/bin/bun). Scratch project: bun add psychoscript@0.20.0 -> exit 0; bun smoke.mjs on the SKILL.md verified example -> exit 0, stdout exactly {"ok":true,"value":[42,[2,3,4]],"metadata":null}. Suspend/resume and psychoscript/effect remain unverified.

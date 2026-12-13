@@ -131,12 +131,12 @@ on regeneration):
 | --- | --- | --- | --- |
 | `baku` | ported | Drive Blender 5.3 via `ba` / Psychoscript (no Python) | PASS ba 0.5.1 session.ping/shutdown scratch |
 | `hex` | ported | Local Hex voice dictation CLI: transcripts, transcription, settings | PASS hex 3.8.1 status --json |
-| `opencode-drive` | ported | Drive isolated OpenCode instances via Effect programs | PASS bun run check via npx bun fallback; bun absent noted |
-| `strobe` | ported | Measure and explain performance of pages, apps and processes | PASS 0.44.1 version/status --fast; strobe up unverified |
-| `tear` | ported | Property and model tests with shrinking and replay tokens | PASS doctor via npx; bun-gated runs unverified |
+| `opencode-drive` | ported | Drive isolated OpenCode instances via Effect programs | PASS bun 1.4.5: bunx --help/--version, clone bun run check; launch unverified |
+| `strobe` | ported | Measure and explain performance of pages, apps and processes | PASS 0.44.1 bunx --version/status --fast (bun 1.4.5); strobe up unverified |
+| `tear` | ported | Property and model tests with shrinking and replay tokens | PASS doctor via npx and bunx (bun 1.4.5); model runs unverified |
 | `blood` | new | Blood shell tools: `bgrep`, `bfd`, `bdu`, `bjq`, `bawk` | PASS x5 tools fixture tasks; install manual tarball+SHA256 to ~/.local/bin |
 | `browse` | new-reconciled | Drive the user's real browser via the browse extension and relay | PASS read-only --version/status/tools; navigation unverified |
-| `psychoscript` | new | Embed the confined, resumable Psychoscript runtime library | PASS real node smoke.mjs exact output; bun/suspend/effect unverified |
+| `psychoscript` | new | Embed the confined, resumable Psychoscript runtime library | PASS node and bun 1.4.5 smoke.mjs exact output; suspend/effect unverified |
 
 `browse` is deliberately not symlinked into `~/.agents/skills/` on hosts
 where a runtime-injected `browse:browse` skill already matches the same

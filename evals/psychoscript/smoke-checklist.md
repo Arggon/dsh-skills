@@ -21,13 +21,14 @@ Run in a scratch or user project directory; installs go into that project only (
 
 - [ ] Node version: `node --version` - pass: `v26.14.0` or any version >= 24, exit 0 (verified 2026-12-13).
 - [ ] npm view: `npm view psychoscript version engines license` - pass: exit 0, version `0.20.0`, engines `{ bun: '>=1.4', node: '>=24' }`, license `MIT`.
-- [ ] Bun absence is expected to be reported honestly: `command -v bun; echo EXIT:$?` - on the verification host exit 1 (NOT FOUND). Do not install bun by piping a script into a shell to force this check.
+- [ ] Bun presence is reported honestly: `command -v bun; echo EXIT:$?` - wave-2 recheck host: /usr/bin/bun 1.4.5, exit 0. Do not install bun by piping a script into a shell to force this check.
 
 ## Real task (the verified smoke)
 
 - [ ] Install in a fresh project dir: `npm install psychoscript` - pass: exit 0, installs `psychoscript@0.20.0`.
 - [ ] Write the exact program below as `smoke.mjs` (no comments) and run `node smoke.mjs; echo EXIT:$?`.
   - Pass criteria: exit 0 and stdout is exactly one line: `{"ok":true,"value":[42,[2,3,4]],"metadata":null}`
+- [ ] Wave-2 bun run: `bun add psychoscript@0.20.0` in a scratch project, then `bun smoke.mjs` on the same program - pass: exit 0, same single-line stdout (verified 2026-12-13, bun 1.4.5).
 
 ```js
 import { Host, Runtime } from "psychoscript"
@@ -40,5 +41,5 @@ console.log(JSON.stringify(result))
 
 ## Honest limits
 
-- Only the Node Quick start (`Runtime.make`, `Host.fn`, `runtime.execute`, success result shape) was verified, on Node v26.14.0, 2026-12-13.
-- Bun >= 1.4, suspend/resume (`program`/`suspend`/`toBytes`/`fromBytes`/`resume`), experimental sessions, and the `psychoscript/effect` entry point were NOT verified. Any checklist item covering them must be marked docs-only, never pass.
+- Only the Node and Bun Quick starts (`Runtime.make`, `Host.fn`, `runtime.execute`, success result shape) were verified, on Node v26.14.0 and Bun 1.4.5, 2026-12-13 (wave-2 bun recheck).
+- suspend/resume (`program`/`suspend`/`toBytes`/`fromBytes`/`resume`), experimental sessions, and the `psychoscript/effect` entry point were NOT verified. Any checklist item covering them must be marked docs-only, never pass.

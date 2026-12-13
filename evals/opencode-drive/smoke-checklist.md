@@ -23,7 +23,7 @@ checkout; nothing here installs anything globally.
 ## Prerequisite check (run first)
 
 - [ ] `command -v bun && bun --version` — expect a bun >=1.3.14 path and version on a ready host.
-  - On the smoke host (2026-12-13) this was NOTFOUND (node v26.14.0 and cargo present). That host is **not ready** for the published bin.
+  - At port time (2026-12-13) this was NOTFOUND; wave-2 recheck found /usr/bin/bun 1.4.5, so this host is now ready for the published bin check.
   - Labelled fallback used there: `npx -y bun@1.4.2` on demand. It is a fallback, not an install.
   - Without bun on PATH the npm bin fails: `env: 'bun': No such file or directory`, exit 127. Treat that as a prerequisite failure, honestly reported.
 - [ ] `effect@4.0.1` available to drive programs (exact peer dependency).
@@ -40,6 +40,7 @@ Task: in a scratch clone of `anomalyco/opencode-drive`, verify the repo with
 - [ ] If bun is absent (fallback, labelled as such): `npx -y bun@1.4.2 install`, then `npx -y bun@1.4.2 run check`.
 - Pass criteria: exit code 0, with `41 pass / 0 fail` in the output (smoke, 2026-12-13).
 - Secondary check: CLI help exits 0 and lists subcommands. In `packages/drive`: `bun run src/cli/index.ts --help` (or the npx-bun fallback equivalent). Expect `init script check run start send list prune dir restart stop`.
+- Wave-2 published-bin check: `bunx opencode-drive --help` and `bunx opencode-drive --version` exit 0 (v2.5.0), verified 2026-12-13 with bun 1.4.5.
 
 ## Honest limits
 

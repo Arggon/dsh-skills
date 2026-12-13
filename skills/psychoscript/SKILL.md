@@ -10,7 +10,7 @@ Psychoscript is a confined, resumable JavaScript interpreter. Programs compile t
 ## Prerequisites
 
 - **Node >= 24 (verified here).** The verified smoke ran on Node v26.14.0 with npm 11.21.3, date 2026-12-13. Check with `node --version` before claiming a run will work; a Node below 24 does not satisfy the package engines.
-- **Bun >= 1.4 (docs-only, UNVERIFIED here).** The upstream README and package engines list `bun >= 1.4`, but bun was absent on the verification host (`command -v bun` exit 1). Do not present any bun-specific flow as proven on a host without bun; say it is unverified and stop or switch to the Node path.
+- **Bun >= 1.4 (verified here, core round-trip).** Bun 1.4.5 is on PATH (`/usr/bin/bun`). Wave-2 recheck 2026-12-13: `bun add psychoscript@0.20.0` in a scratch project, then `bun smoke.mjs` on the Verified example below, exited 0 with exactly `{"ok":true,"value":[42,[2,3,4]],"metadata":null}`. On a host without bun, say the bun path is unverified there and stop or switch to the Node path.
 - **A user project, not a global install.** Install into the project that imports `psychoscript`. Do not assume the package is present; check its manifest or `node_modules` first.
 
 ## Install
@@ -79,5 +79,5 @@ Upstream documents a `psychoscript/effect` entry point exporting the same names 
 - No ambient I/O, dynamic code or prototype mutation (see the security model in the README patterns above). If a program needs the filesystem, network or the host process, pass a host function for exactly that narrow operation; do not try to smuggle Node builtins into the program.
 - Host arguments and results are copies across the boundary. A host function cannot call a program's callback.
 - Bound untrusted runs with `timeoutMs` and treat stored snapshots as code: whoever can edit a snapshot controls the resumed run.
-- Bun, suspend/resume and `psychoscript/effect` are unverified here. Browser support (minimum Chrome/Edge, Firefox and Safari versions, secure-context requirement) is likewise README-only. Say so plainly instead of implying coverage.
+- The Bun core round-trip above is verified here; suspend/resume and `psychoscript/effect` are still unverified here. Browser support (minimum Chrome/Edge, Firefox and Safari versions, secure-context requirement) is likewise README-only. Say so plainly instead of implying coverage.
 - If Node is below 24, bun is absent for a bun flow, or `psychoscript` is not installed in the project, say what is missing, point to Install or Prerequisites above, and stop rather than faking a run.

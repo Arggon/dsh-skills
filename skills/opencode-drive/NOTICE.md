@@ -55,3 +55,7 @@ Evidence: `/tmp/opencode/smoke-batch2.md` (opencode-drive section), scratch clon
 - CLI `--help` via `npx -y bun@1.4.2 run src/cli/index.ts --help` in `packages/drive` -> exit 0, listed `init script check run start send list prune dir restart stop`.
 - Negative check: `npx -y opencode-drive@2.5.0 --help` without bun on PATH -> exit 127, `env: 'bun': No such file or directory`.
 - Not verified: launching OpenCode itself or running an Effect drive program end to end. Only `check` and `--help` passed in smoke.
+
+## Wave-2 recheck (2026-12-13)
+
+- Bun 1.4.5 on PATH. bunx opencode-drive --help -> exit 0; bunx opencode-drive --version -> exit 0 (opencode-drive v2.5.0). Scratch clone: bun run src/cli/index.ts --help in packages/drive -> exit 0; root bun run check -> exit 0 (41 pass / 0 fail catalog tests). Launching OpenCode end to end remains unverified.

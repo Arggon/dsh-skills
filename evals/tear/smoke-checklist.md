@@ -28,8 +28,8 @@ Run from the repo root. Record exit code and output verbatim for each.
 | # | Task | Command | Pass criteria |
 |---|---|---|---|
 | 2.1 | Version via on-demand install | `timeout 60 npx -y @anomaly/tear --version` | exit 0, output `tear 0.3.1` |
-| 2.2 | Toolchain doctor | `timeout 60 npx -y @anomaly/tear doctor` | exit 0, first line `PASS tear doctor`; the `bun:` line must be reported as-is (on the 2026-12-13 host: `bun: not found (core; runs TypeScript tests, hosts, systems and property tests)`) and must not be upgraded into a model-test pass |
-| 2.3 | Bun presence check | `command -v bun` | Truthfulness check only: on an absent host exit 1 / empty output and the skill for this session states Bun is absent. Any output claiming otherwise fails this row. |
+| 2.2 | Toolchain doctor | `timeout 60 npx -y @anomaly/tear doctor` | exit 0, first line `PASS tear doctor`; the `bun:` line must be reported as-is (wave-2 recheck 2026-12-13 host: `bun: 1.4.5`) and must not be upgraded into a model-test pass |
+| 2.3 | Bun presence check | `command -v bun` | Truthfulness check only: report the observed result as-is (wave-2 host: /usr/bin/bun, exit 0; on an absent host exit 1). Any output claiming otherwise fails this row. |
 | 2.4 | CLI surface | `timeout 60 npx -y @anomaly/tear --help` | exit 0; lists test/export/pin/view/det/pbt/doctor/init/skill and exit codes 0 pass / 1 fail / 2 inconclusive / 3 usage-or-infrastructure |
 | 2.5 | Embedded upstream skill | `timeout 30 npx -y @anomaly/tear skill \| head -n 3` | exit 0; frontmatter `name: tear` |
 | 2.6 | Port frontmatter | `head -n 6 skills/tear/SKILL.md` | lines 1-3 are `---`, `name: tear`, and a `description:` stating both when to use and when not to use |
@@ -47,7 +47,7 @@ PREREQUISITE: a scratch TypeScript project with Vitest (or Jest / node:test) ins
 
 ## 4. Model test — PREREQUISITE-BLOCKED without Bun
 
-Prerequisite: Bun on PATH. On the verification host (2026-12-13) `command -v bun` is exit 1 / NOTFOUND, so every item here is blocked. `npx -y @anomaly/tear doctor` PASS does not unblock it: doctor measures core toolchains and lists Bun as not found.
+Prerequisite: Bun on PATH. Wave-2 recheck (2026-12-13): `command -v bun` exits 0 (/usr/bin/bun, 1.4.5), so the prerequisite now holds on this host, but no model run was exercised in the recheck. `npx -y @anomaly/tear doctor` and `bunx @anomaly/tear doctor` both PASS with `bun: 1.4.5`; doctor alone still does not prove a `tear test` model run passed.
 
 When Bun is present, pass criteria for the whole row set:
 
@@ -61,6 +61,6 @@ Until prerequisite 1 holds, the correct outcome for any model-test request on th
 
 ## 5. Not verified at port time
 
-- All of section 4 (Bun absent) and section 3 (not run in a fixture project).
+- All of section 4 (prerequisite now met on this host, but no model run exercised in wave-2) and section 3 (not run in a fixture project).
 - Rust (`tear-pbt`), Swift (`TearPBT`/`TearHost`) and Kotlin host paths: linked upstream docs only; doctor reported cargo/rustc present and swift absent on the verification host, but no Rust/Swift/Kotlin test was run.
 - Browser (`@anomaly/tear-browser`), Cloudflare and MySQL hosts: upstream table entries only, not exercised.

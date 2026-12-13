@@ -59,3 +59,7 @@ Evidence: `smoke-batch1.md` (strobe section) in scratch, upstream raw copy `stro
 - `npx -y @hona/strobe status --fast` -> exit 0; `os` Omarchy kernel line OK, `cpu` Ryzen 5 5600X OK, `bun none`, `daemon not running: strobe up starts it`, `skill not installed: strobe up installs it`, `engine ... (not downloaded)`, `data 0 recordings`. Status wrote about 4.0 KB of tool state under `~/.local/share/strobe`.
 - `command -v bun`, `command -v strobe` -> not found on the smoke host (npx on-demand was the channel used).
 - Not verified: `strobe up` in any form; any `bench`/`record`/`run --check` timed comparison; Bun (`bun add`, `bunx`, Bun-hosted script targets) paths; MCP through the daemon; the GitHub Action; `report --update-pr`; phone/emulator/iPhone paths; Windows and macOS specifics. Only `--version` and `status --fast` passed.
+
+## Wave-2 recheck (2026-12-13)
+
+- bunx @hona/strobe --version -> exit 0, strobe 0.44.1 (53da950254, build 95b6262b3a099dd1). bunx @hona/strobe status --fast -> exit 0, bun line /usr/bin/bun · 1.4.5. strobe up and Bun-hosted bench/record paths remain unverified.

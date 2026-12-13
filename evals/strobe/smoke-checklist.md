@@ -25,7 +25,7 @@ nothing here installs anything globally or runs a bench.
 
 ## Prerequisite check (run first)
 
-- [ ] `command -v bun` — on the smoke host: not found. Bun is upstream's primary channel (`bun add -d @hona/strobe`, `bunx strobe ...`); absent Bun, those paths are unverified.
+- [ ] `command -v bun` — wave-2 recheck: /usr/bin/bun 1.4.5. Bun is upstream's primary channel (`bun add -d @hona/strobe`, `bunx strobe ...`); `bunx @hona/strobe --version` and `status --fast` verified exit 0, Bun-hosted bench/record paths still unverified.
 - [ ] `command -v strobe` — on the smoke host: not found. The verified channel there was on-demand npx, not a PATH install.
 - [ ] `strobe up` task: **prerequisite-blocked** (see below). Do not run it as part of this smoke.
 
@@ -40,7 +40,7 @@ nothing here installs anything globally or runs a bench.
 - Pass criteria: exit code 0, and the stable lines present (values host-dependent where noted):
   - an `os` line with a check mark (smoke host: `Omarchy · kernel 7.3.6-17-omarchy`) — exact kernel/OS text is host-dependent, do not require it elsewhere;
   - a `cpu` line with a check mark (smoke host: `AMD Ryzen 5 5600X ...`) — exact CPU text is host-dependent;
-  - a `bun` line matching the prerequisite check — on the smoke host: `! bun none`;
+  - a `bun` line matching the prerequisite check — wave-2 host: bun /usr/bin/bun 1.4.5 (port-time smoke host: `! bun none`);
   - `! daemon not running: strobe up starts it` and `! skill not installed: strobe up installs it` — on any host where `strobe up` has not been run;
   - an `engine` line saying `(not downloaded)` on the smoke host (host-state dependent; a downloaded engine changes this line and is not a failure);
   - a `data` line (`0 recordings, 0 experiments shown` on the smoke host — counts are host-state dependent).
@@ -55,4 +55,4 @@ nothing here installs anything globally or runs a bench.
 ## Honest limits
 
 - No timed comparison was verified: no `bench`, `record`, or `run --check` run passed in smoke (only `--version` and `status --fast`). Do not mark a bench/record trial passed on this checklist alone.
-- Bun paths (`bun add`, `bunx`, Bun-hosted script targets), MCP through the daemon, the GitHub Action, `report --update-pr`, phone/emulator/iPhone measurement, and Windows/macOS specifics were not verified.
+- Bun-hosted bench/record paths, MCP through the daemon, the GitHub Action, `report --update-pr`, phone/emulator/iPhone measurement, and Windows/macOS specifics were not verified. Wave-2 verified only `bunx @hona/strobe --version` and `status --fast` (exit 0, bun 1.4.5).

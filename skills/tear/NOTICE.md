@@ -57,3 +57,7 @@ Evidence: `/tmp/opencode/smoke-batch1.md` (tear section) plus the live re-runs b
 - `timeout 30 npx -y @anomaly/tear skill` -> exit 0, printed the embedded upstream skill with the identical `name: tear` header.
 - `gh repo view anomalyco/tear --json nameWithOwner,licenseInfo,url,pushedAt,isArchived` -> exit 0: MIT License, not archived, pushedAt 2026-12-13T12:40:08Z. `gh api repos/anomalyco/tear/license` -> `MIT | MIT License`; LICENSE body fetched raw for the verbatim text above (Copyright (c) 2026 Anomaly).
 - Not verified (Bun-gated, see `evals/tear/smoke-checklist.md`): any `tear test` model or system run, any TypeScript host run, and any Bun-adapter property run. No model-test pass is claimed anywhere in this port.
+
+## Wave-2 recheck (2026-12-13)
+
+- bash -lc 'command -v bun; bun --version' -> /usr/bin/bun, 1.4.5, exit 0. npx -y @anomaly/tear doctor -> exit 0 PASS with bun: 1.4.5. bunx @anomaly/tear doctor -> exit 0 PASS with bun: 1.4.5. No tear test model/host/Bun-adapter run was exercised in this recheck.

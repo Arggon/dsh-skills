@@ -23,7 +23,7 @@ Paths below name the user's workspace files (for example `./drive.ts`), a drive 
   command -v bun && bun --version
   ```
 
-  If bun is absent, say so and stop, or use the labelled fallback below with the user's knowledge. Do not present the fallback as a real bun install, and do not claim the published `opencode-drive` bin works without bun on PATH. Measured on the smoke host (2026-12-13): `command -v bun` was NOTFOUND (node and cargo were present), and the npm bin alone failed with exit 127 (`env: 'bun': No such file or directory`). The fallback actually used in smoke was on-demand `npx -y bun@1.4.2`, because bun was absent there.
+  If bun is absent, say so and stop, or use the labelled fallback below with the user's knowledge. Do not present the fallback as a real bun install, and do not claim the published `opencode-drive` bin works without bun on PATH. Measured at port time (2026-12-13): `command -v bun` was NOTFOUND (node and cargo were present), and the npm bin alone failed with exit 127 (`env: 'bun': No such file or directory`); the fallback actually used then was on-demand `npx -y bun@1.4.2`. Wave-2 recheck 2026-12-13: bun 1.4.5 is now on PATH (`/usr/bin/bun`); the published bin works under bun — see Smoke-verified below. The exit-127 history is the port-time host state, not the current one.
 - **Drive itself.** Get it from a source checkout of `anomalyco/opencode-drive` or the npm package `opencode-drive` (v2.5.0 at smoke time). The channel verified in smoke was a scratch clone plus `npx -y bun@1.4.2 install`. The npm bin only works once bun is on PATH. Effect programs must use the exact `effect@4.0.1` peer dependency.
 - **OpenCode target.** Drive does not download or pin an OpenCode executable: it runs `opencode2` from PATH unless `--dev` or an explicit command selects another target (see the package README). If no compatible OpenCode build is available, say it is unavailable and stop; do not fake a launch. New mouse/recording controls additionally need a target advertising `ui.mouse` / `ui.recording.pointer`.
 - **ffmpeg** on PATH is required only for MP4 recording export.
@@ -32,6 +32,7 @@ Paths below name the user's workspace files (for example `./drive.ts`), a drive 
   - `npx -y bun@1.4.2 run check` in the clone root exited 0 (`41 pass / 0 fail`). With bun on PATH the equivalent is `bun run check`.
   - CLI help in `packages/drive` (`npx -y bun@1.4.2 run src/cli/index.ts --help`) exited 0 and listed `init script check run start send list prune dir restart stop`.
   - Launching OpenCode itself, and running an Effect drive program end to end, was **not** verified in smoke. Only `check` and `--help` passed. Do not claim more.
+- **Wave-2 recheck 2026-12-13 (bun 1.4.5 on PATH):** `bunx opencode-drive --help` exited 0 (listed `init script check run start send list prune dir restart stop`); `bunx opencode-drive --version` exited 0 (`opencode-drive v2.5.0`); in the scratch clone `bun run src/cli/index.ts --help` (in `packages/drive`) exited 0 and root `bun run check` exited 0 (`41 pass / 0 fail` in catalog tests). Launching OpenCode / running an Effect program end to end is still unverified.
 
 ## Catalog State IDs
 
