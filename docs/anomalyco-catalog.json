@@ -2312,8 +2312,8 @@
     "tier": "B",
     "tier_reason": "upstream skill found; agent-native performance measurement CLI+MCP",
     "skill_status": "ported",
-    "smoke_status": "PASS 0.44.1 bunx --version/status --fast (bun 1.4.5); strobe up unverified",
-    "status_notes": "Ported; wave-2 bunx channel verified, strobe up unverified.",
+    "smoke_status": "PASS 0.44.1; strobe up verified 2026-12-13 (daemon/autostart/skill/engine/MCP), cli bench verdict slower exp_903218",
+    "status_notes": "Ported; strobe up verified 2026-12-13, cli bench verdict slower (exp_903218).",
     "inferred_fields": "type,platforms,install,tier,tier_reason"
   },
   {

@@ -132,7 +132,7 @@ on regeneration):
 | `baku` | ported | Drive Blender 5.3 via `ba` / Psychoscript (no Python) | PASS ba 0.5.1 session.ping/shutdown scratch |
 | `hex` | ported | Local Hex voice dictation CLI: transcripts, transcription, settings | PASS hex 3.8.1 status --json |
 | `opencode-drive` | ported | Drive isolated OpenCode instances via Effect programs | PASS bun 1.4.5: bunx --help/--version, clone bun run check; launch unverified |
-| `strobe` | ported | Measure and explain performance of pages, apps and processes | PASS 0.44.1 bunx --version/status --fast (bun 1.4.5); strobe up unverified |
+| `strobe` | ported | Measure and explain performance of pages, apps and processes | PASS 0.44.1; strobe up verified 2026-12-13 (daemon/autostart/skill/engine/MCP), cli bench verdict slower exp_903218 |
 | `tear` | ported | Property and model tests with shrinking and replay tokens | PASS doctor via npx and bunx (bun 1.4.5); model runs unverified |
 | `blood` | new | Blood shell tools: `bgrep`, `bfd`, `bdu`, `bjq`, `bawk` | PASS x5 tools fixture tasks; install manual tarball+SHA256 to ~/.local/bin |
 | `browse` | new-reconciled | Drive the user's real browser via the browse extension and relay | PASS read-only --version/status/tools; navigation unverified |
