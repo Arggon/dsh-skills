@@ -1,0 +1,197 @@
+---
+name: blood
+description: "Use this skill when a shell task calls for the Blood CLI tools bgrep, bfd, bdu, bjq or bawk: searching text for a needle with bgrep, finding files by extension or name with bfd, measuring disk usage or getting a structured usage summary with bdu, querying JSON with bjq, or summing and reformatting columns with bawk; also use for fast grep, find, du, jq or awk work in shell tasks when the Blood tools are installed and are the requested or drop-in choice. Do not use when the project or task already requires rg, fd, system du, jq or gawk, when Blood is not installed and installing it is not authorised, or for heavy or complex jq and awk programs that need the system tools."
+---
+
+# Blood
+
+The Blood tools are five small native binaries: `bgrep` (rg/grep-shaped search), `bfd` (fd-shaped finder), `bdu` (du/dua/dust-shaped disk usage), `bjq` (jq-shaped JSON query) and `bawk` (POSIX awk). This skill covers only those five binaries. It does not cover the Blood language or compiler.
+
+State the tool and version you actually ran. A claim that a Blood command ran means the command was executed and its output and exit code were seen.
+
+## When to use this skill
+
+- A task names `bgrep`, `bfd`, `bdu`, `bjq` or `bawk`, or asks for the Blood tools as fast drop-ins for grep/find/du/jq/awk.
+- A shell task needs one of: line search in files, file finding by name or extension, a disk-usage total or structured summary, a small JSON extraction, or a small field-summing or column-printing awk program — and the Blood tool is installed.
+
+## When not to use this skill
+
+- The project, script or task already prefers `rg`, `fd`, system `du`, `jq` or `gawk`; use that tool and do not silently swap in a Blood binary.
+- Blood is not installed. Do not present a Blood command as if it ran; either use the system tool or install Blood by the verified manual path below when installation is authorised.
+- The job is a heavy or complex jq or awk program (modules, advanced filters, long programs) that needs system `jq` or `gawk`. The Blood equivalents were verified only on small fixture tasks.
+- The deliverable is Blood language or compiler work. That surface is outside this skill.
+
+## Prerequisites and install
+
+Check first:
+
+```sh
+command -v bgrep bfd bdu bjq bawk
+for b in bgrep bfd bdu bjq bawk; do "$b" --version; done
+```
+
+Verified versions from the 2026-12-13 smoke (all `linux-x86_64`, SHA-256 verified from the official tarballs): `bgrep 0.1.7`, `bfd 0.1.2`, `bdu 0.1.1`, `bjq 0.1.1`, `bawk 0.1.1`. The tools are 0.1.x and versions may drift; re-check `--version` and re-read `--help` before relying on a flag.
+
+Install manually from the official tarballs. Do not use the upstream pipe-a-remote-script-into-a-shell installer for this skill, and do not use any `sudo` install. The inspected upstream installer resolves the target the same way this manual path does: the version file at `https://blood-lang.org/releases/<tool>/latest`, then the archive and `SHA256SUMS.txt` under `https://blood-lang.org/releases/<tool>/v<version>/`. Pin a version instead of floating on latest when reproducibility matters. The `linux-x86_64` build needs an x86-64-v3 CPU (AVX2 class) and glibc 2.34 or newer; on an older x86-64 machine use the `linux-x86_64-baseline` archive from the same release directory.
+
+For `bgrep` 0.1.7, the full verified sequence is:
+
+```sh
+work="$(mktemp -d)"
+cd "$work"
+curl -fsSLO "https://blood-lang.org/releases/bgrep/v0.1.7/bgrep-0.1.7-linux-x86_64.tar.gz"
+curl -fsSLO "https://blood-lang.org/releases/bgrep/v0.1.7/SHA256SUMS.txt"
+grep ' bgrep-0.1.7-linux-x86_64.tar.gz$' SHA256SUMS.txt | sha256sum --check -
+tar -xzf bgrep-0.1.7-linux-x86_64.tar.gz
+mkdir -p ~/.local/bin
+install -m 0755 bgrep ~/.local/bin/bgrep
+~/.local/bin/bgrep --version
+```
+
+Verify the checksum before extracting, exactly as above: confirm the archive line from `SHA256SUMS.txt` against the downloaded archive, and stop if the check fails. Repeat the same sequence per tool, substituting the tool name and its pinned version (`bgrep` 0.1.7, `bfd` 0.1.2, `bdu` 0.1.1, `bjq` 0.1.1, `bawk` 0.1.1), then confirm each one with `<tool> --version` from `~/.local/bin`. Each tarball holds the executable plus `LICENSE`, `UNICODE-LICENSE.txt` and `README.md`.
+
+Every tool's `--help` also lists a built-in `--self-update` option. Prefer the pinned tarball reinstall above for a reproducible upgrade; if `--self-update` is used at all, run its check mode first (`--self-update --check` where the help says so) and confirm the target version before letting a binary replace itself.
+
+## Tool map
+
+| Blood tool | Drop-in for | Job here |
+|---|---|---|
+| `bgrep` | `rg` / `grep` | Recursive line-oriented search |
+| `bfd` | `fd` | Find files by pattern, extension, type or size |
+| `bdu` | `du` / `dua` / `dust` | Disk usage summary, ranking or structured JSON |
+| `bjq` | `jq` / `jaq` | Query JSON and NDJSON |
+| `bawk` | `gawk` / `mawk` | POSIX awk pattern scanning and column work |
+
+Prefer the system tool named by the project when they differ. A Blood binary is a drop-in for everyday tasks, not a licence to rewrite a project's tooling choices.
+
+## Quick reference
+
+Run `<tool> --help` for the full flag list. The flags below are the ones read from `--help` on 2026-12-13 and used in the worked examples.
+
+### bgrep
+
+`bgrep [OPTIONS] PATTERN [PATH ...]`, also `bgrep --files [PATH ...]`. Key flags: `-e` pattern (repeatable), `-f` patterns from file, `-F` fixed strings, `-U` multiline, `-P`/`--pcre2`, `--auto-hybrid-regex`, `--engine`, `-i`/`-s`/`-S` case control, `-v` invert, `-w` whole words, `-x` whole lines, `-z` search compressed files, `-m` max count per file, `-j` threads, `--sort`/`--sortr`, `-d` max depth, `-L` follow links, `--max-filesize`, `-g`/`--glob` and `--iglob`, `-t`/`-T` file types, `-u` unrestricted levels, `--no-ignore` family, `-c` count, `-l` files-with-matches, `--files`, `--json`, `-o` only-matching, `-r` replace, `-q` quiet, `-H`/`-I` filename control, `-n`/`-N` line numbers, `--column`, `--vimgrep`, `--stats`, `-A`/`-B`/`-C` context, `--color`. Exit codes: 0 when a match prints, 1 when nothing matches, 2 on a usage error.
+
+### bfd
+
+`bfd [OPTIONS] [PATTERN] [PATH ...]`. Key flags: `-e` extension (repeatable), `-t` type, `-d`/`--min-depth`/`--exact-depth`, `-H` hidden, `-I` no-ignore, `-u` unrestricted, `-L` follow, `-E` exclude glob, `-C`/`--base-directory`, `--tracked`, `--and`, `-S` size, `--changed-within`/`--changed-before`, `-x` exec per result, `-X` exec-batch, `-j` threads, `-1` first result only, `-l` list-details, `--max-results`, `--prune`, `--one-file-system`, `-F` fixed strings, `-g` glob pattern, `-p`/`--full-path`, smart case by default with `-i`/`-s`, `-0` print0, `-a` absolute paths, `-q`/`--has-results`, `--show-errors`. Exit codes, per `--help`: 0 after a search that ran, even with no results (unless `-q`/`--has-results` is given); 1 for `-q`/`--has-results` with no match, when no root could be searched, when `--tracked` finds no repository, or for the path-separator pattern error below; 2 on a bad command line.
+
+### bfd working-directory rule
+
+Search from the directory you mean, or pass `-C DIR`. Measured behaviour: inside a fixture directory, `bfd -e txt` and `bfd -e txt .` list the `.txt` files there and exit 0, and `bfd -C sub -e md` lists `b.md`. Passing a path with a separator as the first positional argument is not a search root: `bfd -e txt ./sub` fails with `bfd: the pattern holds a path separator, so it can only match a whole path; add -p/--full-path` and exit 1. An absolute directory in that position fails the same way. To search by full path deliberately, add `-p`/`--full-path` (measured working), or `cd` into the directory and run the bare form.
+
+### bdu
+
+`bdu [OPTIONS] [PATH ...]`. Key flags: `--top N`, `--json`, `--by-ext`, `--flat`, `--tree`, `-d` max depth, `--min-bytes`, `-a` apparent sizes, `--paths-only`, `-0` print0, `-j` threads, `-E` exclude glob, `--exclude-caches`, `--exclude-kernfs`, `-x` one filesystem, `-o` export ncdu JSON, `-f` import ncdu JSON, `--no-tui` for a non-interactive summary on a terminal, `--si`, `-s`/`--summarize` one total line per path, `-c` grand total, `-L` dereference, `-l` count links, `-b`/`-k`/`-m` du-style block sizes, `-h` human-readable, `-t` threshold, `--sort`. For agent work prefer `-s` or `--json` over the interactive view. `--json` emits one compact structured summary object; measured keys are `root`, `total_bytes`, `disk_bytes`, `apparent_bytes`, `file_count`, `symlink_count`, `dir_count`, `error_count`, `scan_ms`, `top_dirs`, `top_files`, `entries` and `total_entries`. A nonexistent path exits 2.
+
+### bjq
+
+`bjq [options] [--] FILTER [FILE ...]`; with no file, or `-`, it reads stdin. Key flags: `-c` compact output, `-r` raw output, `--raw-output0`, `-j` join output, `-S` sort keys, `-s` slurp, `-R` raw input, `-n` null input, `-e` exit-status, `--unbuffered`, `-f` filter from file, `--arg`, `--argjson`, `--slurpfile`, `--rawfile`, `--args`, `--jsonargs`. Measured error exits: 3 for a filter compile error, 5 for a runtime error such as iterating over a number. The combined filter `.a.b, .items|add` errors in `bjq` exactly as it does in system `jq` (pipe precedence applies the right side to the left result); that parity is expected behaviour, not a `bjq` defect. Parenthesise each side, as in `(.a.b), (.items|add)`, when both values are wanted.
+
+### bawk
+
+`bawk [-F fs] [-v var=value] [-f progfile | 'prog'] [file ...]`. Key flags: `-F` field separator, `-v` variable assignment before `BEGIN`, `-f` program file (repeatable), `--posix` strict POSIX mode, `-safe` initial-operands only with no other file or process input/output. A missing input file exits 2. `bawk --help` is a single short usage block; treat anything beyond the small fixture programs below as unverified until run.
+
+## Exit-code contract
+
+| Tool | 0 | 1 | 2 | Other measured |
+|---|---|---|---|---|
+| `bgrep` | Match printed | No match | Usage error | — |
+| `bfd` | Search ran | `-q` no match, no searchable root, `--tracked` without a repo, path-separator pattern | Bad command line | — |
+| `bdu` | Scan printed | — | Nonexistent path | — |
+| `bjq` | Filter ran | — | — | 3 compile error, 5 runtime error |
+| `bawk` | Program ran | — | Missing input file | — |
+
+Empty means no measured case in the smoke or stated in `--help`; it does not promise that exit can never occur. Check the exit code after every run that feeds a decision, especially `bgrep` no-match (1 is a normal result, not a failure) and `bfd` without `-q` (0 with empty output still means the search ran).
+
+## Worked examples
+
+Create the fixture these examples use:
+
+```sh
+mkdir -p fixture/sub
+printf 'alpha needle here\nbeta line\nneedle again\n' > fixture/a.txt
+printf 'x 1\ny 2\nz 3\n' > fixture/nums.txt
+printf '%s\n' '{"a":{"b":42},"items":[1,2,3]}' > fixture/data.json
+printf 'other\n' > fixture/sub/b.md
+cd fixture
+```
+
+Search with `bgrep`:
+
+```sh
+bgrep needle a.txt
+```
+
+Expected output, exit 0:
+
+```text
+alpha needle here
+needle again
+```
+
+`bgrep zzz-not-present a.txt` prints nothing and exits 1.
+
+Find files with `bfd`, from inside the fixture directory:
+
+```sh
+bfd -e txt
+```
+
+Expected output, exit 0, order may vary:
+
+```text
+nums.txt
+a.txt
+```
+
+`bfd -C sub -e md` prints `b.md` and exits 0. `bfd -e txt ./sub` prints `bfd: the pattern holds a path separator, so it can only match a whole path; add -p/--full-path` to stderr and exits 1; use the `cd` or `-C` form instead.
+
+Measure disk usage with `bdu`:
+
+```sh
+bdu -s .
+```
+
+Expected output, exit 0: one total line, `16<TAB>.` on the smoke filesystem. The number is in 1K blocks and depends on how the filesystem allocates the fixture files, so treat the shape (one number, a tab, the path) as the contract and the exact number as filesystem-specific. `bdu --json .` exits 0 and prints one JSON object whose measured fields include `"root":"."`, `"total_bytes":16384` and `"file_count":4` on that filesystem; `scan_ms` varies per run.
+
+Query JSON with `bjq`:
+
+```sh
+bjq -c '.a.b' data.json
+bjq -c '.items|add' data.json
+```
+
+Expected output, exit 0 for both:
+
+```text
+42
+6
+```
+
+`bjq -c '.a.b, .items|add' data.json` prints `bjq: error: Cannot iterate over a number` and exits 5, matching system `jq`; `bjq -c '(.a.b), (.items|add)' data.json` prints `42` then `6` and exits 0.
+
+Sum a column with `bawk`:
+
+```sh
+bawk '{s+=$2} END{print s}' nums.txt
+bawk '{print $1, $2*10}' nums.txt
+```
+
+Expected output, exit 0:
+
+```text
+6
+x 10
+y 20
+z 30
+```
+
+## Honest limitations
+
+- Verified on 2026-12-13 with the five `linux-x86_64` tarball binaries listed above, run from a scratch directory. No system-wide install was done during verification, and the other platform archives (`linux-arm64`, `linux-x86_64-baseline`, `macos-arm64`, the Windows zip) were not run.
+- Only the fixture tasks above were executed. Flags listed from `--help` beyond those tasks are help-documented, not fixture-proven; run `--help` and a small test before depending on an untested flag.
+- Versions are 0.1.x and may drift. Pin versions for reproducible work, and re-check `--version` after any update, including `--self-update`.
+- `bfd` result order and `bdu` `top_files` ordering and totals can vary with parallelism and filesystem allocation; compare as sets or by the named fields, not by byte-identical text, except where an example says otherwise.
+- `bjq` and `bawk` equivalence with `jq` and `gawk` beyond the fixture filters and programs is unverified. For a complex program, run the system tool.
+- The upstream repository held no tool source at smoke time (license, readme and security files only, per the 2026-12-13 smoke); the binaries above are the verified artefact. Licence and attribution are in `NOTICE.md` beside this file.
