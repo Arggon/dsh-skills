@@ -81,3 +81,10 @@ This is a PASS state for smoke, not a failure:
 Navigation, snapshot refs, click/fill, `execute` scripts, handoff, tab
 management, and Firefox (beta) paths. These need a live browser and
 explicit user confirmation; they are out of scope for read-only smoke.
+
+## Eval campaign pointer
+
+Baseline-vs-with-skill results, grader-brittleness fixes, and the
+navigation PARTIAL verdict live in `OPTIMIZATION.md` in this directory.
+Navigation remains unverified there as here: no row in this checklist
+may be reported as a navigation pass.
