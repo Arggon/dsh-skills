@@ -57,3 +57,7 @@ Row 8 note: the relative link in the pass criteria resolves from this eval file 
 - textjs, knobs, opentui: README skims only. OpenTUI native builds need Zig 0.17.1 per its README against a host pin of 0.15.2 measured in Wave 1 — resolve before building.
 - Windowed runs, release builds, macOS/Windows behaviour, and real GPU presentation timing: unverified. The windowed flag probe exited 1 without a display; headless snap is the verified path.
 - The general-pane showcase snapshot: snapped with a valid tree in Wave 1 but not eyeballed; palette and appearance were eyeballed.
+
+## Eval campaign
+
+Baseline-vs-with-skill static-artifact campaign (4 tasks x 3 trials, iter0 plus three scratch variants, no cargo builds per trial): see [OPTIMIZATION.md](OPTIMIZATION.md) for tasks, graders, iteration table, promotion decision (none promoted) and the contamination boundary; per-run summaries are under `results/rune-ui-iter0/`, `results/rune-ui-iter1-v1/`, `results/rune-ui-iter2-v2/` and `results/rune-ui-iter3-v3/` in this directory.

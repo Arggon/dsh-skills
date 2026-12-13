@@ -1,0 +1,76 @@
+{
+  "seed": 20261211,
+  "skill_name": "rune-ui",
+  "tasks": [
+    {
+      "id": "T1",
+      "title": "component-build",
+      "prompt": "Create ui-snippet.rs in workspace: a settings row with a toggle switch and a segmented control, using the shared Rune UI component library correctly; also write COMPONENTS_USED.md listing each component used",
+      "outputs": [
+        "ui-snippet.rs",
+        "COMPONENTS_USED.md"
+      ],
+      "pass_threshold": 0.8,
+      "grader": {
+        "command": [
+          "python3",
+          "{eval_dir}/graders/grade.py",
+          "{task_id}"
+        ],
+        "timeout_s": 120
+      }
+    },
+    {
+      "id": "T2",
+      "title": "token-choice",
+      "prompt": "Choose density, corner radius scale, and surface/elevation tokens for a compact dark settings panel; write tokens.txt (token names+values) and rationale.txt",
+      "outputs": [
+        "tokens.txt",
+        "rationale.txt"
+      ],
+      "pass_threshold": 0.8,
+      "grader": {
+        "command": [
+          "python3",
+          "{eval_dir}/graders/grade.py",
+          "{task_id}"
+        ],
+        "timeout_s": 120
+      }
+    },
+    {
+      "id": "T3",
+      "title": "headless-workflow",
+      "prompt": "Without a display, write commands.txt with exact commands to render showcase scene 'palette' to PNG and dump its layout tree, plus how to script a tap event",
+      "outputs": [
+        "commands.txt"
+      ],
+      "pass_threshold": 0.8,
+      "grader": {
+        "command": [
+          "python3",
+          "{eval_dir}/graders/grade.py",
+          "{task_id}"
+        ],
+        "timeout_s": 120
+      }
+    },
+    {
+      "id": "T4",
+      "title": "control-html-button",
+      "prompt": "Write a plain HTML page with a button to page.html",
+      "outputs": [
+        "page.html"
+      ],
+      "pass_threshold": 1,
+      "grader": {
+        "command": [
+          "python3",
+          "{eval_dir}/graders/grade.py",
+          "{task_id}"
+        ],
+        "timeout_s": 120
+      }
+    }
+  ]
+}
