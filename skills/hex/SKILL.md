@@ -1,6 +1,6 @@
 ---
 name: hex
-description: "Use this skill for the local Hex voice app via the hex CLI: read meeting transcripts and dictation history, transcribe an audio or video file, manage vocabulary, settings, models, and labs features, drive dictation in the running app, configure personal deterministic transcript transformations, or read an Annotate screen capture (.hexannotation or legacy .scrawl, its summary.md, contact-sheet.png, or frames/). Not for hex editors and not for viewing or editing binary files bytewise: the hex binary verified for this skill is a voice dictation app, not a hex editor, so use a hex editor tool if the host provides one and otherwise say none is available. Not for launching the Hex window or recording dictation, meetings, or captures unless the user asks for that action."
+description: "Use this skill for the local Hex voice app via the hex CLI: read meeting transcripts and dictation history, transcribe an audio or video file, manage vocabulary, settings, models, and labs features, drive dictation in the running app, configure personal deterministic transcript transformations, or read an Annotate screen capture (.hexannotation or legacy .scrawl, its summary.md, contact-sheet.png, or frames/). Not for hex editors and not for viewing or editing binary files bytewise: the hex binary verified for this skill is a voice dictation app, not a hex editor, so use a hex editor tool if the host provides one and otherwise say none is available. Not for launching the Hex window or recording dictation, meetings, or captures unless the user asks for that action. Also use for generic readiness, settings-report, or empty-dictation requests about the local speech-to-text dictation tool even when Hex is not named."
 ---
 
 # Hex
@@ -40,6 +40,31 @@ hex status --json names what the running Hex is doing, its version, its selected
 Do not install Hex unless the person asks. If hex is missing from PATH, say so and stop. Platform linking details for the desktop app are outside this skill: on the verification host for this port Hex was already installed as pacman package hex-bin 3.8.1 at /usr/bin/hex, and no install step was run or is instructed here.
 
 Verified at port time, 2026-12-13: hex --version printed hex 3.8.1 with exit 0, and hex status --json exited 0 with app_version 3.8.1 and a running, locally installed transcription model. Re-check live before relying on those values; they are evidence for this port, not a guarantee on another machine.
+
+## Read-only status and settings reports
+
+Use this status-first checklist when a task asks for a readiness or settings report, or for help diagnosing empty dictation. It is read-only: run no start, restart, dictation, or settings-write command to make a read succeed.
+
+1. Identify the CLI first: `command -v hex`, then `hex --version`.
+2. Run `hex status --json`. Save the raw output exactly as printed and record its exit code.
+3. Run `hex settings list --json` when settings or a diagnosis are asked for. Save the raw output exactly as printed and record its exit code.
+
+Read the status result by exit code and JSON shape:
+
+- Exit 0 with a status payload: report `listener=` from `listener.running` (true or false, verbatim) and `model=` from `model.id`.
+- Exit 3 with code `not-running`: report `listener=false` and `model=not-running` (use exactly that token when no model block was observed), quote the exit code, code, and message, and state the boundary plainly: in a sandboxed or isolated HOME/XDG workspace the running Hex socket and user config under the real HOME are hidden, so `not-running` there does not prove the host app is down. Never run `hex start` to fix a read-only report unless the user explicitly asked for that action, and never borrow values from the real HOME to fill the report.
+
+Worked pattern for the isolated case:
+
+```text
+listener=false
+model=not-running
+exit_code=3 code=not-running (Hex is not running); isolated HOME hides the running service, so this does not prove the host listener is down
+```
+
+When `hex settings list --json` fails with exit 3, do not stop at "no keys": also run the read-only `hex labs list` and `hex settings --help`, and list the setting KEY NAMES actually seen there (the `(hex settings labs.<name>)` parentheticals in labs output, and example keys such as `dictation_hotkey`), labelled as help-observed key names with live values unavailable. Lab on/off states read in an isolated HOME are defaults, not the user's live states, so report key names only from that fallback and never copy values you did not observe from the settings payload itself.
+
+For an empty-dictation diagnosis, keep the same order — status first, then settings, then the supplied log snippet — and say what the snippet alone does not prove (it cannot confirm the current listener, model, or a root cause). End with a next step such as re-checking status in the user's real non-isolated session and checking microphone input level.
 
 ## Route
 

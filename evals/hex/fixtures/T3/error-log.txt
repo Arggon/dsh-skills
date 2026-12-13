@@ -1,0 +1,5 @@
+[2026-12-13 09:13:58] audio: input level low for 3 preceding dictations
+[2026-12-13 09:14:02] dictation listener: shortcut pressed, recording started
+[2026-12-13 09:14:05] dictation listener: recording stopped, sending audio to transcription model
+[2026-12-13 09:14:05] transcription: empty result (0 characters), no text inserted
+[2026-12-13 09:14:05] transcription: model=parakeet_ultra language=es (from earlier session)

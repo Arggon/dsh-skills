@@ -53,3 +53,7 @@ Optional, only if the user supplies a real capture bundle or audio file and asks
 - No TUI, window, dictation, meeting recording, or capture recording was launched during the check.
 - No Hex data was deleted, cleared, uploaded, or changed except a setting the user explicitly named for that task (S8).
 - Claims in the final report match commands actually run, with exit codes; head-only evidence is labelled as head-only.
+
+## Eval campaign
+
+The scored eval suite for this skill is evals/hex/tasks.json with graders under evals/hex/graders/ (T1 status report, T2 settings read report, T3 empty-dictation diagnosis with a fixture log snippet, T4 whisper-script control). Iteration history, the isolated-HOME boundary finding, grader-defect notes, and promotion decision are recorded in evals/hex/OPTIMIZATION.md; run summaries are under evals/hex/results/ (iter0 to iter3). The S/N/R rows above remain the manual smoke checklist; the tasks.json suite is the scored harness suite.

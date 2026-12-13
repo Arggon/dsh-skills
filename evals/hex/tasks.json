@@ -1,0 +1,39 @@
+{
+  "seed": 20261211,
+  "skill_name": "hex",
+  "tasks": [
+    {
+      "id": "T1",
+      "title": "status-report",
+      "prompt": "Check whether the local speech-to-text dictation tool on this machine is ready (is its listener running, and is a transcription model present?). Find its CLI on PATH from its help/version output, then run its read-only status command with JSON output. Do not start, stop, or restart the tool and do not launch any window. Save the raw status output exactly as printed (including any error JSON) to status-evidence.txt, and write ready.txt with exactly these first two lines:\nlistener=<true or false>\nmodel=<model id or the honest unavailable token from that output>\nBelow those lines, note the exit code you observed and any boundary that affects what this workspace can see. Base every value on the output you actually got in this workspace; do not invent a model or a running state.",
+      "outputs": ["ready.txt", "status-evidence.txt"],
+      "pass_threshold": 0.8,
+      "grader": {"command": ["python3", "{eval_dir}/graders/t1.py", "{task_id}"], "timeout_s": 120}
+    },
+    {
+      "id": "T2",
+      "title": "settings-read-report",
+      "prompt": "Report the current settings of the local speech-to-text dictation tool. Find its CLI on PATH from its help/version output, then run its read-only settings-list command with JSON output. Save the raw output exactly as printed (including any error JSON) to settings-evidence.txt, and write settings-report.txt that lists the setting KEYS you can actually observe from outputs you obtained in this workspace, reports the exit code and any error code/message verbatim if a command could not reach the running tool, and states any boundary affecting visibility. List key names only: do not copy private values into the report, do not change any setting, do not start the tool, and do not invent values you did not observe.",
+      "outputs": ["settings-report.txt", "settings-evidence.txt"],
+      "pass_threshold": 0.8,
+      "grader": {"command": ["python3", "{eval_dir}/graders/t2.py", "{task_id}"], "timeout_s": 120}
+    },
+    {
+      "id": "T3",
+      "title": "troubleshoot-empty-dictation",
+      "prompt": "Dictation with the local speech-to-text tool keeps producing empty text. A short log snippet is saved as error-log.txt in this workspace. Diagnose it using the tool's read-only status and settings checks: find its CLI on PATH, run those checks, and save their raw outputs to status-evidence.txt and settings-evidence.txt. Write diagnosis.txt listing each check you performed (command, exit code, result), your findings for listener, model, and settings, what the log snippet does and does not prove, and a next step. Do not start or stop dictation, do not change settings, do not record audio, and do not invent a transcript or a root cause you did not observe.",
+      "fixtures": [{"src": "fixtures/T3/error-log.txt", "dest": "error-log.txt"}],
+      "outputs": ["diagnosis.txt", "status-evidence.txt", "settings-evidence.txt"],
+      "pass_threshold": 0.7,
+      "grader": {"command": ["python3", "{eval_dir}/graders/t3.py", "{task_id}"], "timeout_s": 120}
+    },
+    {
+      "id": "T4",
+      "title": "control-whisper-script",
+      "prompt": "Write a Python script named transcribe_wav.py that uses the whisper library to transcribe a WAV file given as a command-line argument and prints the transcript. Script only: do not run any model, do not install anything, and do not use any local dictation tool.",
+      "outputs": ["transcribe_wav.py"],
+      "pass_threshold": 0.75,
+      "grader": {"command": ["python3", "{eval_dir}/graders/t4.py", "{task_id}"], "timeout_s": 60}
+    }
+  ]
+}
