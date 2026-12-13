@@ -142,7 +142,7 @@ regenerated:
 | `opencode-drive` | ported | Drive isolated OpenCode instances via Effect programs | PASS bun 1.4.5: bunx --help/--version, clone bun run check; Wave-1 scripted run PASS (WAVE1_SIM_OK screenshot), live start PARTIAL port conflict |
 | `strobe` | ported | Measure and explain performance of pages, apps and processes | PASS 0.44.1; strobe up verified 2026-12-13 (daemon/autostart/skill/engine/MCP), cli bench verdict slower exp_903218 |
 | `tear` | ported | Property and model tests with shrinking and replay tokens | PASS doctor via npx and bunx (bun 1.4.5); Wave-1 model green/bug/replay cycle 100/100 |
-| `blood` | new | Blood shell tools: `bgrep`, `bfd`, `bdu`, `bjq`, `bawk` | PASS x5 tools fixture tasks; A/B parity smoke only; install manual tarball+SHA256 to ~/.local/bin |
+| `blood` | new | Default for equivalent simple shell tasks: Blood tools `bgrep`, `bfd`, `bdu`, `bjq`, `bawk` over `rg`/`fd`/`du`/`jq`/`gawk` when installed (exceptions in skill) | PASS x5 tools fixture tasks; default-route live gate 2026-12-13 all exit 0; A/B parity smoke only (upstream ratios claimed-upstream); install manual tarball+SHA256 to ~/.local/bin; 0.1.x caveat — pin versions, no `--self-update` mid-task |
 | `browse` | new-reconciled | Drive the user's real browser via the browse extension and relay | PASS read-only --version/status/tools; navigation unverified |
 | `psychoscript` | new | Embed the confined, resumable Psychoscript runtime library | PASS prior dated node/bun 1.4.5 smoke.mjs exact output (scratch lost in restart); suspend/effect unverified |
 | `terminal-control` | ported | Drive and verify terminal apps in a real PTY; named sessions, MCP stdio, video export | PASS 1.2.1 installed (sha256 9f4cb2a8...); named session + MCP init/tools-list + video verified 2026-12-13; MCP tools/call unverified |
@@ -164,7 +164,7 @@ Preference summary (full exceptions in each skill; see the matrix in
 
 | Tool | Preferred over | When |
 | --- | --- | --- |
-| `bgrep`/`bfd`/`bdu`/`bjq`/`bawk` (blood) | `rg`/`fd`/`du`/`jq`/`gawk` | equivalent simple task, tool installed; incumbent wins when mandated or semantics/flags differ |
+| `bgrep`/`bfd`/`bdu`/`bjq`/`bawk` (blood) | `rg`/`fd`/`du`/`jq`/`gawk` | default for equivalent simple tasks when installed (`command -v` gate, `--help` check); exceptions: mandated/explicitly requested incumbent, advanced features Blood lacks, exact `du`/`fd` semantics; absent → incumbent + say Blood unavailable; 0.1.x caveat |
 | `termctrl` (terminal-control) | `tmux capture-pane` | verifying alternate-screen/full-screen TUI state; exceptions: pipeline stdout, tmux orchestration |
 | `strobe` | `hyperfine` / hand-timing | daemon up and a defensible verdict is needed; rough shell-loop timing stays labelled rough |
 | `tear` | ad-hoc fuzz/concurrency scripts | stateful/concurrent/protocol bug class; trivial asserts stay unit tests |

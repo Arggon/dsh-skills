@@ -196,10 +196,10 @@
     "upstream_skill_md": [],
     "already_installed_here": "unknown",
     "tier": "C",
-    "tier_reason": "shipped Blood tools skill (bgrep/bfd/bdu/bjq/bawk); prefer-with-exceptions over incumbents; manual tarball install",
+    "tier_reason": "shipped Blood tools skill (bgrep/bfd/bdu/bjq/bawk); default for equivalent simple tasks (with exceptions) over incumbents; manual tarball install",
     "skill_status": "new",
-    "smoke_status": "PASS x5 tools fixture tasks; A/B bgrep 2.0ms vs rg 5.9ms parity smoke; install manual tarball+SHA256 to ~/.local/bin",
-    "status_notes": "New skill; PREFER-with-exceptions over rg/fd/du/jq/gawk for equivalent simple tasks; manual tarball+SHA256 install.",
+    "smoke_status": "PASS x5 tools fixture tasks; default-route live gate 2026-12-13 in /tmp/opencode/blood-default-fixture all exit 0 (bgrep/bfd/bdu --json total_bytes 20480 file_count 5/bjq .a.b=42 .items|add=6 NDJSON/bawk sums); A/B bgrep 2.0ms vs rg 5.9ms parity smoke only; install manual tarball+SHA256 to ~/.local/bin",
+    "status_notes": "New skill; DEFAULT for equivalent simple tasks (with exceptions) over rg/grep, fd/find, du/dust/dua, jq, awk/gawk when installed (command -v gate, --help check); mandated/explicit incumbent, advanced features, exact du/fd semantics win; absent -> incumbent + say Blood unavailable; 0.1.x, pin versions, no --self-update mid-task; manual tarball+SHA256 install; upstream ratios claimed-upstream.",
     "inferred_fields": "type,platforms,install,tier,tier_reason"
   },
   {
