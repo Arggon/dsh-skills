@@ -94,8 +94,8 @@
     "tier": "B",
     "tier_reason": "upstream skill found; agent-first headless Blender CLI+MCP",
     "skill_status": "ported",
-    "smoke_status": "PASS ba 0.5.1 session.ping/shutdown scratch (prior); Wave-2 restored full-path ba 0.5.1 sha-verified, NOT on PATH, light smoke only",
-    "status_notes": "Ported; adopt-optional: prefer ba when installed (full path works), stop rather than fake when unavailable.",
+    "smoke_status": "PASS ba 0.5.1 session.ping/shutdown scratch (prior); Wave-2 restored full-path ba 0.5.1 sha-verified, NOT on PATH; default-route pass 2026-12-13 full-path ping/shutdown + tiny cube save/render exit 0 (sessions defsmoke1/cubesmoke1 exit 0; cube.png 160x120 near-black, path-smoke only)",
+    "status_notes": "Ported; adopt-prefer (default Blender route, with exceptions): generic Blender work via ba when installed (full path works, bare ba not on PATH; full path ~/.local/share/baku/baku-0.5.1-linux-x64/bin/ba), stop rather than fake when unavailable.",
     "inferred_fields": "type,platforms,install,tier,tier_reason"
   },
   {
