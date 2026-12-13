@@ -1,5 +1,5 @@
 name	skill_status	smoke_status	notes
-baku	ported	PASS ba 0.5.1 session.ping/shutdown scratch (prior); Wave-2 restored full-path ba 0.5.1 sha-verified, NOT on PATH, light smoke only	Ported; adopt-optional: prefer ba when installed (full path works), stop rather than fake when unavailable.
+baku	ported	PASS ba 0.5.1 session.ping/shutdown scratch (prior); Wave-2 restored full-path ba 0.5.1 sha-verified, NOT on PATH; default-route pass 2026-12-13 full-path ping/shutdown + tiny cube save/render exit 0	Ported; adopt-prefer (default Blender route, with exceptions): generic Blender work via ba when installed (full path works, bare ba not on PATH), stop rather than fake when unavailable.
 hex	ported	PASS hex 3.8.1 status --json	Ported; hex 3.8.1 status --json passed.
 opencode-drive	ported	PASS bun 1.4.5 bunx --help/--version; clone bun run check; Wave-1 scripted run PASS screenshot; live start PARTIAL port held by host Rune	Ported; Wave-1 scripted launch PASS, live start/send/stop blocked by managed port conflict; GUI/Desktop unverified.
 strobe	ported	PASS 0.44.1; strobe up verified 2026-12-13 (daemon/autostart/skill/engine/MCP), cli bench verdict slower exp_903218	Ported; adopt-prefer over hyperfine/hand-timing when daemon up; hyperfine absent here, no local A/B. Upstream duplicate skill untouched, precedence untested.

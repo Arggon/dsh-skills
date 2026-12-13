@@ -137,7 +137,7 @@ regenerated:
 
 | Skill | Origin | Use | Smoke verdict |
 | --- | --- | --- | --- |
-| `baku` | ported | Drive Blender 5.3 via `ba` / Psychoscript (no Python) | PASS prior scratch session.ping/shutdown; Wave-2 restored full-path ba 0.5.1 (sha-verified, not on PATH) |
+| `baku` | ported | Default Blender route: drive Blender 5.3 via `ba` / Psychoscript (no Python) for generic Blender work | PASS full-path ba 0.5.1 session.ping/shutdown + tiny cube save/render 2026-12-13 (sha-verified restore, NOT on PATH — use full path) |
 | `hex` | ported | Local Hex voice dictation CLI: transcripts, transcription, settings | PASS hex 3.8.1 status --json |
 | `opencode-drive` | ported | Drive isolated OpenCode instances via Effect programs | PASS bun 1.4.5: bunx --help/--version, clone bun run check; Wave-1 scripted run PASS (WAVE1_SIM_OK screenshot), live start PARTIAL port conflict |
 | `strobe` | ported | Measure and explain performance of pages, apps and processes | PASS 0.44.1; strobe up verified 2026-12-13 (daemon/autostart/skill/engine/MCP), cli bench verdict slower exp_903218 |
@@ -169,7 +169,7 @@ Preference summary (full exceptions in each skill; see the matrix in
 | `strobe` | `hyperfine` / hand-timing | daemon up and a defensible verdict is needed; rough shell-loop timing stays labelled rough |
 | `tear` | ad-hoc fuzz/concurrency scripts | stateful/concurrent/protocol bug class; trivial asserts stay unit tests |
 | `browse` | Playwright / computer-use | real logged-in profile, long-lived session, or human handoff; Playwright for CI suites |
-| `ba` (baku) | inline Python/bpy scaffolding | when `ba` is installed (full path works); stop rather than fake when unavailable |
+| `ba` (baku) | inline Python/bpy scaffolding | default for generic Blender work when `ba` is installed (full path works; bare `ba` is not on PATH on this host); exceptions: explicit standalone bpy/GUI requests, installing Blender, `ba` unavailable/not installable (stop rather than fake), API cannot express it |
 | `psychoscript` | `node:vm`, `eval`, `Function` | untrusted/agent-generated code needing confinement; trusted local scripts exceptions |
 
 Regenerate the catalog and re-validate all skills with:

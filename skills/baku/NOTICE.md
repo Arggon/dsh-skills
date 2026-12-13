@@ -165,3 +165,46 @@ user-local unpack as documented in SKILL.md.
 - Not rerun in this pass: `session.ping`/`shutdown` on the restored
   install, scene script rounds, renders, or the MCP server. This
   pass claims only reinstall plus `--version`/`--help` exit 0.
+
+## Local porting decision - baku as default Blender route (2026-12-13)
+
+- User decision 2026-12-13: baku is the default route for generic
+  Blender work on this machine. This is a local routing override on
+  top of the faithful port above; it does not change any upstream
+  mechanics, and the upstream licence text quoted earlier in this
+  file is preserved verbatim and unchanged (GPL-3.0-or-later; this
+  port is not relicensed).
+- SKILL.md frontmatter `description` now leads with generic Blender
+  triggers (creating/editing .blend scenes, modelling, rendering
+  stills/animation, Blender assets; Blender/render/model wording even
+  when Baku is not named) instead of Baku-named phrasing. The
+  exceptions are stated in the description itself: explicit request
+  for traditional standalone Python/bpy or a manual GUI workflow;
+  installing Blender itself; `ba` unavailable and not installable
+  (say so and stop, never fake a render); and operations the Baku
+  Psychoscript API cannot express (say so, do not silently fall
+  back). A Default route section near the top of SKILL.md states the
+  locate -> version/ping gate -> named-session loop -> leave-only-on-
+  exception order; traditional bpy/Python is an exception path, not
+  a co-equal suggestion.
+- Live gate re-run for this decision (2026-12-13, bounded, headless,
+  no GUI launch, no reinstall needed): `command -v ba` exit 1;
+  documented full path
+  `~/.local/share/baku/baku-0.5.1-linux-x64/bin/ba` present and
+  executable; `~/.local/bin/ba` and `~/.baku` absent; bounded
+  `/tmp/opencode/baku*` scratch search found no scratch `ba`.
+  Full-path `--version` exit 0 (`ba 0.5.1 (897b091 2026-12-12)`).
+  With `BAKU_RUNTIME_DIR=/tmp/opencode/baku-rt`, fresh session
+  `defsmoke1`: `session.ping` exit 0 (`pong: true`, Blender 5.3.0),
+  `session.shutdown` exit 0, `daemon list` `count: 0`. Tiny scene
+  smoke, fresh session `cubesmoke1`: one Psychoscript round
+  (`session.reset`, cube + camera + point light, save to
+  `/tmp/opencode/baku-cube/cube.blend`, `render.frame` to
+  `/tmp/opencode/baku-cube/cube.png`) exit 0; PNG 160x120 and
+  Blender 5.3 `.blend` confirmed by `file`; shutdown/list clean.
+  The smoke render was near-black (`mean_luma` 0.0024), so it proves
+  the script/save/render path runs, not visual quality.
+- Still unverified: the `ba mcp` server, animation ranges/MP4, GPU
+  renders, multi-agent tasks, and the macOS arm64 asset. Bare `ba`
+  remains off `PATH` on this host; use the full path unless `bin`
+  is added to `PATH` and `command -v ba` then succeeds.
