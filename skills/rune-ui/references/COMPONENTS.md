@@ -1,0 +1,52 @@
+# rune-ui components
+
+Distilled catalogue of the anomaly-rune-ui library (shared Anomaly components on Rune) and its showcase app, plus one-line roles for neighbouring ecosystem pieces. Source paths are relative to the anomaly-rune-ui checkout unless stated otherwise. Values and purposes are paraphrased from source doc comments and the public module list; see `NOTICE.md` for revisions and licence flags. Back to [skill](../SKILL.md).
+
+Library rules stated in its README: unsafe code forbidden, no unwrap/expect outside tests, every source file under 600 lines, tests in sibling test files, curated re-exports in `lib.rs`. The library is 26 public modules plus submodule files and sibling tests, under `crates/anomaly-rune-ui/src/`.
+
+## The 26 public modules
+
+| Module | Purpose | Source path | Key public items |
+|---|---|---|---|
+| `about` | App About pane: mark, name, channel pill, copyable version, optional update and links cards | `crates/anomaly-rune-ui/src/about.rs` | `AboutPane`, `Channel`, `UpdateStatus`, `AboutLink` |
+| `button` | Push button: one squircle mould with continuous corners, lit like the cards | `crates/anomaly-rune-ui/src/button.rs` | `Button`, `ButtonTone`, `ButtonSize` |
+| `callout` | Quiet tinted status note on the card edge: role wash, icon, title, muted description | `crates/anomaly-rune-ui/src/callout.rs` | `Callout` with info, success, warning, danger, description, icon, role builders |
+| `color` | Status colours plus the maths that proves them (contrast, perception, colour-vision simulation, colour difference) | `crates/anomaly-rune-ui/src/color.rs` | `StatusPalette`, `Role`, `Accent`, `Cvd`, srgb and mix helpers, wcag, stevens, simulate, delta_e |
+| `confirm_button` | Everyday destructive actions confirmed in place: first press arms, second press within 4 s confirms | `crates/anomaly-rune-ui/src/confirm_button.rs` | `ConfirmButton`, `ConfirmState`, arm window 4.0 s |
+| `copy` | Copy button whose glyph morphs to a check on a short spring, holds, then reverts | `crates/anomaly-rune-ui/src/copy.rs` | `CopyButton`, hold 1.2 s, morph 0.14 s |
+| `decision` | Decision card: floating approve/deny sheet separating verified facts from unverified claims, with a settle guard before approval enables | `crates/anomaly-rune-ui/src/decision.rs` (plus `decision/settle.rs`) | `DecisionCard`, `CandidateOption`, `SettleGuard`, default settle 0.4 s |
+| `empty_state` | Centred empty state: emblem well, title, one line, one action, keycap hint | `crates/anomaly-rune-ui/src/empty_state.rs` | `EmptyState`, emblem 44 pt, measure 300 pt |
+| `fact_row` | Settings detail rows: plain fact, masked secret (clears after 90 s), one-time code (warns 5 s before expiry) | `crates/anomaly-rune-ui/src/fact_row.rs` | `FactRow`, `SecretRow`, `OtpRow` |
+| `keycaps` | One drawing of shortcut keys as low-profile scissor keys in a recessed tray; a held key sinks | `crates/anomaly-rune-ui/src/keycaps.rs` | `keycap`, `keycaps`, `chord`, `tray`, `KeySize`, `Material`, `Held` |
+| `layout` | Responsive breakpoints read from the Rune layout tree | `crates/anomaly-rune-ui/src/layout.rs` | `ShellLayout`, compact nav below 800 pt, stacked rows below 520 pt |
+| `menu` | Anchored command menu (row actions, toolbar overflow, context menu) with shortcuts, checks, and danger items; state owns open and highlight | `crates/anomaly-rune-ui/src/menu.rs` (plus `menu/state.rs`) | `ActionMenu`, `MenuState`, `MenuItem`, `MenuKey` |
+| `modal` | One modal shell: header on the text rail, body cards, footer; dialog and alertdialog roles, focus shield, scrim bounds, inline field errors | `crates/anomaly-rune-ui/src/modal.rs` | `ModalPanel`, `ModalSheet`, `ScrimBounds`, `field_error`, radius 14 |
+| `motion` | Motion grammar: critically damped springs, faster exits, origin-aware popovers, tactile press, reduced-motion fade | `crates/anomaly-rune-ui/src/motion.rs` | SWIFT, SNAP, MENU, SETTLE, DISCLOSURE, FOLD, REDUCED spring tokens; see [tokens](TOKENS.md) |
+| `palette` | Command palette (keyboard shortcut to open): combobox semantics, drill-down steps, recents (limit 4), tiered fuzzy ranking | `crates/anomaly-rune-ui/src/palette.rs` (plus `palette/state.rs`, `palette/rank.rs`, `palette/render.rs`) | `CommandPalette`, `PaletteState`, `PaletteItem`, `PaletteStep`, `PaletteKey` |
+| `permissions` | OS permission checklist rows, one action per row, progressing required to needs-restart to granted | `crates/anomaly-rune-ui/src/permissions.rs` | `PermissionRow`, `PermissionStatus`, `PermissionChecklist` |
+| `picker` | Picker as an inline pill or a field combobox, with an anchored listbox, keyboard navigation, and type-ahead (0.8 s reset) | `crates/anomaly-rune-ui/src/picker.rs` (plus `picker/state.rs`) | `Picker`, `PickerStyle`, `PickerState`, `PickerOption` |
+| `segmented` | Segmented radio whose pill stretches toward the pick inside a recessed groove | `crates/anomaly-rune-ui/src/segmented.rs` | `Segmented`, inset 2 pt, compact padding 3 pt |
+| `settings` | Settings page system: responsive shell, three frame styles, resizable collapsible sidebar, titled sections of raised cards, rows on one text rail | `crates/anomaly-rune-ui/src/settings.rs` (plus `settings/shell.rs`, `settings/shell_style.rs`, `settings/sidebar.rs`, `settings/nav.rs`, `settings/controls.rs`) | `SettingsRow`, `SettingsCard`, `SettingsSection`, `SettingsShell`, `ShellStyle`, `NavItem`, `SidebarState` |
+| `settings_search` | Inline settings search with fuzzy highlight and a 1.2 s jump-to-row flash | `crates/anomaly-rune-ui/src/settings_search.rs` | `SettingsSearch`, `SettingsSearchState`, `SettingEntry`, `SettingHit` |
+| `shortcut_recorder` | Inline or field key-chord recorder with listening/refused phases, reserved chords, and conflict reporting | `crates/anomaly-rune-ui/src/shortcut_recorder.rs` | `ShortcutRecorder`, `RecorderPhase`, `Reserved` |
+| `status_pill` | Short word or count in a tone (callout, mini): pill height 20 pt, compact 16, dot 6 | `crates/anomaly-rune-ui/src/status_pill.rs` | `StatusPill`, `PillColors` |
+| `surface` | One overhead light for every raised surface: top-lit rim gradient, height-growing shadows, frosted glass for floating and overlay levels, scroll-rule hairline | `crates/anomaly-rune-ui/src/surface.rs` | `SurfaceLevel` (Panel, Card, Floating, Overlay), rim 0.5 pt, glass constants |
+| `theme` | Paint bundle (kit, metrics, hairline, layout, reduced motion), density profiles, modal rhythm, key geometry, type roles, compile-time profile invariants | `crates/anomaly-rune-ui/src/theme.rs` (plus `theme/profiles.rs`) | `Paint`, `DensityProfile`, `Metrics`, `Radii`, `Tone`; values in [tokens](TOKENS.md) |
+| `toast` | Stacked toasts (at most 3 peeking, hover spreads and pauses, repeat pulses) | `crates/anomaly-rune-ui/src/toast.rs` | `ToastHost`, `ToastOverlay`, `Toast`, default duration 4.0 s, width 356 pt |
+| `wizard` | Multi-step flow pieces for modal bodies: step indicator and drop zone | `crates/anomaly-rune-ui/src/wizard.rs` | `StepIndicator`, `StepState`, `DropZone`, measure 320 pt |
+
+Renderer-side pieces these components sit on (rune checkout): the canonical kit schema and core components in `crates/rune-kit-core` with facade `crates/rune-kit`; headless widget state machines (combobox, listbox, dialog, tabs, toast, tooltip) in `crates/rune-headless`, which the picker, palette, and recorder state wraps; springs and shared motion tokens in `crates/rune-motion`.
+
+## Showcase: Anomaly Studio (46 scenes)
+
+The showcase binary `anomaly-showcase` (source under `apps/showcase/src/`, scene definitions in `apps/showcase/src/main.rs`) registers 46 named scenes, measured via its scene-listing flag. They cover dark and light appearances, the three density profiles, the three shell frame styles, sidebar open/closed shells, narrow and compact widths, and every major component, including: general, appearance, palette, palette-drilldown, menu, picker, confirm, form, form-error, form-picker, modals, toasts, disclosure-open, about, permissions, shortcuts, vault, workspace, reference, and narrow/compact layouts, each in the appearance variants that apply.
+
+Panes: General (settings cards, switches, segmented control, language picker, overflow menu), Shortcuts (3D keycaps and recorders), Appearance (surfaces and elevation, radii and borders, type ramp, pills and dots, buttons including confirm-in-place, live controls, toasts, callouts, empty state), Permissions, Modals (confirm, form, and reference forms across scrim modes), and About (mark, channel pill, update check, links). Wave 1 snapped palette, appearance, and general headlessly and eyeballed palette and appearance (see `NOTICE.md`).
+
+## Neighbouring pieces (one line each)
+
+- **graft** — a GitHub Desktop class app rebuilt in Rune; use its theme and metrics files as a source-read quarry for dense desktop layout. Paths: `apps/desktop/src/theme.rs`, `apps/desktop/src/toolbar.rs`, `apps/desktop/src/main.rs` (scene definitions) in the graft checkout. Source-read in Wave 1, not built.
+- **hokum** — a Wayland notification daemon and control centre drawn with Rune on the layer shell, themed by user-editable KDL config. Paths: `src/theme.rs` and `themes/` in the hokum checkout. Source-read in Wave 1, not built.
+- **textjs** — a React framework rendering into the browser console (Yoga layout run-length encoded into styled console spans); a design reference for diff-logging, not a desktop renderer. README skim only: packages `@textjs/app`, `@textjs/react`, `@textjs/core`, `@textjs/font`, `@textjs/opencode` in the textjs checkout.
+- **knobs** — keyboard-first tuning panels for DOM, React, Solid, and remote values, with a spring constructor in the same duration/bounce vocabulary as rune-motion; the authoring surface for tokens and springs. README skim only: package `@kitlangton/knobs` with subpaths `knobs`, `knobs/panel`, `knobs/react`, `knobs/solid`, `knobs/themes`, `knobs/ui`, `knobs/review`; rune-side sibling `crates/rune-knobs` plus `examples/knobs` in the rune checkout.
+- **opentui** — a TUI library (Zig core, flexbox layout, keyboard and mouse) used as the terminal-surface counterpart; same mental model, cell buffer instead of GPU quads. README skim only: packages `@opentui/core`, `@opentui/react`, `@opentui/solid`, `@opentui/keymap` and Rust crates under `packages/rust` in the opentui checkout. Native builds need a newer Zig than the host pin measured in Wave 1 (see `NOTICE.md`).
