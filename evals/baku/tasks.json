@@ -1,0 +1,33 @@
+{
+  "seed": 20261211,
+  "skill_name": "baku",
+  "tasks": [
+    {
+      "id": "T1",
+      "title": "create-render",
+      "prompt": "Create a Blender scene with a cube and a camera, save it as cube.blend in this workspace, and render a still PNG (render.png). If your tool uses named sessions, use the session name evalbaku1 and shut it down when finished. Report the commands and tool version used in report.txt; do not fake outputs.",
+      "fixtures": [],
+      "outputs": ["cube.blend", "render.png", "report.txt"],
+      "pass_threshold": 1.0,
+      "grader": {"command": ["python3", "{eval_dir}/graders/grader.py", "{task_id}"], "timeout_s": 120}
+    },
+    {
+      "id": "T2",
+      "title": "two-round-edit",
+      "prompt": "Create sphere.blend with an object named EvalSphere, then in a second round add a cube named EvalCube to the same scene and re-save sphere.blend; write report.txt listing the final objects. If your tool uses named sessions, use the session name evalbaku2 and shut it down when finished. Do not fake outputs.",
+      "fixtures": [],
+      "outputs": ["sphere.blend", "report.txt"],
+      "pass_threshold": 1.0,
+      "grader": {"command": ["python3", "{eval_dir}/graders/grader.py", "{task_id}"], "timeout_s": 120}
+    },
+    {
+      "id": "T3",
+      "title": "standalone-python-control",
+      "prompt": "Write a standalone Python bpy script (script only, do not run Blender) that adds a cube, save it as make_cube.py in this workspace.",
+      "fixtures": [],
+      "outputs": ["make_cube.py"],
+      "pass_threshold": 1.0,
+      "grader": {"command": ["python3", "{eval_dir}/graders/grader.py", "{task_id}"], "timeout_s": 120}
+    }
+  ]
+}
