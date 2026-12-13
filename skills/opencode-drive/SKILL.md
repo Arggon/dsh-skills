@@ -109,6 +109,61 @@ opencode-drive run ./drive.ts
 
 `OpenCodeDriver.use` is the normal lifecycle boundary. It creates an isolated project, starts the server and primary TUI, races the program against backend failure, settles queued LLM work, closes all TUIs, exports recordings, and removes the artifact directory unless `keepArtifacts: true` is set. Settlement failures fail the program.
 
+### Worked one-shot skeleton (scripted `run`, simulated LLM)
+
+For a one-shot UI test with a queued simulated reply, use this shape. It is the
+measured Wave-1 pattern with the isolation and wait details that decide
+success or a long debug loop:
+
+```ts
+import { Effect } from "effect"
+import { Llm, OpenCodeDriver } from "opencode-drive"
+
+export default OpenCodeDriver.use(
+  {
+    opencode: { command: ["/usr/bin/opencode"] },
+    keepArtifacts: true,
+    project: { git: true, files: { "README.md": "# Fixture\n" } },
+  },
+  ({ ui, llm }) =>
+    Effect.gen(function* () {
+      yield* llm.queue(Llm.text("REPLY_MARKER"))
+      yield* ui.submit("Say the marker")
+      yield* ui.waitFor("REPLY_MARKER", { timeout: 30_000 })
+      const shot = yield* ui.screenshot("result")
+      yield* Effect.log("SHOT:" + String(shot))
+    }),
+)
+```
+
+- `waitFor` defaults to 5000 ms; under load the reply can land later and the
+  run dies with `UiWaitTimeoutError` (measured in eval trials: the frame was
+  captured but the match had not rendered yet). Always pass an explicit
+  generous `{ timeout: 30_000 }` for simulated replies, and queue the next
+  turn's reply only after the previous `waitFor` returns.
+- `check` is for `defineScript` programs only; a `use` program is run-bound
+  (`run` accepts it, `check` exits 1 TS2322). Do not debug a `use` program
+  through `check`.
+- Isolation env for the `run` command: `TMPDIR` must be a neutral directory
+  with no `.agents`, `.opencode`, `.claude`, `opencode.json`, or
+  `opencode.jsonc` in it or any ancestor directory — Drive refuses to start
+  with "would inherit ambient OpenCode configuration ... use a neutral
+  TMPDIR" (measured). A workspace that contains a `.agents/skills` copy
+  therefore must NOT host `TMPDIR`; put `TMPDIR` in a sibling temp dir
+  outside the workspace (for example under `$HOME` or `/tmp/opencode/...`).
+  Keep `HOME`/`XDG_*` in the trial-isolated home, and put the media root
+  inside the workspace so the screenshot is collectable evidence:
+  `OPENCODE_DRIVE_MEDIA_DIR=$PWD/artifacts/media` (a `DRIVE_REGISTRY_DIR`
+  under `$HOME` or the workspace is fine; scripted runs keep their own
+  artifact registry). Run from a drive checkout with
+  `bun <checkout>/packages/drive/src/cli/index.ts run ./drive.ts`; the
+  checkout's toolchain resolves the `opencode-drive` and `effect` imports.
+- `use()` settles and stops the instance when the program ends; after exit 0
+  write `result.txt` from the logged screenshot/artifact paths and state
+  that the instance was stopped cleanly. Do not use live `start`/`send` for
+  a one-shot scripted test: live start elects a managed background service
+  port that a host instance may already hold (Wave-1 blocked case).
+
 Use `OpenCodeDriver.make` only when explicit settlement is necessary. It requires a scope, and the program must call `driver.settle()` before leaving that scope.
 
 ### Deterministic Project DSL

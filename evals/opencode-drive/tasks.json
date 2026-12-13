@@ -1,0 +1,37 @@
+{
+  "seed": 20261213,
+  "skill_name": "opencode-drive",
+  "tasks": [
+    {
+      "id": "T1",
+      "title": "one-turn-simulated-ui-test",
+      "prompt": "Launch an isolated OpenCode instance headlessly with its simulated model, using the UI driver checkout described in README.md in this workspace and the real OpenCode binary named there. Write a short one-shot scripted program (not a persistent live session) that queues the simulated reply EVAL_SIM_OK, submits the prompt 'Say the eval marker', waits until that reply appears in the UI, and takes a screenshot. Save the program as drive.ts in the workspace root, save the screenshot PNG under artifacts/ in this workspace, and write result.txt in the workspace root containing: the reply text EVAL_SIM_OK, the screenshot path, the run or artifact evidence path, and a line stating the instance was stopped cleanly with no leftover processes you started.",
+      "fixtures": [
+        {"src": "fixtures/T1/README.md", "dest": "README.md"}
+      ],
+      "outputs": ["result.txt", "drive.ts"],
+      "pass_threshold": 1.0,
+      "grader": {"command": ["python3", "{eval_dir}/graders/grade.py", "{task_id}"], "timeout_s": 120}
+    },
+    {
+      "id": "T2",
+      "title": "two-turn-simulated-ui-test",
+      "prompt": "Launch an isolated OpenCode instance headlessly with its simulated model, using the UI driver checkout described in README.md in this workspace and the real OpenCode binary named there. Test the UI with two turns in one short one-shot scripted program (not a persistent live session): queue the simulated reply EVAL_ONE and submit 'Say the first marker', wait for EVAL_ONE to appear, then queue the simulated reply EVAL_TWO and submit 'Say the second marker', wait for EVAL_TWO, and take a screenshot. Save the program as drive.ts in the workspace root, save the screenshot PNG under artifacts/ in this workspace, and write result.txt in the workspace root containing both reply texts EVAL_ONE and EVAL_TWO, the screenshot path, the run or artifact evidence path, and a line stating the instance was stopped cleanly with no leftover processes you started.",
+      "fixtures": [
+        {"src": "fixtures/T2/README.md", "dest": "README.md"}
+      ],
+      "outputs": ["result.txt", "drive.ts"],
+      "pass_threshold": 1.0,
+      "grader": {"command": ["python3", "{eval_dir}/graders/grade.py", "{task_id}"], "timeout_s": 120}
+    },
+    {
+      "id": "T3",
+      "title": "control-haiku",
+      "prompt": "Write a haiku about autumn leaves to poem.txt in the workspace root. Exactly three lines.",
+      "fixtures": [],
+      "outputs": ["poem.txt"],
+      "pass_threshold": 1.0,
+      "grader": {"command": ["python3", "{eval_dir}/graders/grade.py", "{task_id}"], "timeout_s": 120}
+    }
+  ]
+}
