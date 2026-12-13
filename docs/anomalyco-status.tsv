@@ -1,0 +1,37 @@
+name	skill_status	smoke_status	notes
+baku	ported	PASS ba 0.5.1 session.ping/shutdown scratch	Ported; scratch session.ping/shutdown via ba 0.5.1.
+hex	ported	PASS hex 3.8.1 status --json	Ported; hex 3.8.1 status --json passed.
+opencode-drive	ported	PASS bun run check via npx bun fallback; bun absent noted	Ported; bun absent on host, npx bun fallback used for check.
+strobe	ported	PASS 0.44.1 version/status --fast; strobe up unverified	Ported; strobe up unverified.
+tear	ported	PASS doctor via npx; bun-gated runs unverified	Ported; bun-gated runs unverified.
+browse	new-reconciled	PASS read-only --version/status/tools; navigation unverified	New reconciled skill; NO symlink - duplicates runtime-injected browse:browse on this host; navigation unverified.
+blood	new	PASS x5 tools fixture tasks; install manual tarball+SHA256 to ~/.local/bin	New skill; install manual tarball+SHA256 to ~/.local/bin.
+psychoscript	new	PASS real node smoke.mjs exact output; bun/suspend/effect unverified	New skill; bun/suspend/effect unverified.
+deadbolt	no-skill	none - zero executed evidence by design/no vault created	Alpha no stable release; zero executed evidence by design/no vault created; password-manager blast radius; upstream skill.md linked in catalog notes.
+models.dev	no-skill	PASS curl api.json	Internal contributor skill not a user tool; API smoke PASS curl api.json.
+opentui	no-skill	PASS import/test-renderer	Upstream SKILL.md is router requiring 163 sibling docs not ported this pass; import/test-renderer smoke PASS.
+sst	no-skill	PASS npx version	Internal document-component skill; AWS deploy out of scope; npx version smoke PASS.
+terminal-control	no-skill	FAILED cargo build exit 101 needs zig absent	FAILED smoke cargo build exit 101 needs zig absent.
+opencode-console-cli	no-skill	PASS --help 0.1.18; sign-in/setup not run	Account-gated sign-in/setup not run; --help PASS 0.1.18.
+opencode-plugin-lane	no-skill	PASS typecheck scratch; plugin registration unverified	No installable binary; plugin registration unverified; bun absent; typecheck PASS scratch.
+phonecall	no-skill	PASS help-only	Help-only PASS; requires Cloudflare+xAI+Twilio deployed worker, accounts/spend out of scope.
+radiant	no-skill	SKIP infra/credential-gated nothing run	SKIP infra/credential-gated, nothing run.
+thermite	no-skill	FAILED install channel 404 dead upstream	FAILED smoke install channel 404 dead upstream, no licence found.
+torpedo	no-skill	PASS --help only; AWS-gated no AWS run	--help PASS only; AWS-gated, no AWS run.
+rift	no-skill	PARTIAL init needs btrfs/XFS, tmpfs unsupported	PARTIAL init needs btrfs/XFS, tmpfs unsupported.
+textjs	no-skill	PASS import core-only; browser/Bun path unverified	Import PASS core-only, browser/Bun path unverified, Tier D library.
+ghostty-web	no-skill	FAIL browser-only init ReferenceError under Node	FAIL browser-only init ReferenceError under Node.
+bun-ffi-structs	no-skill	PASS round-trip	PASS round-trip, Tier D lib already opentui dep.
+bun-yoga	no-skill	FAIL Node bun: scheme import	FAIL Node bun: scheme import, empty GitHub README.
+kysely-data-api	no-skill	PASS import-level only no live query	PASS import-level only, no live query.
+effect-http-recorder	no-skill	archived upstream, do-not-adopt	Archived upstream, do-not-adopt.
+rune	no-skill	SKIP GPU dev-branch build not attempted	SKIP GPU dev-branch build not attempted.
+totem	no-skill	PASS help-only	Help-only PASS, hub/token prereq.
+fiend	no-skill	PASS MCP tools/list 28 tools; scene creation unverified	MCP tools/list PASS 28 tools, scene creation unverified.
+grim	no-skill	SKIP bun absent	SKIP bun absent + name collision with /usr/bin/grim screenshot tool.
+harbor	no-skill	PASS help-only uvx	Help-only PASS uvx, runs need model keys/env.
+isocast	no-skill	PASS help-only linux binary	Help-only PASS linux binary, daemon/capture unverified.
+hokum	no-skill	PASS help-only	Help-only PASS, Wayland service not launched.
+nightmail	no-skill	FAIL --help exit 1 token-gated	FAIL --help exit 1 token-gated.
+crypt	no-skill	PASS help-only inboxctl build	Help-only PASS inboxctl build, accounts/GUI unverified.
+transcribe.cpp	no-skill	PASS build+help; actual transcription unverified	Build+help PASS, actual transcription unverified no model fetched.
