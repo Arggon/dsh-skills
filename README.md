@@ -120,6 +120,38 @@ Porting decisions for v0:
   rules, quality bar, and output contracts (standalone `file://` HTML,
   inline CSS and classic script) — is preserved from 0.8.0.
 
+### Anomalyco skills (ported and new)
+
+Eight skills added from the anomalyco catalog in
+[docs/anomalyco-catalog.md](docs/anomalyco-catalog.md) (104 repos;
+per-repo verdicts in `docs/anomalyco-status.tsv`, merged into the catalog
+on regeneration):
+
+| Skill | Origin | Use | Smoke verdict |
+| --- | --- | --- | --- |
+| `baku` | ported | Drive Blender 5.3 via `ba` / Psychoscript (no Python) | PASS ba 0.5.1 session.ping/shutdown scratch |
+| `hex` | ported | Local Hex voice dictation CLI: transcripts, transcription, settings | PASS hex 3.8.1 status --json |
+| `opencode-drive` | ported | Drive isolated OpenCode instances via Effect programs | PASS bun run check via npx bun fallback; bun absent noted |
+| `strobe` | ported | Measure and explain performance of pages, apps and processes | PASS 0.44.1 version/status --fast; strobe up unverified |
+| `tear` | ported | Property and model tests with shrinking and replay tokens | PASS doctor via npx; bun-gated runs unverified |
+| `blood` | new | Blood shell tools: `bgrep`, `bfd`, `bdu`, `bjq`, `bawk` | PASS x5 tools fixture tasks; install manual tarball+SHA256 to ~/.local/bin |
+| `browse` | new-reconciled | Drive the user's real browser via the browse extension and relay | PASS read-only --version/status/tools; navigation unverified |
+| `psychoscript` | new | Embed the confined, resumable Psychoscript runtime library | PASS real node smoke.mjs exact output; bun/suspend/effect unverified |
+
+`browse` is deliberately not symlinked into `~/.agents/skills/` on hosts
+where a runtime-injected `browse:browse` skill already matches the same
+triggers; see `skills/browse/NOTICE.md`. The other seven are symlinked
+there when absent. `scripts/run-evals.sh` remains design-only
+(generalization deferred); the other skills carry per-skill smoke
+checklists under `evals/<name>/smoke-checklist.md` instead.
+
+Regenerate the catalog and re-validate all skills with:
+
+```bash
+python3 scripts/inventory-anomalyco.py
+bash scripts/validate-skills.sh
+```
+
 ## Licence
 
 MIT for this repository's own material; see `LICENSE`. Upstream and
