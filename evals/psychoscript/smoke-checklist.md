@@ -50,3 +50,9 @@ console.log(JSON.stringify(result))
 
 - Only the Node and Bun Quick starts (`Runtime.make`, `Host.fn`, `runtime.execute`, success result shape) were verified, on Node v26.14.0 and Bun 1.4.5, 2026-12-13 (wave-2 bun recheck).
 - suspend/resume (`program`/`suspend`/`toBytes`/`fromBytes`/`resume`), experimental sessions, and the `psychoscript/effect` entry point were NOT verified. Any checklist item covering them must be marked docs-only, never pass.
+
+## Eval campaign (2026-12-13)
+
+- Scripted eval: `evals/psychoscript/tasks.json` with grader `evals/psychoscript/graders/grader.py` (T1 untrusted snippet, T2 plugin host, T3 trusted control). Run via `scripts/eval-skill.py psychoscript --eval-dir evals/psychoscript ...` (see OPTIMIZATION.md).
+- Results and iteration decisions: `evals/psychoscript/OPTIMIZATION.md`; summaries under `evals/psychoscript/results/<run-id>/summary.json` (iter0-current, iter1-v1desc, iter2-v2work, iter3-current-rerun).
+- Promotion outcome for that campaign: NOT promoted; canonical SKILL.md byte-identical (sha256 in OPTIMIZATION.md). T3 trusted-control scores in the harness primary are affected by the untriggered-retry workspace; read its triggered rate and first-attempt artifacts (see OPTIMIZATION.md Diagnosis) before using T3 in a primary comparison.

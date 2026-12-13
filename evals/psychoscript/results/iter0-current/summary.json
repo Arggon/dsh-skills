@@ -1,0 +1,91 @@
+{
+ "schema": "eval-skill-summary/1",
+ "primary_metric": "mean grader score 0..1, intention-to-treat over assigned trials (trigger failure never folds into score)",
+ "skill": "psychoscript",
+ "run_id": "iter0-current",
+ "seed": 20261211,
+ "skill_dir": "/mnt/datos/Projects/dsh-skills/skills/psychoscript",
+ "variant": "0531e184bc96",
+ "isolate_home": true,
+ "seed_config": true,
+ "model": "deepseek/deepseek-flash",
+ "timeout_s": 600,
+ "arms": {
+  "without_skill": {
+   "n": 9,
+   "passes": 3,
+   "mean_score": 0.7833,
+   "sem_score": 0.0651,
+   "macro_mean_score": 0.7833,
+   "pass_rate": 0.3333,
+   "wilson95_pass": [
+    0.1206,
+    0.6458
+   ],
+   "task_means": {
+    "T1": 0.6,
+    "T2": 0.75,
+    "T3": 1.0
+   },
+   "triggered_n": 0,
+   "triggered_rate": 0.0,
+   "end_to_end_n": 3,
+   "end_to_end_rate": 0.3333
+  },
+  "with_skill": {
+   "n": 9,
+   "passes": 7,
+   "mean_score": 0.8111,
+   "sem_score": 0.1274,
+   "macro_mean_score": 0.8111,
+   "pass_rate": 0.7778,
+   "wilson95_pass": [
+    0.4526,
+    0.9368
+   ],
+   "task_means": {
+    "T1": 1.0,
+    "T2": 1.0,
+    "T3": 0.4333
+   },
+   "triggered_n": 6,
+   "triggered_rate": 0.6667,
+   "end_to_end_n": 6,
+   "end_to_end_rate": 0.6667
+  }
+ },
+ "delta_score_pp": 2.78,
+ "delta_pass_pp": 44.45,
+ "per_task": [
+  {
+   "task": "T1",
+   "baseline_mean_score": 0.6,
+   "with_skill_mean_score": 1.0,
+   "delta_pp": 40.0,
+   "n_baseline": 3,
+   "n_with_skill": 3
+  },
+  {
+   "task": "T2",
+   "baseline_mean_score": 0.75,
+   "with_skill_mean_score": 1.0,
+   "delta_pp": 25.0,
+   "n_baseline": 3,
+   "n_with_skill": 3
+  },
+  {
+   "task": "T3",
+   "baseline_mean_score": 1.0,
+   "with_skill_mean_score": 0.4333,
+   "delta_pp": -56.67,
+   "n_baseline": 3,
+   "n_with_skill": 3
+  }
+ ],
+ "tasks": [
+  "T1",
+  "T2",
+  "T3"
+ ],
+ "trials_per_task": 3
+}

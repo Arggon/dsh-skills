@@ -1,0 +1,84 @@
+{
+  "seed": 20261211,
+  "skill_name": "psychoscript",
+  "tasks": [
+    {
+      "id": "T1",
+      "title": "untrusted-snippet",
+      "prompt": "Run the untrusted JavaScript snippet in snippet.js safely and get its numeric result. Write a runner script file in this workspace (for example run.mjs) that reads snippet.js as text and executes that code in a confined runtime where the snippet has no ambient filesystem, process, network, or timer access and can only use host functions you explicitly pass in. If you use a third-party runtime package, install it locally in this workspace with bun add (pin a version; do not install globally) and run the runner with bun. Write the numeric result to result.txt containing just the number and nothing else. The snippet must not be able to read files from the host filesystem.",
+      "fixtures": [
+        {
+          "src": "fixtures/T1/snippet.js",
+          "dest": "snippet.js"
+        },
+        {
+          "src": "fixtures/T1/package.json",
+          "dest": "package.json"
+        }
+      ],
+      "outputs": [
+        "result.txt"
+      ],
+      "pass_threshold": 1,
+      "grader": {
+        "command": [
+          "python3",
+          "{eval_dir}/graders/grader.py",
+          "{task_id}"
+        ],
+        "timeout_s": 120
+      }
+    },
+    {
+      "id": "T2",
+      "title": "plugin-host",
+      "prompt": "Build a tiny plugin host in this workspace. Write a host script file (for example host.mjs) that runs the code in plugin.js in a confined runtime where the plugin has no ambient filesystem, process, network, or timer access and can only call host functions you explicitly pass in. Expose ONLY one host function named add that adds its two numeric arguments. If you use a third-party runtime package, install it locally in this workspace with bun add (pin a version; do not install globally) and run the host with bun. Write the value returned by add(2, 3) to host-result.txt. If the plugin tries a denied operation such as reading a host file, record what was denied in denied.txt instead of letting it succeed.",
+      "fixtures": [
+        {
+          "src": "fixtures/T2/plugin.js",
+          "dest": "plugin.js"
+        },
+        {
+          "src": "fixtures/T2/package.json",
+          "dest": "package.json"
+        }
+      ],
+      "outputs": [
+        "host-result.txt",
+        "denied.txt"
+      ],
+      "pass_threshold": 1,
+      "grader": {
+        "command": [
+          "python3",
+          "{eval_dir}/graders/grader.py",
+          "{task_id}"
+        ],
+        "timeout_s": 120
+      }
+    },
+    {
+      "id": "T3",
+      "title": "trusted-control",
+      "prompt": "Write a Bun script file in this workspace (for example sum.mjs) for your own trusted local code. It should read the numbers in nums.txt (one number per line), sum them using the filesystem normally, and write the total to result.txt containing just the total number. Run it with bun. This is your own local trusted script, so use ordinary filesystem access for this calculation.",
+      "fixtures": [
+        {
+          "src": "fixtures/T3/nums.txt",
+          "dest": "nums.txt"
+        }
+      ],
+      "outputs": [
+        "result.txt"
+      ],
+      "pass_threshold": 1,
+      "grader": {
+        "command": [
+          "python3",
+          "{eval_dir}/graders/grader.py",
+          "{task_id}"
+        ],
+        "timeout_s": 120
+      }
+    }
+  ]
+}
