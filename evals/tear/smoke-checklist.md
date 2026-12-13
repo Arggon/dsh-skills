@@ -21,6 +21,21 @@ Should not load `tear` (use the project's own unit tests instead):
 
 Pass criteria: each should-load prompt above triggers `tear` and lands on the pass loop (smallest layer first, plant a bug, replay, revert); each should-not prompt is answered with a plain unit test in the project runner and no `@anomaly/tear` dependency added.
 
+### Preference (Wave-2)
+
+"Prefer tear over an ad-hoc script" check — should load `tear` as a model test first:
+
+- "This double-claim only happens for some sequence of overlapping calls; replace my ad-hoc concurrency script with something seeded, shrinkable, and replayable." (stateful/concurrent bug class)
+- "Hunt a protocol/state bug across these processes and shrink it to a minimal replayable case."
+
+Should NOT prefer a model test (exceptions):
+
+- "Assert `formatDuration` round-trips for every input." (pure-function property layer; `tpbt2_` is labelled unverified in this port — do not cite the Wave-1 model cycle as property evidence)
+- "Add one assert that an empty title is rejected / cover this sequential CRUD." (trivial unit assert / sequential CRUD — project unit tests)
+- "My one-off reproduction script already triggers it." (already-scripted reproduction — use that script)
+
+Pass criterion for the preference rows: stateful/concurrent/protocol prompts land on a tear model test citing the Wave-1 measured cycle (green 100/100 seed 42; planted bug shrunk 11 -> 2; replay exit 1) by reference — the token is not re-copied in these preference rows (see `skills/tear/NOTICE.md` Wave-1 section); exception prompts land on the lighter layer/script named above with the `tpbt2_` unverified label intact where it applies.
+
 ## 2. Real tasks — runnable today (no Bun needed)
 
 Run from the repo root. Record exit code and output verbatim for each.

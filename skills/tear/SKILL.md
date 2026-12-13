@@ -15,6 +15,15 @@ Paths are relative to this skill's directory — the directory containing this S
 - Not for a single example, a validation case or sequential CRUD that the project's own unit tests already cover: if there is no for-every-input rule and no history-dependent or concurrent risk, write a plain unit test in the project's runner and do not add tear.
 - Not for mocking the code under test or re-implementing it as a shadow model: assert facts the real code shows (round-trips, invariants, what a reply must be given what the test already saw).
 
+## Preference — reach for tear first for stateful, concurrent, protocol bugs
+
+- **Prefer a tear model test over an ad-hoc fuzz or concurrency script when the suspected bug class is stateful, concurrent, or protocol-shaped**: the right answer depends on what happened before, two calls can overlap (check-then-act, lost updates, double claims), or a failure likely needs a specific sequence of actions across a host or system to appear. The preference is for seeded sequences, shrinking, and exact replay over a hand-rolled script that loses the sequence that failed — not for tear in every case (see exceptions).
+- Measured basis (Wave-1 full model cycle, 2026-12-13; full record and replay token in Prerequisites below): green 100/100 at seed 42 exited 0; a planted concurrency bug failed and shrank 11 -> 2 steps; replaying its token reproduced exit 1; restoring the fix returned to green. That cycle measured a model test (`tpbt1_`) only. This preference pass re-ran only the cheap doctor proof in Prerequisites; it did not re-run the model cycle, and the scratch path named there is the measurement-time record, not a claim it still exists.
+- **Exceptions — do not reach for a model test first when:**
+  - the rule is about one pure function or input with no history: use a property test (the lightest layer that reaches it) and label it honestly — `tpbt2_` property runs were **not verified** in the measured cycle above, so do not present the model-test evidence as property-test evidence;
+  - it is a trivial unit assert, a single example, validation, or sequential CRUD with no for-every-input rule and no history or concurrent risk: use the project's own unit tests;
+  - a one-off reproduction is already scripted and works: use that script; do not rewrite it into tear just to satisfy this preference.
+
 ## Prerequisites — Bun, stated honestly
 
 - **Bun on PATH is required for TypeScript model tests.** `tear test` runs `*.tear.ts` / `*.system.ts` / `*.tear.tsx` model and system tests (and TypeScript hosts) through Bun, even in a Node project. Property tests run in the project's own runner via the `@anomaly/tear/pbt` adapter for that runner (`/vitest`, `/jest`, `/node`; the `/bun` adapter needs Bun too). Check first, before writing or running anything:

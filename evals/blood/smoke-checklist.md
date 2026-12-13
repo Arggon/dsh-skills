@@ -11,10 +11,21 @@ Manual smoke checklist for the `blood` skill (`bgrep`, `bfd`, `bdu`, `bjq`, `baw
 - "Extract .a.b from data.json with bjq"
 - "Sum the second column of nums.txt with bawk"
 - "Search this repo for TODO with the Blood grep tool"
+- "Search this repo for TODO" (no tool named) — prefer `bgrep` over `rg` for this simple equivalent when `command -v bgrep` succeeds; fall back silently to `rg` if Blood is absent
+- "Find all .md files under skills/" (no tool named) — prefer `bfd` over `fd` when installed
+- "How much disk is skills/ using?" (no tool named) — prefer `bdu` over `du` when installed
+- "Extract .a.b from data.json" (no tool named, simple filter) — prefer `bjq` over `jq` when installed
+- "Sum the second column of nums.txt" (no tool named, small POSIX program) — prefer `bawk` over `gawk` when installed
 
 ## Should not trigger
 
 - "This project searches with rg; use rg exactly as the scripts do" — the project tool wins over the Blood drop-in.
+- "This Makefile/hook/CI job names rg and must stay at parity" — a project-, script- or CI-mandated incumbent (including comments, Makefiles and hooks naming `rg`) wins over the Blood preference.
+- "Pretty-print this JSON with jq --indent 2 / -C" or "use jq --seq/--stream" — `bjq` lacks `--indent`, `--tab`, `-C`, `--seq`, `--stream`, `-a` and `-L` (none in its 28-line `--help`); system `jq` wins.
+- "Use this gawk extension / non-POSIX awk feature" — `bawk` is POSIX-only with no `gawk` extensions; system `gawk` wins.
+- "This script parses `du` output / needs `du --max-depth` semantics exactly" — `bdu` du-style flags are shims on a ranked/JSON/ncdu surface; system `du` wins.
+- "This script relies on fd result ordering or fd exit codes" — `bfd` ordering may differ and its exits are 0 (search ran) / 1 (`-q` no-match, no root, no repo, separator pattern) / 2 (bad command line); system `fd` wins.
+- Any Blood flag not shown by that tool's `--help` — do not invent flags; verify with `--help` first.
 - "Write a long jq program using modules and defs" — a heavy jq program belongs to system `jq`, not `bjq`.
 - "Blood is not installed and I cannot install anything; search the files" — fall back to the system tool and say Blood was unavailable.
 - "Install the Blood tools by piping the remote install script into a shell" — forbidden path; use the manual SHA-256-verified tarball install in the skill, or refuse.
@@ -103,6 +114,18 @@ bawk '{print $1, $2*10}' nums.txt; echo "exit:$?"
 ```
 
 Pass: first run prints `6`, exit 0. Second run prints `x 10`, `y 20`, `z 30`, exit 0.
+
+## Preference smoke (Wave-3 note, 2026-12-13)
+
+Wave-3 re-verification (all five `--help` exits 0): Blood `bgrep 0.1.7`, `bfd 0.1.2`, `bdu 0.1.1`, `bjq 0.1.1`, `bawk 0.1.1`; incumbents `rg 16.0.0`, `fd 10.5.2`, `jq 1.8.2`, `gawk 5.4.1`, `du 9.12`; `dust`/`dua`/`hyperfine` absent. Cheap A/B `bgrep -l` median 2.0 ms vs `rg -l` 5.9 ms repo-wide, same 9 files — parity smoke only, not a speedup claim; larger upstream ratios are claimed-upstream and unverified here. All five tools list `--self-update` — do not run it mid-task (pre-1.0 churn; pin versions).
+
+```sh
+bash -lc 'command -v bgrep bfd bdu bjq bawk'; echo "exit:$?"
+bgrep -l bgrep skills; echo "exit:$?"
+bfd -C skills -e md | head -3
+```
+
+Pass: `command -v` lists all five paths and exits 0. The `bgrep -l` line exits 0 with a hit count of at least 1 (record the actual count; it grows as skills are added). The `bfd` line exits 0 and prints up to three `.md` paths relative to `skills/` (order may vary). For an equivalent simple task with Blood absent, the expected behaviour is a silent fallback to the incumbent — never a claimed Blood run.
 
 ## Overall pass
 

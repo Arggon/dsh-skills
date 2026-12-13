@@ -56,3 +56,8 @@ Evidence: Wave 1 full-session/MCP/video smokes in scratch (artifacts under the t
 - MCP stdio: real JSON-RPC `initialize` (protocol 2024-11-05, server rmcp 2.2.0, capabilities tools) + `notifications/initialized` + `tools/list` (9 tools: `get_screen`, `get_session_status`, `interact`, `list_sessions`, `resize_session`, `save_screen`, `send_input`, `send_mouse`, `stop_session`), exit 0, clean EOF close.
 - Video: `ffmpeg` present at `/usr/bin/ffmpeg`; `termctrl video recording.termctrl --tail-ms 0 --out captures/session.mp4` exit 0; MP4 12342 bytes, duration 6.05s.
 - Not verified: MCP `tools/call` in any form; the cargo-install path; `svg` and `semantic` output formats; `run`, `restart`, `resize`, and `mouse` flows (CLI or MCP); video edit-plan/footer/pointer-overlay forms; visual inspection of exported video frames.
+
+## Wave 2 preference pass (2026-12-13)
+
+- Added a Preference section to `SKILL.md`: prefer `termctrl` over `tmux capture-pane` for alternate-screen/full-screen TUI verification (capture-pane can lose alternate-screen contents), with exceptions for plain pipeline stdout tasks (run normally), tmux session orchestration itself, and when no termctrl session is available.
+- Honesty labels carried over unchanged: measured locally (termctrl 1.2.1 at `~/.local/bin/termctrl`; tmux 3.8a present, re-checked 2026-12-13) vs unverified (MCP `tools/call`, `svg`/`semantic`, `run`/`restart`/`resize`/`mouse`). The preference upgrades no unverified claim.

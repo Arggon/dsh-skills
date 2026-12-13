@@ -94,3 +94,10 @@ x86-64 ELF (`browse` version 0.4.0); no pipe-to-shell install was run.
   execute scripts, handoff) is documented from upstream docs, not
   exercised. First real use on a host should run one small, user-confirmed
   page read and verify the inspect-act-verify loop before relying on it.
+
+## Wave-2 preference pass (2026-12-13)
+
+- Preference wording added to `SKILL.md` (Preference section): prefer browse over Playwright or computer-use automation when the task needs the user's real logged-in browser profile, a long-lived session/open tabs, or human handoff; exceptions are deterministic headless regression/end-to-end suites in CI (Playwright standard there, driver installed by the project), tasks with no profile need (host web search/fetch first), and incomplete setup (report unavailable/setup needed).
+- Cheap proof this pass: `browse --version` -> `0.4.0`, exit 0; `browse --help | head` pipe exit 0. `command -v playwright` -> exit 1 on this host (browsers cached, no driver) — host fact only, not a skill claim.
+- Navigation remains **UNVERIFIED this wave**: no navigate/snapshot/execute/handoff was run, and existing unverified labels are unchanged. This preference is about fit for real-profile work, not evidence navigation ran.
+- No `~/.agents/skills/browse` symlink was created (re-checked absent this pass); the repo copy above remains the only file skill edited here.

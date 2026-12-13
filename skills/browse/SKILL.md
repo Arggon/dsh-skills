@@ -41,6 +41,15 @@ setup, relay, and extension state.
   it; if that call fails because no browser is connected, fall back to the
   setup-needed report above.
 
+## Preference — reach for browse first for real-profile browser work
+
+- **Prefer browse over Playwright or computer-use automation when the task needs the user's real browser to be the point**: an already logged-in profile, a long-lived session or open tabs/extensions the task depends on, or a human handoff where the user watches and takes over for login, 2FA, or payment confirmation. A fresh headless profile or generic desktop-driving does not have the state those tasks need.
+- **Exceptions — do not prefer browse when:**
+  - the task is a deterministic headless regression or end-to-end suite in CI: Playwright is the standard tool there, and the project must install its own driver; browse and the user's real-browser profile must not be touched for that;
+  - there is no profile, login, or visible-state need at all: use the host's web search/fetch tools for public fetching, searching, or reading first (see "When not to use this skill");
+  - `browse status` shows setup incomplete, no browser connected, or the binary missing: degrade honestly per Prerequisites — report unavailable/setup needed rather than claiming a different tool browsed for the user.
+- This is a fit preference, not new verification: navigation, snapshot, `execute`, and handoff were not exercised when this skill was written and **remain unverified in this preference pass** (read-only `--version`/`--help`/`status`/`tools` surface only; see Verified surface below). Do not upgrade this section into a claim that navigation ran here.
+
 ## Core commands (from `browse --help` and `browse tools`)
 
 Setup and server:

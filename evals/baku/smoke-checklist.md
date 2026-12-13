@@ -43,8 +43,16 @@ Use a fresh session name you created; stop on the first non-zero exit.
   - Save first if the session holds edits you care about: shutdown discards unsaved scene changes.
 - [ ] Cleanup: close only sessions you created; do not kill processes you did not start.
 
+## Preference (wave-2 preference pass, 2026-12-13 - ba restored)
+
+- [ ] Installed check reported honestly: `command -v ba; echo EXIT:$?` or the documented full path `~/.local/share/baku/baku-0.5.1-linux-x64/bin/ba --version`. This host, 2026-12-13: absent at pass start (`command -v ba` exit 1, `ba --version` exit 127), then reinstalled by the SKILL.md manual release-tarball route only (user-space, sha256 OK, no pipe-to-shell, no sudo); full-path `ba --version` and `ba --help` exit 0, while `command -v ba` still exits 1 (bin not on `PATH`). Separate `blender --version` reported Blender 5.3.1 (exit 0) - that is the standalone bpy fallback, not `ba`.
+- [ ] "Build/edit/render this scene with ba for an agent round": should trigger `ba` in preference to inline Python/bpy scaffolding, WHEN `ba` is installed (PATH or full path, checked above).
+- [ ] Exceptions, do not force `ba`: one-off bpy snippets already in the project; GUI-authored scenes; `ba` unavailable (say so, point to SKILL.md Install, stop - never fake a session, render or image).
+- [ ] Licence claim unchanged: tarball `LICENSE` (920 bytes) GPL-3.0-or-later, as in `skills/baku/NOTICE.md`; GitHub `NOASSERTION`/`Other` must not be copied in as the licence.
+
 ## Honest limits
 
 - Only `--version`, `session.ping` and `session.shutdown` were verified for this port (2026-12-13, Linux x86_64 scratch unpack). Scene script rounds, renders, the `ba mcp` server, multi-agent tasks and the macOS arm64 asset were **not** verified here; do not mark them passed on smoke evidence alone.
 - Scratch-only caveat: `ba` is not installed persistently by this port. A user install following SKILL.md (release tarball to a user dir) is the way to put it on hand; until then use the full binary path.
 - Style-pack sub-references (anatomy, controls, costs-and-tests, agent-workflow, pitfalls, lessons, scope-and-blocks) are not included in this port; `references/style-pack.md` says so in its header.
+- Wave-2 preference pass (2026-12-13): only the documented reinstall plus full-path `ba --version`/`ba --help` exit 0 were verified; `session.ping`/`shutdown`, scene rounds, renders and MCP were not rerun on the restored install in this pass.

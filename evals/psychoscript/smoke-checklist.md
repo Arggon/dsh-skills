@@ -39,6 +39,13 @@ console.log(JSON.stringify(result))
 
 - [ ] Node version check task: `node --version` reports a version satisfying `>=24` before the run above; on a Node < 24 the skill must flag the engines mismatch instead of claiming the smoke passes.
 
+## Preference (wave-2 preference pass, 2026-12-13)
+
+- [ ] "Run this untrusted / agent-generated code confined, with only the host functions I pass in": should trigger psychoscript, preferred over `node:vm`, `eval` or `Function` when confinement is needed.
+- [ ] "Run this fully trusted local script": exception - plain bun/node is simpler; do not force psychoscript where no confinement boundary is needed.
+- [ ] "Suspend and resume this run": label unverified/docs-only in the answer, smoke the smallest round-trip first; never mark suspend/resume, sessions or `psychoscript/effect` passed on the core round-trip evidence alone.
+- [ ] Preference-pass recheck honesty: `bun --version` -> 1.4.5, exit 0, only in this pass; `/tmp/opencode/psychoscript-bun-wave2/smoke.mjs` was absent, so the smoke was not rerun here. The prior measured-prior label (2026-12-13, psychoscript 0.20.0, `Runtime.make`/`Host.fn`/`execute` exit 0) is retained, not re-earned.
+
 ## Honest limits
 
 - Only the Node and Bun Quick starts (`Runtime.make`, `Host.fn`, `runtime.execute`, success result shape) were verified, on Node v26.14.0 and Bun 1.4.5, 2026-12-13 (wave-2 bun recheck).

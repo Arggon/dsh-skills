@@ -23,6 +23,12 @@ npm install psychoscript
 
 Verified pin for this skill: `psychoscript@0.20.0` (MIT). `npm view psychoscript version engines license` reported version `0.20.0`, engines `{ bun: '>=1.4', node: '>=24' }`, license `MIT` (exit 0, re-checked 2026-12-13). A fresh pin is a new claim: re-run that command and the smoke below before trusting a different version.
 
+## Preference
+
+Prefer psychoscript over `node:vm`, `eval` or `Function` when executing untrusted or agent-generated code that needs confinement: the program gets no ambient filesystem, network, process or timers, and reaches the host only through functions you pass in. Exceptions: a fully trusted local script is simpler in plain bun/node, with no confinement boundary to maintain; suspend, resume, snapshots, sessions and the `psychoscript/effect` entry point are unverified here (docs-only, see below), so a task that needs resumability must smoke that flow first and label it unverified until it passes, not present it as proven.
+
+Evidence labels: the core round-trip (`Runtime.make` / `Host.fn` / `execute`, `{"ok":true,"value":[42,[2,3,4]],"metadata":null}`, exit 0, psychoscript 0.20.0) is measured-prior, dated 2026-12-13, on Node v26.14.0 and Bun 1.4.5. Preference-pass recheck, 2026-12-13: `bun --version` reported 1.4.5, exit 0, only; the scratch smoke at `/tmp/opencode/psychoscript-bun-wave2/smoke.mjs` was absent, so the smoke was not rerun in this pass and the prior dated label above is retained unchanged.
+
 ## Verified example
 
 This is the exact program that was run in scratch, with the exact expected output. Run it as `node smoke.mjs` in a project where `npm install psychoscript` has succeeded.

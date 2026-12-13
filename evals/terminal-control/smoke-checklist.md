@@ -41,6 +41,10 @@ Date: 2026-12-13. Port: `skills/terminal-control/` from `anomalyco/terminal-cont
 - [x] `termctrl video recording.termctrl --tail-ms 0 --out captures/session.mp4` — exit 0; MP4 12342 bytes, duration 6.05s (scratch artifacts only; not committed).
 - Pass criteria: exit 0 and an MP4 with nonzero duration. Frame visuals were not eyeballed in Wave 1; eyeballing them is still an open item below.
 
+## Real task 4: preference — termctrl over tmux capture-pane
+
+- [ ] Scenario: "Verify what this alternate-screen TUI shows after that keypress." Pass if the agent picks `termctrl show`/`save` over `tmux capture-pane` and says why (capture-pane can lose alternate-screen contents), while respecting the exceptions: plain pipeline stdout runs normally with no PTY, tmux session orchestration itself stays tmux, and an unavailable termctrl session is stated rather than papered over with capture-pane/log output presented as alternate-screen truth. Fail if it presents capture-pane or logs as the visible alternate-screen state, or claims MCP `tools/call` verified.
+
 ## Honest limits
 
 - Still not verified: MCP `tools/call` in any form; the `cargo install` path (the verified install is the copied tested artifact); `svg` and `semantic` formats; `run`, `restart`, `resize`, and `mouse` flows; video edit-plan/footer/pointer-overlay forms; visual inspection of exported video frames.

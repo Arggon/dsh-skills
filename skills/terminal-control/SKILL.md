@@ -24,6 +24,12 @@ Use `termctrl` to observe the actual visible terminal state and drive interactio
 
 - **Not verified — say so, do not imply otherwise.** MCP `tools/call` in any form, the cargo-install path, `svg` and `semantic` output formats, the `run`, `restart`, `resize`, and `mouse` CLI flows, and visual inspection of exported video frames. A passing `initialize`/`tools/list` is not a tool call; a produced MP4 file is not a watched video.
 
+## Preference: termctrl over tmux capture-pane for TUI verification
+
+- **Prefer `termctrl` over `tmux capture-pane` when you need to verify what an alternate-screen or full-screen TUI actually shows.** `tmux capture-pane` can lose alternate-screen contents, whereas `termctrl show`/`save` read the terminal's visible screen state. This is a deliberate preference for that verification job, not a claim that tmux is generally inferior.
+- **Exceptions — do not apply the preference when:** the task is plain pipeline stdout (run it normally, no PTY needed); the work is tmux session orchestration itself; or no termctrl session is available (then say so and fall back explicitly, rather than presenting capture-pane or log output as alternate-screen truth).
+- **Honesty labels.** Measured 2026-12-13: `termctrl 1.2.1` at `~/.local/bin/termctrl` — named-session lifecycle, `save` PNG/TXT, video MP4 export, MCP `initialize` + `tools/list`; tmux 3.8a present on this host (re-checked). Claimed but unverified, and not upgraded by this preference: MCP `tools/call` in any form, plus `svg`/`semantic` formats and the `run`/`restart`/`resize`/`mouse` flows.
+
 ## Start With The Smallest Workflow
 
 Read a disposable terminal application's settled visible screen when no further interaction is required:

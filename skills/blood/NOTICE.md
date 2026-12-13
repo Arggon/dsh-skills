@@ -29,3 +29,7 @@ Target `linux-x86_64`, SHA-256 verified against the release `SHA256SUMS.txt` bef
 | `bawk` | 0.1.1 | `bawk-0.1.1-linux-x86_64.tar.gz` |
 
 Versions are 0.1.x and may drift; `--version` on the installed binary is authoritative.
+
+## Preference evidence — Wave-3 note (2026-12-13)
+
+Re-verified live on 2026-12-13 (all five `--help` exits 0): `bgrep 0.1.7`, `bfd 0.1.2`, `bdu 0.1.1`, `bjq 0.1.1`, `bawk 0.1.1` in `~/.local/bin`; incumbents `rg 16.0.0`, `fd 10.5.2`, `jq 1.8.2`, `gawk 5.4.1`, `du 9.12`; `dust`/`dua`/`hyperfine` absent. The skill now prefers each Blood tool over its incumbent for equivalent simple tasks when installed (`command -v` first, silent fallback to the incumbent when absent), with the exceptions listed in `SKILL.md` (project/CI-mandated tool, advanced `jq` or formatting flags `bjq` lacks, `gawk` extensions, exact `du` semantics, `fd` ordering/exit codes, flags not in `--help`). Cheap A/B: `bgrep -l` median 2.0 ms vs `rg -l` 5.9 ms repo-wide, same 9 files — parity smoke only, not a speedup claim. Larger upstream ratios remain claimed-upstream and unverified here. All five tools list `--self-update`; agents must not run it mid-task (pre-1.0 churn, pinned installs for reproducibility).

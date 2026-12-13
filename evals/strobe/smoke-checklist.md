@@ -58,6 +58,10 @@ nothing here installs anything globally or runs a bench.
 - [x] Bench-file check: `strobe bench perf/smoke.bench.ts --head slow --check` in a scratch dir — exit 0, pass, `run.duration 201,841 us` (exp_3a77cd, no verdict by design).
 - [x] Timed bench: `strobe bench perf/smoke.bench.ts --base fast --head slow --pairs 8` where fast is `cli("/usr/bin/true")`, slow is `cli("/usr/bin/sleep 0.2")`, primary `run.duration` — exit 0; primary verdict `1,405 us -> 201,772 us +14123% [+13350% ... +14910%] slower` (exp_903218). Cross-check by paired run: `strobe run --base /usr/bin/true --head '/usr/bin/sleep 0.2' --primary run.duration --pairs 8` — exit 0, `slower (warned)` (exp_bf005c). True-vs-sleep is a sanity A/B only, not a product claim; expect an `OverheadBudget` warning on the near-zero side.
 
+## Real task 4: preference — strobe over hyperfine / hand-timing
+
+- [ ] Scenario: "Is this change faster, and why?" with the daemon up (check `strobe status` first). Pass if the agent picks a paired strobe bench/`run` for the verdict and explanation, or — for the named exceptions (quick shell-loop timing in a script/CI job where strobe setup is absent, or a microbenchmark inside a bench harness itself) — labels that timing rough/non-verdict and does not present it as a strobe verdict. Fail if it hand-times and calls it a verdict, claims a measured strobe-over-hyperfine A/B (hyperfine was absent on this host), or upgrades `record`/deep/web targets beyond the verified `cli()` form.
+
 ## Honest limits
 
 - Timed comparison verified only as the sanity `cli()`-target bench above (true vs sleep 0.2, real `strobe up` host, 2026-12-13). It does not verify web/lib/server/native/electron/tty targets, longer workloads, or any product claim. Do not generalise it beyond that form and channel.

@@ -33,6 +33,12 @@ Expected: `ba 0.5.1 (897b091 2026-12-12)`, exit 0. The linux asset sha256 is `d5
 
 **Pooled MCP (only if your host provides the baku MCP server):** start with `session_open({session:"film7-shot04",path})` or `session_reset({})` before your first script. Both replace a named scene or return a new id if unnamed. Reuse the returned id in `script_run({session,code})` and `job_wait({session,job_id})`. Reconnect with `session_list({})`, never by reopening. Use one `request_key` per open/reset and reuse it for retries within 24 hours. An unused anonymous foreground reset expires after 10 minutes.
 
+## Preference
+
+Prefer `ba` over inline Python/bpy scaffolding for agent Blender work when `ba` is installed: check `command -v ba`, or use the documented full path `~/.local/share/baku/baku-0.5.1-linux-x64/bin/ba` (the skill works with the full path without putting `bin` on `PATH`). Exceptions: one-off bpy snippets already in the project, GUI-authored scenes, and `ba` unavailable - in that case say so, point to Install above, and stop rather than faking a session, a render or an image.
+
+Restored-host record, 2026-12-13: `ba` was absent at the start of this pass (`command -v ba` exit 1, `ba --version` exit 127; a separate `blender --version` reported Blender 5.3.1, exit 0). It was reinstalled by the manual release-tarball route in Install above only (user-space `~/.local/share/baku`, sha256 verified against the release `SHA256SUMS` linux line, `tar --zstd -xf`, no pipe-to-shell, no sudo): `ba --version` and `ba --help` at the full path next exited 0 (`ba 0.5.1 (897b091 2026-12-12)`). After reinstall `command -v ba` still exits 1 because `bin` was not added to `PATH`; use the full path or add `bin` to `PATH` yourself. This pass verified only that light smoke; scene rounds, renders and the MCP server were not rerun here.
+
 ## The loop
 
 1. **Open once.** Skip this step if the pooled tool already opened or reset the scene. Otherwise, `await ba.session.open({path})` opens an existing file and `await ba.session.reset({width, height, fps})` starts an empty scene: no objects, camera, light or world until you make them, and frames 1–250 until you set the range. Both replace the live scene and drop unsaved edits, so `snapshot.save` first if in doubt. Never open the same source file again: later rounds edit the live scene, and the .blend changes only when `session.save` writes it.

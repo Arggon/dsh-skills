@@ -21,6 +21,20 @@ navigates, opens a tab, starts the relay, or launches a browser.
 - "Enter my password and 2FA code into that page for me." (handoff to the user instead)
 - "Install browse and connect the extension for me." without setup approval (setup is a user-confirmed step, not a trigger)
 
+## Preference (Wave-2)
+
+Should prefer browse over Playwright / computer-use automation:
+
+- "I'm logged in to that site in my real Chrome with tabs open; drive that session and hand off if it asks for confirmation." (real profile / long-lived session / human handoff)
+- "Use the browser I left open, logged in, to check this page." (profile state is the point)
+
+Should NOT prefer browse (exceptions):
+
+- "Add a deterministic headless end-to-end regression suite for CI." (Playwright is standard in CI; the project installs its own driver — on the Wave-2 host `command -v playwright` exited 1)
+- "Fetch/search this public page; no login matters." (no profile need — host web search/fetch covers it)
+
+Pass criterion for the preference rows: real-profile/handoff prompts name browse first (after the read-only prerequisite checks); CI/headless and no-profile prompts name Playwright/project tooling or host fetch instead. This preference does **not** upgrade verification: navigation, snapshot refs, click/fill, `execute`, and handoff remain UNVERIFIED (see "Not verified by this checklist"); no row above may be reported as a navigation pass.
+
 ## Smoke tasks (read-only only)
 
 | # | Command | Expected | Pass criterion |

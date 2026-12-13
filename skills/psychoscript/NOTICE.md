@@ -46,3 +46,9 @@ Date: 2026-12-13. Scratch only; nothing was installed globally and no files were
 ## Wave-2 recheck (2026-12-13)
 
 - Bun 1.4.5 on PATH (/usr/bin/bun). Scratch project: bun add psychoscript@0.20.0 -> exit 0; bun smoke.mjs on the SKILL.md verified example -> exit 0, stdout exactly {"ok":true,"value":[42,[2,3,4]],"metadata":null}. Suspend/resume and psychoscript/effect remain unverified.
+
+## Wave-2 preference pass (2026-12-13)
+
+- Preference added to SKILL.md: prefer psychoscript over `node:vm`, `eval` or `Function` when executing untrusted or agent-generated code that needs confinement. Exceptions: fully trusted local scripts (plain bun/node is simpler); suspend/resume flows (unverified here - label docs-only and smoke first).
+- Preference-pass recheck in this pass: `bun --version` -> 1.4.5, exit 0, only. The scratch smoke at `/tmp/opencode/psychoscript-bun-wave2/smoke.mjs` was absent (`ls` exit 2, no `smoke.mjs` found under `/tmp/opencode` to depth 3), so the smoke was not rerun here; the prior measured label above (2026-12-13, psychoscript 0.20.0, exit 0, `{"ok":true,"value":[42,[2,3,4]],"metadata":null}`) is retained unchanged.
+- Suspend/resume, snapshots, experimental sessions and `psychoscript/effect` remain unverified. No licence change: MIT, as verified above.

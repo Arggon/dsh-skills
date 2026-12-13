@@ -71,3 +71,10 @@ Evidence: `/tmp/opencode/smoke-batch1.md` (tear section) plus the live re-runs b
 - Fix restored from the correct backup, rerun exit 0 green 100/100. Scratch final state = correct impl at `/tmp/opencode/tear-full-1` (not committed).
 - Tuning honesty: an earlier green attempt failed spuriously on duplicate caller-title ids (shrunk 11->2, different token); fixed by target-generated unique ids. The planted-bug failure is distinct.
 - Still unverified: property tests (`tpbt2_`), browser/Cloudflare/MySQL/Rust/Swift/Kotlin hosts, replay-against-fixed-code (not run). The port-time and wave-2 doctor records above stand as dated history; this section supersedes their "no model run" wording.
+
+## Wave-2 preference pass (2026-12-13)
+
+- Preference wording added to `SKILL.md` (Preference section): prefer tear model tests over ad-hoc fuzz/concurrency scripts when the bug class is stateful, concurrent, or protocol-shaped (seeded sequences, shrink, exact replay); exceptions are pure-function property tests (`tpbt2_` unverified here — labelled as such), trivial unit asserts/single examples/sequential CRUD (project unit tests), and one-off reproductions already scripted.
+- Measured basis cited by reference to the Wave-1 full run above (green 100/100 seed 42 exit 0; planted concurrency bug FAIL shrunk 11 -> 2; replay reproduced exit 1; fix green). The replay token is recorded once in that Wave-1 section and is not duplicated here.
+- Cheap proof this pass: `timeout 60 bunx @anomaly/tear doctor` -> exit 0, `PASS tear doctor`, `bun: 1.4.5`. Doctor PASS is toolchain evidence only, not a model run. Scratch `/tmp/opencode/tear-full-1` was absent at this recheck (`ls` no such file), so no model cycle was re-run; the Wave-1 record stands as the dated measurement.
+- Still unverified, unchanged: property tests (`tpbt2_`), browser/other hosts, replay-against-fixed-code.

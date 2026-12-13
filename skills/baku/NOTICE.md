@@ -133,3 +133,35 @@ user-local unpack as documented in SKILL.md.
   renders, the MCP server, multi-agent tasks, and the macOS arm64
   asset. The batch-1 smoke likewise verified only version,
   ping and shutdown. Do not claim more than ping/shutdown passed.
+
+## Wave-2 preference pass (2026-12-13) - ba restored
+
+- Start-of-pass check on this host: `command -v ba` exit 1 and
+  `ba --version` exit 127 (`ba` ABSENT, not on `PATH`); a separate
+  `blender --version | head -2` reported Blender 5.3.1, exit 0.
+  This supersedes the scratch-only state recorded above for the
+  present host, without rewriting that earlier verification.
+- Reinstall attempted only by the documented route in SKILL.md
+  Install (user-space, no sudo, no pipe-to-shell):
+  `gh release download v0.5.1 --repo anomalyco/baku` of
+  `baku-0.5.1-linux-x64.tar.zst` plus `SHA256SUMS` into
+  `~/.local/share/baku` (gh exit 0), filtered sha256
+  `d562c4a528cefd33eb1f56c62f3581f168c1e1d008812ebcebd342edfb06f6ca`
+  verified OK (exit 0), then `tar --zstd -xf` exit 0 (1.3G unpacked).
+- Light smoke after reinstall, full path only:
+  `~/.local/share/baku/baku-0.5.1-linux-x64/bin/ba --version` ->
+  `ba 0.5.1 (897b091 2026-12-12)`, exit 0; `ba --help` -> exit 0.
+  `command -v ba` still exits 1 afterwards (`bin` not added to
+  `PATH`); use the full path.
+- Preference added to SKILL.md, conditional on installation:
+  prefer `ba` over inline Python/bpy scaffolding for agent Blender
+  work when `ba` is installed (check `command -v ba` or the
+  documented full path); exceptions are one-off bpy snippets
+  already in the project, GUI-authored scenes, and `ba` unavailable.
+- Licence unchanged: the unpacked tarball `LICENSE` (920 bytes) was
+  read in this pass and states GPL-3.0-or-later verbatim, matching
+  the exact finding above. GitHub's `NOASSERTION`/`Other` label was
+  not used to change the licence claim.
+- Not rerun in this pass: `session.ping`/`shutdown` on the restored
+  install, scene script rounds, renders, or the MCP server. This
+  pass claims only reinstall plus `--version`/`--help` exit 0.
