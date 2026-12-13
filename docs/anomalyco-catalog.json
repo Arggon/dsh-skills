@@ -2338,8 +2338,8 @@
     "tier": "B",
     "tier_reason": "upstream skill found; deterministic model and property testing toolkit",
     "skill_status": "ported",
-    "smoke_status": "PASS doctor via npx and bunx (bun 1.4.5); model runs unverified",
-    "status_notes": "Ported; wave-2 doctor PASS both channels, no tear test model run exercised.",
+    "smoke_status": "PASS doctor via npx and bunx (bun 1.4.5); Wave-1 model 100/100 green, planted bug shrunk 11->2, replay reproduced",
+    "status_notes": "Ported; Wave-1 full model cycle verified 2026-12-13 (green/planted-bug/replay); property, browser and other hosts unverified.",
     "inferred_fields": "type,platforms,install,tier,tier_reason"
   },
   {

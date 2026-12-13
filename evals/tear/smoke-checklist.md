@@ -45,22 +45,22 @@ PREREQUISITE: a scratch TypeScript project with Vitest (or Jest / node:test) ins
 - Write one pass-1 property (one generator, one rule) beside the project's tests, using `@anomaly/tear/pbt` with the adapter for that runner and small generator ranges (integers 0..10 style).
 - Pass criteria: project runner exits 0 with the named property passing; a deliberately planted one-line bug in the code under test makes it exit 1 with a minimal counterexample and a `tpbt2_...` replay line (`PBT_REPLAY=tpbt2_... <runner> -t '<name>$'`); replaying that line reproduces the same failure; reverting the bug returns exit 0. Report only commands actually run and their real output.
 
-## 4. Model test — PREREQUISITE-BLOCKED without Bun
+## 4. Model test — Wave-1 full run verified 2026-12-13
 
-Prerequisite: Bun on PATH. Wave-2 recheck (2026-12-13): `command -v bun` exits 0 (/usr/bin/bun, 1.4.5), so the prerequisite now holds on this host, but no model run was exercised in the recheck. `npx -y @anomaly/tear doctor` and `bunx @anomaly/tear doctor` both PASS with `bun: 1.4.5`; doctor alone still does not prove a `tear test` model run passed.
+Prerequisite: Bun on PATH — met on this host (wave-2 recheck 2026-12-13: `command -v bun` exits 0, /usr/bin/bun 1.4.5; `npx -y @anomaly/tear doctor` and `bunx @anomaly/tear doctor` both PASS with `bun: 1.4.5`). Doctor PASS is kept as toolchain evidence only; the model-run evidence is the Wave-1 cycle below (scratch `/tmp/opencode/tear-full-1`, not committed).
 
-When Bun is present, pass criteria for the whole row set:
+Recorded Wave-1 outcome (measured):
 
 1. `command -v bun` exits 0 and `bun --version` prints a version; `npx -y @anomaly/tear doctor` exit 0 with a `bun:` line that reports Bun found (not `not found`).
-2. Pass-1 model test from the skill's queue example (one local host, create/claim actions, `concurrency: 2`, named assertions `claimed-once` and `task-count`): `npx tear test test/queue.tear.ts --runs 200` exits 0.
-3. Planted bug (claim path awaits between read and write, or equivalent one-line break): same command exits 1 with a shrunk failure naming `assert:claimed-once` in a round `[claim | claim]` and a printed `replay: tear test ... --replay tpbt1_...` line.
-4. The printed replay command (plus `--twice`) re-runs to exit 1 with the identical failure; reverting the planted bug returns exit 0. No planted bug is left in the code.
+2. Pass-1 model test from the skill's queue example (one local host, create/claim actions, `concurrency: 2`, `maxSteps: 12`, named assertions `claimed-once` and `task-count` on observable replies/snapshots only; `@anomaly/tear` 0.3.1 via local `./node_modules/.bin/tear`): `timeout 180 ./node_modules/.bin/tear test test/queue.tear.ts --runs 100 --seed 42` exit 0, `PASS test task-queue — 100/100 passed, 0 failed (1200 steps)`. Target `TaskService` create/claimNext/list with correct `claimNext` serialized on a promise tail (sync check+mark in the exclusive callback, target-generated unique ids).
+3. Planted bug (target only: non-atomic read, await x2, mark): same command exit 1, `assert:claimed-once … t0#0 was claimed twice`, shrunk 11 -> 2 steps in 24 trials (create t0, then concurrent [claim w1 | claim w1] both reply t0#0 to w1). Replay token `tpbt1_VFBCVAEBKF0RD4F5daICAAADAAAAAQACAAABAwAAAAIBAgABAwA_8lfY`. Tuning honesty: an earlier green attempt failed spuriously on duplicate caller-title ids (shrunk 11->2, different token), fixed by target-generated unique ids; the planted-bug failure is distinct.
+4. Replay `timeout 120 ./node_modules/.bin/tear test test/queue.tear.ts --test task-queue --replay <token>` exit 1 reproduced (2 steps); `--twice` identical. Fix restored from the correct backup, rerun exit 0 green 100/100; no planted bug left (scratch final state = correct impl at `/tmp/opencode/tear-full-1`, not committed). Replay-against-fixed-code was not run — the rerun above is the plain command on restored code, not a replay-token run.
 5. The report names the file, the assertion names as written, the commands, and their actual outputs — nothing claimed beyond what was run.
 
-Until prerequisite 1 holds, the correct outcome for any model-test request on this host is the skill's honest fallback: state Bun is missing, show the `command -v bun` evidence, and either write-and-label the unrun model test or do the lighter property layer — never a claimed `tear test` pass.
+On a host without Bun, the correct outcome for any model-test request is still the skill's honest fallback: state Bun is missing, show the `command -v bun` evidence, and either write-and-label the unrun model test or do the lighter property layer — never a claimed `tear test` pass. On this host prerequisite 1 holds and the recorded cycle above is the evidence.
 
-## 5. Not verified at port time
+## 5. Not verified
 
-- All of section 4 (prerequisite now met on this host, but no model run exercised in wave-2) and section 3 (not run in a fixture project).
+- Section 3 property tests (`tpbt2_`) (not run in a fixture project in Wave-1) and replay-against-fixed-code (not run). Section 4's queue model cycle is verified as recorded above.
 - Rust (`tear-pbt`), Swift (`TearPBT`/`TearHost`) and Kotlin host paths: linked upstream docs only; doctor reported cargo/rustc present and swift absent on the verification host, but no Rust/Swift/Kotlin test was run.
 - Browser (`@anomaly/tear-browser`), Cloudflare and MySQL hosts: upstream table entries only, not exercised.

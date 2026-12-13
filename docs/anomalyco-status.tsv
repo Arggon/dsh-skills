@@ -3,7 +3,7 @@ baku	ported	PASS ba 0.5.1 session.ping/shutdown scratch	Ported; scratch session.
 hex	ported	PASS hex 3.8.1 status --json	Ported; hex 3.8.1 status --json passed.
 opencode-drive	ported	PASS bun 1.4.5 bunx --help/--version; clone bun run check	Ported; wave-2 bun on PATH, launch still unverified.
 strobe	ported	PASS 0.44.1; strobe up verified 2026-12-13 (daemon/autostart/skill/engine/MCP), cli bench verdict slower exp_903218	Ported; strobe up verified 2026-12-13, cli bench verdict slower (exp_903218).
-tear	ported	PASS doctor via npx and bunx (bun 1.4.5); model runs unverified	Ported; wave-2 doctor PASS both channels, no tear test model run exercised.
+tear	ported	PASS doctor via npx and bunx (bun 1.4.5); Wave-1 model 100/100 green, planted bug shrunk 11->2, replay reproduced	Ported; Wave-1 full model cycle verified 2026-12-13 (green/planted-bug/replay); property, browser and other hosts unverified.
 browse	new-reconciled	PASS read-only --version/status/tools; navigation unverified	New reconciled skill; NO symlink - duplicates runtime-injected browse:browse on this host; navigation unverified.
 blood	new	PASS x5 tools fixture tasks; install manual tarball+SHA256 to ~/.local/bin	New skill; install manual tarball+SHA256 to ~/.local/bin.
 psychoscript	new	PASS node and bun 1.4.5 smoke.mjs exact output; suspend/effect unverified	New skill; wave-2 bun core round-trip verified, suspend/effect unverified.

@@ -61,3 +61,13 @@ Evidence: `/tmp/opencode/smoke-batch1.md` (tear section) plus the live re-runs b
 ## Wave-2 recheck (2026-12-13)
 
 - bash -lc 'command -v bun; bun --version' -> /usr/bin/bun, 1.4.5, exit 0. npx -y @anomaly/tear doctor -> exit 0 PASS with bun: 1.4.5. bunx @anomaly/tear doctor -> exit 0 PASS with bun: 1.4.5. No tear test model/host/Bun-adapter run was exercised in this recheck.
+
+## Wave-1 full run (2026-12-13)
+
+- Scratch project `/tmp/opencode/tear-full-1` (not committed), `@anomaly/tear` 0.3.1 via local `./node_modules/.bin/tear`. Model test `test/queue.tear.ts` via `host()`/`test()` from `@anomaly/tear/mbt`, `concurrency: 2`, `maxSteps: 12`, named assertions `claimed-once` + `task-count` on observable replies/snapshots only. Target: `TaskService` create/claimNext/list; correct `claimNext` serialized on a promise tail with sync check+mark inside the exclusive callback, unique ids generated in the target.
+- Green: `timeout 180 ./node_modules/.bin/tear test test/queue.tear.ts --runs 100 --seed 42` exit 0, `PASS test task-queue — 100/100 passed, 0 failed (1200 steps)`.
+- Planted bug (target only: non-atomic read, await x2, mark): same command exit 1, `assert:claimed-once … t0#0 was claimed twice`, shrunk 11 -> 2 steps in 24 trials (create t0, then concurrent [claim w1 | claim w1] both reply t0#0 to w1).
+- Replay token (public evidence): `tpbt1_VFBCVAEBKF0RD4F5daICAAADAAAAAQACAAABAwAAAAIBAgABAwA_8lfY`. Replay `timeout 120 ./node_modules/.bin/tear test test/queue.tear.ts --test task-queue --replay <token>` exit 1 reproduced (2 steps); `--twice` identical.
+- Fix restored from the correct backup, rerun exit 0 green 100/100. Scratch final state = correct impl at `/tmp/opencode/tear-full-1` (not committed).
+- Tuning honesty: an earlier green attempt failed spuriously on duplicate caller-title ids (shrunk 11->2, different token); fixed by target-generated unique ids. The planted-bug failure is distinct.
+- Still unverified: property tests (`tpbt2_`), browser/Cloudflare/MySQL/Rust/Swift/Kotlin hosts, replay-against-fixed-code (not run). The port-time and wave-2 doctor records above stand as dated history; this section supersedes their "no model run" wording.
