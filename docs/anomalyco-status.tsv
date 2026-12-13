@@ -11,7 +11,7 @@ deadbolt	no-skill	none - zero executed evidence by design/no vault created	Alpha
 models.dev	no-skill	PASS curl api.json	Internal contributor skill not a user tool; API smoke PASS curl api.json.
 opentui	no-skill	PASS import/test-renderer	Upstream SKILL.md is router requiring 163 sibling docs not ported this pass; import/test-renderer smoke PASS.
 sst	no-skill	PASS npx version	Internal document-component skill; AWS deploy out of scope; npx version smoke PASS.
-terminal-control	no-skill	PASS cargo build --release zig 0.15.2 rustc 1.100.1; termctrl show smoke	Built termctrl 1.2.1 in scratch clone; binary not installed to PATH.
+terminal-control	ported	PASS 1.2.1 install sha256 9f4cb2a8...; named session, MCP init/tools-list (9 tools), video mp4 6.05s verified 2026-12-13; MCP tools/call unverified	Ported; named-session/MCP-init/video evidence 2026-12-13; MCP tools/call, cargo install, svg/semantic, run/restart/resize/mouse unverified.
 opencode-console-cli	no-skill	PASS --help 0.1.18; sign-in/setup not run	Account-gated sign-in/setup not run; --help PASS 0.1.18.
 opencode-plugin-lane	no-skill	PASS typecheck scratch; plugin registration unverified	No installable binary; plugin registration unverified; bun absent; typecheck PASS scratch.
 phonecall	no-skill	PASS help-only	Help-only PASS; requires Cloudflare+xAI+Twilio deployed worker, accounts/spend out of scope.

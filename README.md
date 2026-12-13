@@ -122,7 +122,7 @@ Porting decisions for v0:
 
 ### Anomalyco skills (ported and new)
 
-Eight skills added from the anomalyco catalog in
+Nine skills added from the anomalyco catalog in
 [docs/anomalyco-catalog.md](docs/anomalyco-catalog.md) (104 repos;
 per-repo verdicts in `docs/anomalyco-status.tsv`, merged into the catalog
 on regeneration):
@@ -137,10 +137,11 @@ on regeneration):
 | `blood` | new | Blood shell tools: `bgrep`, `bfd`, `bdu`, `bjq`, `bawk` | PASS x5 tools fixture tasks; install manual tarball+SHA256 to ~/.local/bin |
 | `browse` | new-reconciled | Drive the user's real browser via the browse extension and relay | PASS read-only --version/status/tools; navigation unverified |
 | `psychoscript` | new | Embed the confined, resumable Psychoscript runtime library | PASS node and bun 1.4.5 smoke.mjs exact output; suspend/effect unverified |
+| `terminal-control` | ported | Drive and verify terminal apps in a real PTY; named sessions, MCP stdio, video export | PASS 1.2.1 installed (sha256 9f4cb2a8...); named session + MCP init/tools-list + video verified 2026-12-13; MCP tools/call unverified |
 
 `browse` is deliberately not symlinked into `~/.agents/skills/` on hosts
 where a runtime-injected `browse:browse` skill already matches the same
-triggers; see `skills/browse/NOTICE.md`. The other seven are symlinked
+triggers; see `skills/browse/NOTICE.md`. The other eight are symlinked
 there when absent. `scripts/run-evals.sh` remains design-only
 (generalization deferred); the other skills carry per-skill smoke
 checklists under `evals/<name>/smoke-checklist.md` instead.

@@ -2390,9 +2390,9 @@
     "already_installed_here": "no",
     "tier": "B",
     "tier_reason": "upstream skill found; terminal control/inspection CLI+MCP for agents",
-    "skill_status": "no-skill",
-    "smoke_status": "PASS cargo build --release zig 0.15.2 rustc 1.100.1; termctrl show smoke",
-    "status_notes": "Built termctrl 1.2.1 in scratch clone; binary not installed to PATH.",
+    "skill_status": "ported",
+    "smoke_status": "PASS 1.2.1 install sha256 9f4cb2a8...; named session, MCP init/tools-list (9 tools), video mp4 6.05s verified 2026-12-13; MCP tools/call unverified",
+    "status_notes": "Ported; named-session/MCP-init/video evidence 2026-12-13; MCP tools/call, cargo install, svg/semantic, run/restart/resize/mouse unverified.",
     "inferred_fields": "type,platforms,install,tier,tier_reason"
   },
   {
