@@ -138,3 +138,13 @@ Pass: `command -v` lists all five paths and exits 0. The `bgrep -l` line exits 0
 ## Overall pass
 
 All five install-version lines, all five per-tool tasks, the `bfd` separator exit 1, and the `bjq` parity exit 5 reproduce as above. Any other exit code, missing output line, or substituted system tool where a Blood tool was required is a fail; record the verbatim command, output and exit code.
+
+## Executed eval suite (2026-12-13)
+
+An executed baseline-vs-with-skill suite now backs the checks above: manifest `evals/blood/tasks.json` (tasks T1–T5 in `evals/blood/OPTIMIZATION.md`), graders `evals/blood/graders/grade.py`, fixtures under `evals/blood/fixtures/`, and results under `evals/blood/results/iter0|iter1|iter2/summary.json`. Iter0 (current skill), iter1 and iter2 (scratch variants) all scored primary 1.0 in both arms (n=15/arm/run) with successive-candidate delta 0.0 pp; no variant was promoted on the primary tie, so `skills/blood/SKILL.md` is unchanged. Full per-iteration table, diagnosis and decision: `evals/blood/OPTIMIZATION.md`.
+
+Rerun:
+
+```sh
+python3 scripts/eval-skill.py blood --eval-dir evals/blood --skill-dir skills/blood --tasks T1,T2,T3,T4,T5 --trials 3 --jobs 3 --arm both --timeout 300 --model deepseek/deepseek-flash --run-id <id>
+```

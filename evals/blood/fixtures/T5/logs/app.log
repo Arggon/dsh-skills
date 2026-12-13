@@ -1,0 +1,6 @@
+ERROR: DB-101 connection failed
+WARN: CACHE-202 slow lookup
+INFO: DB-101 started
+ERROR DB-101 missing colon
+ERROR: db-101 lowercase code
+DEBUG: CACHE-202 trace

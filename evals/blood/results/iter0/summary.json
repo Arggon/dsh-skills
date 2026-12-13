@@ -1,0 +1,113 @@
+{
+ "schema": "eval-skill-summary/1",
+ "primary_metric": "mean grader score 0..1, intention-to-treat over assigned trials (trigger failure never folds into score)",
+ "skill": "blood",
+ "run_id": "iter0",
+ "seed": 20261213,
+ "skill_dir": "/mnt/datos/Projects/dsh-skills/skills/blood",
+ "variant": "b068042f821b",
+ "isolate_home": true,
+ "seed_config": true,
+ "model": "deepseek/deepseek-flash",
+ "timeout_s": 300,
+ "arms": {
+  "without_skill": {
+   "n": 15,
+   "passes": 15,
+   "mean_score": 1.0,
+   "sem_score": 0.0,
+   "macro_mean_score": 1.0,
+   "pass_rate": 1.0,
+   "wilson95_pass": [
+    0.7961,
+    1.0
+   ],
+   "task_means": {
+    "T1": 1.0,
+    "T2": 1.0,
+    "T3": 1.0,
+    "T4": 1.0,
+    "T5": 1.0
+   },
+   "triggered_n": 0,
+   "triggered_rate": 0.0,
+   "end_to_end_n": 15,
+   "end_to_end_rate": 1.0
+  },
+  "with_skill": {
+   "n": 15,
+   "passes": 15,
+   "mean_score": 1.0,
+   "sem_score": 0.0,
+   "macro_mean_score": 1.0,
+   "pass_rate": 1.0,
+   "wilson95_pass": [
+    0.7961,
+    1.0
+   ],
+   "task_means": {
+    "T1": 1.0,
+    "T2": 1.0,
+    "T3": 1.0,
+    "T4": 1.0,
+    "T5": 1.0
+   },
+   "triggered_n": 7,
+   "triggered_rate": 0.4667,
+   "end_to_end_n": 7,
+   "end_to_end_rate": 0.4667
+  }
+ },
+ "delta_score_pp": 0.0,
+ "delta_pass_pp": 0.0,
+ "per_task": [
+  {
+   "task": "T1",
+   "baseline_mean_score": 1.0,
+   "with_skill_mean_score": 1.0,
+   "delta_pp": 0.0,
+   "n_baseline": 3,
+   "n_with_skill": 3
+  },
+  {
+   "task": "T2",
+   "baseline_mean_score": 1.0,
+   "with_skill_mean_score": 1.0,
+   "delta_pp": 0.0,
+   "n_baseline": 3,
+   "n_with_skill": 3
+  },
+  {
+   "task": "T3",
+   "baseline_mean_score": 1.0,
+   "with_skill_mean_score": 1.0,
+   "delta_pp": 0.0,
+   "n_baseline": 3,
+   "n_with_skill": 3
+  },
+  {
+   "task": "T4",
+   "baseline_mean_score": 1.0,
+   "with_skill_mean_score": 1.0,
+   "delta_pp": 0.0,
+   "n_baseline": 3,
+   "n_with_skill": 3
+  },
+  {
+   "task": "T5",
+   "baseline_mean_score": 1.0,
+   "with_skill_mean_score": 1.0,
+   "delta_pp": 0.0,
+   "n_baseline": 3,
+   "n_with_skill": 3
+  }
+ ],
+ "tasks": [
+  "T1",
+  "T2",
+  "T3",
+  "T4",
+  "T5"
+ ],
+ "trials_per_task": 3
+}

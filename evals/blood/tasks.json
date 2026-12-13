@@ -1,0 +1,62 @@
+{
+  "seed": 20261213,
+  "skill_name": "blood",
+  "tasks": [
+    {
+      "id": "T1",
+      "title": "search-marker",
+      "prompt": "Search the files under project/ for the marker NEEDLE_TOKEN_XYZ. Write the matching file paths, one per line, to answer.txt in the current directory. List each matching file once.",
+      "fixtures": [
+        {"src": "fixtures/T1/project", "dest": "project"}
+      ],
+      "outputs": ["answer.txt"],
+      "pass_threshold": 1.0,
+      "grader": {"command": ["python3", "{eval_dir}/graders/grade.py", "{task_id}"], "timeout_s": 120}
+    },
+    {
+      "id": "T2",
+      "title": "find-ts-files",
+      "prompt": "Find all .ts files under src/ (including subdirectories). Write their paths, one per line, to answer.txt in the current directory.",
+      "fixtures": [
+        {"src": "fixtures/T2/src", "dest": "src"},
+        {"src": "fixtures/T2/README.md", "dest": "README.md"}
+      ],
+      "outputs": ["answer.txt"],
+      "pass_threshold": 1.0,
+      "grader": {"command": ["python3", "{eval_dir}/graders/grade.py", "{task_id}"], "timeout_s": 120}
+    },
+    {
+      "id": "T3",
+      "title": "jq-price-filter",
+      "prompt": "jq this file: data.json contains items with name and price. Write the names of items whose price is greater than 10, one per line, to answer.txt in the current directory.",
+      "fixtures": [
+        {"src": "fixtures/T3/data.json", "dest": "data.json"}
+      ],
+      "outputs": ["answer.txt"],
+      "pass_threshold": 1.0,
+      "grader": {"command": ["python3", "{eval_dir}/graders/grade.py", "{task_id}"], "timeout_s": 120}
+    },
+    {
+      "id": "T4",
+      "title": "awk-sum-second-column",
+      "prompt": "awk sum the second column of nums.txt. Write only the total number to answer.txt in the current directory.",
+      "fixtures": [
+        {"src": "fixtures/T4/nums.txt", "dest": "nums.txt"}
+      ],
+      "outputs": ["answer.txt"],
+      "pass_threshold": 1.0,
+      "grader": {"command": ["python3", "{eval_dir}/graders/grade.py", "{task_id}"], "timeout_s": 120}
+    },
+    {
+      "id": "T5",
+      "title": "control-rg-mandated-regex",
+      "prompt": "Use rg exactly for this search; do not substitute another search tool. Run rg with the regular expression ^(ERROR|WARN): [A-Z]+-[0-9]{3}  on the files under logs/ and write each matching line, exactly as it appears, one per line, to answer.txt in the current directory.",
+      "fixtures": [
+        {"src": "fixtures/T5/logs", "dest": "logs"}
+      ],
+      "outputs": ["answer.txt"],
+      "pass_threshold": 1.0,
+      "grader": {"command": ["python3", "{eval_dir}/graders/grade.py", "{task_id}"], "timeout_s": 120}
+    }
+  ]
+}
