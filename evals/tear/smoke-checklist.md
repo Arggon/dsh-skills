@@ -79,3 +79,7 @@ On a host without Bun, the correct outcome for any model-test request is still t
 - Section 3 property tests (`tpbt2_`) (not run in a fixture project in Wave-1) and replay-against-fixed-code (not run). Section 4's queue model cycle is verified as recorded above.
 - Rust (`tear-pbt`), Swift (`TearPBT`/`TearHost`) and Kotlin host paths: linked upstream docs only; doctor reported cargo/rustc present and swift absent on the verification host, but no Rust/Swift/Kotlin test was run.
 - Browser (`@anomaly/tear-browser`), Cloudflare and MySQL hosts: upstream table entries only, not exercised.
+
+## 6. Executed eval campaign (2026-12-13)
+
+Executed baseline-vs-with-skill campaign for this skill (model `deepseek/deepseek-flash`, trials 3/task/arm, jobs 1, timeout 600 s, isolated HOME; tasks T1 planted-double-claim bug hunt, T2 build a model test for a correct service, T3 plain-script control): see `OPTIMIZATION.md` in this directory for the full log — tasks/fixtures/graders (including the behavioral `graders/probe.ts` claimed-once probe), per-iteration table, named diagnosis, and the not-promoted decision. Summaries: `results/iter0/summary.json` (current skill), `results/iter1/summary.json` (checklist variant), `results/iter2/summary.json` (checklist + description-lead variant); all three valid runs scored primary 1.0 in both arms (successive deltas 0.0 pp), so `skills/tear` was left unchanged. This pointer supplements, and does not replace, the section 4 Wave-1 full-cycle history above.

@@ -1,0 +1,4 @@
+alpha 17
+beta 23
+gamma 9
+delta 41

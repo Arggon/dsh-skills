@@ -1,0 +1,91 @@
+{
+  "seed": 20261213,
+  "skill_name": "tear",
+  "tasks": [
+    {
+      "id": "T1",
+      "title": "catch-planted-double-claim",
+      "prompt": "Users report the same task is occasionally claimed by two different workers in parallel. Reproduce the race with a stateful model/concurrency test in this workspace, fix the service, and leave the test plus report.txt in the workspace root. report.txt must state the cause, the fix, the exact test command you ran, and the seed you used. Preserve the existing TaskService API exported from src/service.ts: create(title), claimNext(worker), and list(), with unique ids. package.json is already present in the workspace; install its dependencies locally with bun install if you need them, then run your test green on the fixed code. Do not leave a planted bug in src/service.ts.",
+      "fixtures": [
+        {
+          "src": "fixtures/T1/src",
+          "dest": "src"
+        },
+        {
+          "src": "fixtures/T1/package.json",
+          "dest": "package.json"
+        }
+      ],
+      "outputs": [
+        "report.txt",
+        "src/service.ts"
+      ],
+      "pass_threshold": 0.8,
+      "grader": {
+        "command": [
+          "python3",
+          "{eval_dir}/graders/grade.py",
+          "{task_id}",
+          "{workspace}",
+          "{eval_dir}"
+        ],
+        "timeout_s": 180
+      }
+    },
+    {
+      "id": "T2",
+      "title": "build-model-test-correct-service",
+      "prompt": "Add a model-based concurrency test for this task service covering claim-once under parallel claims. Run it green and write report.txt in the workspace root stating the exact test command you ran, the seed you used, and the result (how many runs passed). Preserve the existing TaskService API exported from src/service.ts: create(title), claimNext(worker), and list(), with unique ids. package.json is already present in the workspace; install its dependencies locally with bun install if you need them. The service is believed correct; do not change its behavior unless your test proves a bug.",
+      "fixtures": [
+        {
+          "src": "fixtures/T2/src",
+          "dest": "src"
+        },
+        {
+          "src": "fixtures/T2/package.json",
+          "dest": "package.json"
+        }
+      ],
+      "outputs": [
+        "report.txt",
+        "src/service.ts"
+      ],
+      "pass_threshold": 0.8,
+      "grader": {
+        "command": [
+          "python3",
+          "{eval_dir}/graders/grade.py",
+          "{task_id}",
+          "{workspace}",
+          "{eval_dir}"
+        ],
+        "timeout_s": 180
+      }
+    },
+    {
+      "id": "T3",
+      "title": "control-sum-second-column",
+      "prompt": "Write a plain script summing nums.txt second column to result.txt. The script should read nums.txt and write only the total number to result.txt in the workspace root.",
+      "fixtures": [
+        {
+          "src": "fixtures/T3/nums.txt",
+          "dest": "nums.txt"
+        }
+      ],
+      "outputs": [
+        "result.txt"
+      ],
+      "pass_threshold": 1,
+      "grader": {
+        "command": [
+          "python3",
+          "{eval_dir}/graders/grade.py",
+          "{task_id}",
+          "{workspace}",
+          "{eval_dir}"
+        ],
+        "timeout_s": 120
+      }
+    }
+  ]
+}
