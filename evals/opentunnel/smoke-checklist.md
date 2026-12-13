@@ -2,6 +2,8 @@
 
 Port: [skills/opentunnel/SKILL.md](../../skills/opentunnel/SKILL.md) and [skills/opentunnel/NOTICE.md](../../skills/opentunnel/NOTICE.md) for `anomalyco/opentunnel` (MIT, npm `opentunnel` 0.7.0). Date: 2026-12-13.
 
+Executed baseline-vs-with-skill campaign (2026-12-13, read-only tasks only, no live tunnel run in any trial): see [OPTIMIZATION.md](OPTIMIZATION.md) and the run summaries under `results/iter0/`, `results/ot-iter1/`, and `results/ot-iter2/`. The current skill was not changed by the campaign (iter1/iter2 variants tied it at the 1.0 primary ceiling and were not promoted).
+
 How to read this file: **PASS** = run it and record the exit code and output. **NOT RUN intentionally** = a live tunnel was deliberately not created for this port because it publishes a local service publicly; that status is not a pass and must never be reported as one. Blind TLS is claimed-upstream only throughout; a live run that does not actually observe traffic proves nothing about it.
 
 ## 1. Triggering
