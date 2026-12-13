@@ -4,6 +4,16 @@ Port: `skills/models-dev/SKILL.md` authored from a live models.dev API smoke (`a
 
 How to read this file: **PASS** = run it and record the exit code and output. Counts, sizes, and hashes below describe the dated 2026-12-13 fetch and move upstream; the pass criteria are the HTTP status, the exit code, the field shapes, and a present-versus-absent result — re-run live and record the fresh numbers instead of expecting the dated ones to still match.
 
+## Eval campaign pointer
+
+Baseline-vs-with-skill campaign, hypotheses, per-iteration numbers, and promotion decision: [OPTIMIZATION.md](OPTIMIZATION.md). Results: `results/iter0/summary.json` through `results/iter3/summary.json` (current skill kept; variants tied at the ceiling and were not promoted).
+
+Rerun against the current skill (new run id):
+
+```sh
+python3 scripts/eval-skill.py models-dev --eval-dir evals/models-dev --skill-dir skills/models-dev --tasks spec-limit,price-cheapest,absence-proof,control-haiku --trials 3 --jobs 3 --arm both --timeout 300 --model deepseek/deepseek-flash --run-id iterN
+```
+
 ## 1. Triggering
 
 Should load `models-dev`:
