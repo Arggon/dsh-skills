@@ -1,17 +1,17 @@
 name	skill_status	smoke_status	notes
 baku	ported	PASS ba 0.5.1 session.ping/shutdown scratch	Ported; scratch session.ping/shutdown via ba 0.5.1.
 hex	ported	PASS hex 3.8.1 status --json	Ported; hex 3.8.1 status --json passed.
-opencode-drive	ported	PASS bun run check via npx bun fallback; bun absent noted	Ported; bun absent on host, npx bun fallback used for check.
-strobe	ported	PASS 0.44.1 version/status --fast; strobe up unverified	Ported; strobe up unverified.
-tear	ported	PASS doctor via npx; bun-gated runs unverified	Ported; bun-gated runs unverified.
+opencode-drive	ported	PASS bun 1.4.5 bunx --help/--version; clone bun run check	Ported; wave-2 bun on PATH, launch still unverified.
+strobe	ported	PASS 0.44.1 bunx --version/status --fast (bun 1.4.5); strobe up unverified	Ported; wave-2 bunx channel verified, strobe up unverified.
+tear	ported	PASS doctor via npx and bunx (bun 1.4.5); model runs unverified	Ported; wave-2 doctor PASS both channels, no tear test model run exercised.
 browse	new-reconciled	PASS read-only --version/status/tools; navigation unverified	New reconciled skill; NO symlink - duplicates runtime-injected browse:browse on this host; navigation unverified.
 blood	new	PASS x5 tools fixture tasks; install manual tarball+SHA256 to ~/.local/bin	New skill; install manual tarball+SHA256 to ~/.local/bin.
-psychoscript	new	PASS real node smoke.mjs exact output; bun/suspend/effect unverified	New skill; bun/suspend/effect unverified.
+psychoscript	new	PASS node and bun 1.4.5 smoke.mjs exact output; suspend/effect unverified	New skill; wave-2 bun core round-trip verified, suspend/effect unverified.
 deadbolt	no-skill	none - zero executed evidence by design/no vault created	Alpha no stable release; zero executed evidence by design/no vault created; password-manager blast radius; upstream skill.md linked in catalog notes.
 models.dev	no-skill	PASS curl api.json	Internal contributor skill not a user tool; API smoke PASS curl api.json.
 opentui	no-skill	PASS import/test-renderer	Upstream SKILL.md is router requiring 163 sibling docs not ported this pass; import/test-renderer smoke PASS.
 sst	no-skill	PASS npx version	Internal document-component skill; AWS deploy out of scope; npx version smoke PASS.
-terminal-control	no-skill	FAILED cargo build exit 101 needs zig absent	FAILED smoke cargo build exit 101 needs zig absent.
+terminal-control	no-skill	PASS cargo build --release zig 0.15.2 rustc 1.100.1; termctrl show smoke	Built termctrl 1.2.1 in scratch clone; binary not installed to PATH.
 opencode-console-cli	no-skill	PASS --help 0.1.18; sign-in/setup not run	Account-gated sign-in/setup not run; --help PASS 0.1.18.
 opencode-plugin-lane	no-skill	PASS typecheck scratch; plugin registration unverified	No installable binary; plugin registration unverified; bun absent; typecheck PASS scratch.
 phonecall	no-skill	PASS help-only	Help-only PASS; requires Cloudflare+xAI+Twilio deployed worker, accounts/spend out of scope.

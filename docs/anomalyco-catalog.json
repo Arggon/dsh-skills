@@ -1484,8 +1484,8 @@
     "tier": "B",
     "tier_reason": "upstream skill found; drives isolated OpenCode instances",
     "skill_status": "ported",
-    "smoke_status": "PASS bun run check via npx bun fallback; bun absent noted",
-    "status_notes": "Ported; bun absent on host, npx bun fallback used for check.",
+    "smoke_status": "PASS bun 1.4.5 bunx --help/--version; clone bun run check",
+    "status_notes": "Ported; wave-2 bun on PATH, launch still unverified.",
     "inferred_fields": "type,platforms,install,tier,tier_reason"
   },
   {
@@ -1859,8 +1859,8 @@
     "tier": "D",
     "tier_reason": "confined JavaScript runtime library; catalog-only",
     "skill_status": "new",
-    "smoke_status": "PASS real node smoke.mjs exact output; bun/suspend/effect unverified",
-    "status_notes": "New skill; bun/suspend/effect unverified.",
+    "smoke_status": "PASS node and bun 1.4.5 smoke.mjs exact output; suspend/effect unverified",
+    "status_notes": "New skill; wave-2 bun core round-trip verified, suspend/effect unverified.",
     "inferred_fields": "type,platforms,install,tier,tier_reason"
   },
   {
@@ -2312,8 +2312,8 @@
     "tier": "B",
     "tier_reason": "upstream skill found; agent-native performance measurement CLI+MCP",
     "skill_status": "ported",
-    "smoke_status": "PASS 0.44.1 version/status --fast; strobe up unverified",
-    "status_notes": "Ported; strobe up unverified.",
+    "smoke_status": "PASS 0.44.1 bunx --version/status --fast (bun 1.4.5); strobe up unverified",
+    "status_notes": "Ported; wave-2 bunx channel verified, strobe up unverified.",
     "inferred_fields": "type,platforms,install,tier,tier_reason"
   },
   {
@@ -2338,8 +2338,8 @@
     "tier": "B",
     "tier_reason": "upstream skill found; deterministic model and property testing toolkit",
     "skill_status": "ported",
-    "smoke_status": "PASS doctor via npx; bun-gated runs unverified",
-    "status_notes": "Ported; bun-gated runs unverified.",
+    "smoke_status": "PASS doctor via npx and bunx (bun 1.4.5); model runs unverified",
+    "status_notes": "Ported; wave-2 doctor PASS both channels, no tear test model run exercised.",
     "inferred_fields": "type,platforms,install,tier,tier_reason"
   },
   {
@@ -2391,8 +2391,8 @@
     "tier": "B",
     "tier_reason": "upstream skill found; terminal control/inspection CLI+MCP for agents",
     "skill_status": "no-skill",
-    "smoke_status": "FAILED cargo build exit 101 needs zig absent",
-    "status_notes": "FAILED smoke cargo build exit 101 needs zig absent.",
+    "smoke_status": "PASS cargo build --release zig 0.15.2 rustc 1.100.1; termctrl show smoke",
+    "status_notes": "Built termctrl 1.2.1 in scratch clone; binary not installed to PATH.",
     "inferred_fields": "type,platforms,install,tier,tier_reason"
   },
   {
