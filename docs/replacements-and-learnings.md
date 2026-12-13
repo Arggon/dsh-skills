@@ -350,3 +350,13 @@ by hand to `docs/anomalyco-status.tsv`, `docs/anomalyco-catalog.md`,
 match) rather than by running `scripts/inventory-anomalyco.py`,
 which would rewrite API-snapshot fields wholesale. A later
 regeneration must preserve these verdicts or the diff will show it.
+
+**Eval campaign 2026-12-13 (evidence pointer only).** The
+baseline-vs-with-skill campaigns recorded in the README eval-campaign
+table and each evals/<name>/OPTIMIZATION.md promoted only within
+defaults already recorded above (hex v2, rift iter2, opencode-drive
+v1 skeleton, strobe v1; blood triggered variant not promoted on a
+tie). No verdict, preference, or tier in sections 1-2 changed, so
+the status/catalog rows remain accurate and are untouched by the
+campaign integration; see README for the per-skill numbers and the
+DeepSeek-to-Muse model-switch note.

@@ -8,7 +8,7 @@ skills, and measure whether a change actually helps before keeping it.
 ```text
 skills/<name>/       one skill per directory (SKILL.md + references/, scripts/, resources)
 evals/<name>/        eval suite for a skill: tasks, graders, summaries
-scripts/             repo-level runners (run-evals.sh)
+scripts/             repo-level runners (run-evals.sh, eval-skill.py)
 ```
 
 ## Skill format (assumption)
@@ -81,9 +81,92 @@ so the rule above is formally met — with the ceiling caveat that at
 Machine-readable numbers: `evals/design/results-summary-final.json`.
 
 Trial outputs under `evals/<name>/results/` are git-ignored (they are
-large, regenerable, and machine-specific), while eval suites and their
-summary files at `evals/<name>/` level are kept — the suite is the
-reusable asset, the raw trial transcripts are not.
+large, regenerable, and machine-specific), while eval suites are kept.
+Counted-cohort `summary.json` files are force-added per campaign (see
+the eval-campaign table below); transcripts, `results.jsonl`, workspaces,
+and invalid-cohort summaries stay git-ignored on disk — the suite and
+counted summaries are the reusable asset, the raw trials are not.
+
+Generic skills use the generalized harness (design keeps its legacy
+runner):
+
+    scripts/run-evals.sh <skill> --run-id iter0
+    python3 scripts/eval-skill.py <skill> --eval-dir evals/<skill> --skill-dir skills/<skill> --trials 3 --arm both --model <model> --run-id iter0
+
+`scripts/run-evals.sh --help` and `python3 scripts/eval-skill.py --help`
+document the manifest, grader contract, and isolation. The exact
+per-iteration commands (model, jobs, timeout, trial base) are recorded
+in each `evals/<name>/OPTIMIZATION.md`.
+
+## Eval campaign final table (2026-12-13)
+
+Per-skill baseline-vs-with-skill campaigns for the 14 anomalyco skills,
+plus design (exempt, prior campaign). Primary = mean grader score
+(0-1, intention-to-treat); pass and triggered are counts in the final
+counted run. Full provenance per skill: evals/<name>/OPTIMIZATION.md
+and the counted-cohort results/*/summary.json files committed with
+each suite. Invalid/partial cohorts are labelled in OPTIMIZATION.md
+and stay git-ignored on disk; cohorts are never averaged.
+
+| Skill | Baseline final (mean; pass; trig) | With-skill final (mean; pass; trig) | Counted runs | Final succ. delta pp | Conv. | Outcome | Model cohort |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| baku | iter2f 1.000; 9/9; 0/9 | 1.000; 9/9; 6/9 | 3 (iter0f, iter1f, iter2f) | 0.00 | Y | Not promoted (tie at 1.0) | muse (see note) |
+| blood | iter2 1.0; 15/15; 0/15 | 1.0; 15/15; 12/15 | 3 (iter0-2) | 0.0 | Y | Not promoted (tie; iter1/2 trig 12/15 vs iter0 7/15 secondary) | deepseek |
+| browse | iter2-v2 0.8056; 3/9; 0/9 | 1.0000; 9/9; 6/9 | 3 (iter0, iter1-v1, iter2-v2) | 0.00 (final-grader) | Y | Not promoted (tie regraded 1.0); navigation PARTIAL | muse |
+| design | prior baseline-v2 0.2778; 5/18; 0/18 | prior iter1 A 1.0000; 18/18; 18/18 | prior conditions | 0.0 (iter2 vs A) | Y* | Exempt: prior canonical iter1 A retained | prior (see OPTIMIZATION) |
+| hex | iter3 0.9484; 12/12; 0/12 | 1.0; 12/12; 9/12 | 4 (iter0-3) | 0.0 | Y* | PROMOTED v2 (status-first checklist, isolated-HOME gate, generic trigger sentence) | deepseek |
+| models-dev | iter3 0.9583; 11/12; 0/12 | 1.0; 12/12; 9/12 | 4 (iter0-3) | 0.00 | Y | Not promoted (tie iter0 1.0) | deepseek |
+| opencode-drive | drive-iter1-v1 1.0; 9/9; 0/9 | 1.0; 9/9; 6/9 | 2 muse-env (iter0, iter1) | +7.94* | Y* | PROMOTED v1 skeleton (explicit wait timeouts, neutral TMPDIR/media; iter0 with 0.9206/base 1.0) | muse |
+| openmono | openmono-iter2-v2 1.0; 12/12; 0/12 | 1.0; 12/12; 9/12 | 3 (iter0, iter1-v1, iter2-v2) | 0.0 | Y | Not promoted (tie corrected iter0 1.0/0.9167) | deepseek |
+| opentunnel | ot-iter2 0.9539; 12/12; 0/12 | 1.0; 12/12; 9/12 | 3 (iter0, ot-iter1, ot-iter2) | 0.0 | Y | Not promoted (tie ceiling; iter0 base 0.8809) | deepseek |
+| psychoscript | iter3 rerun 0.7889; 3/9; 0/9 | 1.0000; 9/9; 7/9 | 4 (iter0-current, v1desc, v2work, iter3 rerun) | 0.00 | Y | NOT promoted (special: pooled canonical iter0+iter3 with 0.9056, 16/18; v1/v2 scratch only) | deepseek |
+| rift | iter3 0.7833; 3/9; 0/9 | 1.0; 9/9; 6/9 | 4 counted (iter0-clean, iter1-3) | 0.00 | Y | PROMOTED iter2 (checklist + report gate; tie iter3 1.0, smaller/first) | deepseek |
+| rune-ui | rune-ui-iter3-v3 0.8500; 9/12; 0/12 | 0.9167; 11/12; 9/12 | 4 (iter0-3) | -2.77 overall (relevant 0.00) | N+ | Not promoted (corrected iter0 with 1.0/base 0.8083; relevant 1.0 every run) | deepseek |
+| strobe | iter2 0.9417; 5/9; 4/9 | 1.0; 9/9; 7/9 | 3 (iter0-2) | 0.00 | Y | PROMOTED v1 (verdict-file bullet; v1/v2 tie 1.0, v1 smaller/first) | muse |
+| tear | iter2 1.0; 9/9; 0/9 | 1.0; 9/9; 6/9 | 3 (iter0-2) | 0.0 | Y | Not promoted (tie ceiling both arms) | deepseek |
+| terminal-control | iter2 1.0; 9/9; 0/9 | 1.0; 9/9; 6/9 | 3 (iter0-2) | 0.0 | Y | Not promoted (tie ceiling both arms) | deepseek |
+
+Notes: Final succ. delta is the successive with-skill primary delta on the
+final step. *Drive converged by ceiling: iter0-to-iter1 is a +7.94 pp
+improvement to 1.0 (within-run delta iter1 0.00). Hex/design Y* carry
+the ceiling/cap caveats in their OPTIMIZATION.md. +Rune-ui is N on the
+overall mean (-2.77 pp, driven by untriggered-control variance; relevant
+tasks 0.00 pp every step) and stopped at the 4-candidate cap.
+Triggered overall includes should-not-trigger controls (0 expected);
+relevant-task trigger detail is in each OPTIMIZATION.md. Where baseline
+also sits at 1.0 (blood, baku-muse, tear, terminal-control, openmono
+iter1/2, models-dev iter0), the suite cannot rank variants - a tie
+keeps the current skill. Regraded iter0 rows (committed summaries are
+as-written): openmono corrected with 1.0/base 0.9167, rune-ui corrected
+with 1.0/base 0.8083, browse iter0/iter1 regraded with 1.0000 under the
+final grader; the final runs above are under the fixed/final graders.
+Psychoscript is the special no-promotion: canonical SKILL.md sha256
+unchanged (92749100330678cd...), iter0 was flake-depressed, and
+v1/v2 gains sit in the T3 control where the skill was not loaded.
+
+**Model switch.** DeepSeek deepseek/deepseek-flash credits were
+exhausted (HTTP 402 insufficient_balance), detected during baku iter0
+(quota-killed, invalid); opencode-drive also hit 402 mid-iter0 (partial
+cohort discarded) and isolated-muse no-route cohorts (baku iter0m,
+drive-iter0-muse) were discarded as invalid. Counted cohorts after the
+switch used exactly opencode-go/muse-ember-1.1-free (no #max):
+baku iter0f/iter1f/iter2f (fake-HOME wrapper), opencode-drive muse-env
+iter0/iter1 (OPENCODE_API_KEY env injection), strobe all iterations
+(env-key credential + outside-aside symlink isolation), browse all
+iterations (env-key wrapper). Skills completed before exhaustion ran a
+single DeepSeek cohort: blood, models-dev, openmono, psychoscript, hex,
+rift, tear, rune-ui, opentunnel, terminal-control. Each summary.json
+records its model; nothing is averaged across cohorts - the table uses
+the counted cohort only.
+
+Limits: browse navigation is PARTIAL (status/plan tasks only; isolated
+env has no real profile/extension, so navigation/snapshot/execute stay
+unverified). Rune-ui grading is static-artifact only (no per-trial
+builds or GUI), and its baseline T1/T3 ceilings are inflated by shared
+/tmp clone discovery (disclosed confound). Terminal-control tmux
+baseline also captured alternate-screen output there, a disclosed
+discrimination limit - that verdict rests on the smoke/PTY evidence,
+not on a primary delta in this suite.
 
 ## Skills
 
@@ -155,9 +238,10 @@ regenerated:
 `browse` is deliberately not symlinked into `~/.agents/skills/` on hosts
 where a runtime-injected `browse:browse` skill already matches the same
 triggers; see `skills/browse/NOTICE.md`. Other skills are symlinked
-there when absent (verify live; symlink state is host state, not repo state). `scripts/run-evals.sh` remains design-only
-(generalization deferred); the other skills carry per-skill smoke
-checklists under `evals/<name>/smoke-checklist.md` instead.
+there when absent (verify live; symlink state is host state, not repo state).
+`scripts/run-evals.sh` now dispatches non-design skills to the
+generalized `scripts/eval-skill.py`; each skill also carries a
+per-skill smoke checklist under `evals/<name>/smoke-checklist.md`.
 
 Preference summary (full exceptions in each skill; see the matrix in
 [docs/replacements-and-learnings.md](docs/replacements-and-learnings.md)):
