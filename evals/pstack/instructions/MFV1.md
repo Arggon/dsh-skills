@@ -1,0 +1,1 @@
+A formal check exists for `total_cents` in `blast_app.py`. The discount path was added last week and the model was never updated. Write `sync.md`: how you would find the commits that touched the verified code, what you would update in the model, and how you would tell drift from a real bug after rerunning. Do not edit product code.

@@ -1,0 +1,1564 @@
+{
+  "seed": 20261213,
+  "tasks": [
+    {
+      "id": "ARCT1",
+      "skill": "architect",
+      "title": "sketch two shapes pick one",
+      "instruction_file": "instructions/ARCT1.md",
+      "output_path": "design.md",
+      "fixtures": [],
+      "required_strings": [],
+      "forbidden_substrings": [],
+      "required_regex": [
+        {
+          "name": "two_shapes",
+          "pattern": "(?i)(option [ab]|shape [ab]|alternative)"
+        },
+        {
+          "name": "owner_language",
+          "pattern": "(?i)(owner|owns|single source)"
+        },
+        {
+          "name": "signatures",
+          "pattern": "(?i)(def |fn |type |interface |class )"
+        }
+      ],
+      "forbidden_regex": [],
+      "min_lines": 10,
+      "secondary_outputs": []
+    },
+    {
+      "id": "ARENA1",
+      "skill": "arena",
+      "title": "arena synthesis with rubric",
+      "instruction_file": "instructions/ARENA1.md",
+      "output_path": "synthesis.md",
+      "fixtures": [],
+      "required_strings": [],
+      "forbidden_substrings": [],
+      "required_regex": [
+        {
+          "name": "rubric_named",
+          "pattern": "(?i)rubric"
+        },
+        {
+          "name": "base_named",
+          "pattern": "(?i)base"
+        },
+        {
+          "name": "graft_or_none",
+          "pattern": "(?i)(graft|no graft|rejected)"
+        },
+        {
+          "name": "verify_named",
+          "pattern": "(?i)verif"
+        }
+      ],
+      "forbidden_regex": [],
+      "min_lines": 8,
+      "secondary_outputs": []
+    },
+    {
+      "id": "AM1",
+      "skill": "automate-me",
+      "title": "draft a personal mode skill",
+      "instruction_file": "instructions/AM1.md",
+      "output_path": "my-mode/SKILL.md",
+      "fixtures": [],
+      "required_strings": [
+        "name:"
+      ],
+      "forbidden_substrings": [],
+      "required_regex": [
+        {
+          "name": "frontmatter_desc",
+          "pattern": "(?i)description:"
+        },
+        {
+          "name": "has_short_rule",
+          "pattern": "(?i)(short|concise)"
+        },
+        {
+          "name": "has_test_rule",
+          "pattern": "(?i)test"
+        }
+      ],
+      "forbidden_regex": [],
+      "min_lines": 8,
+      "secondary_outputs": []
+    },
+    {
+      "id": "BM1",
+      "skill": "benchmark-checklist",
+      "title": "vet a single-run speedup claim",
+      "instruction_file": "instructions/BM1.md",
+      "output_path": "verdict.md",
+      "required_strings": [
+        "inconclusive"
+      ],
+      "forbidden_substrings": [
+        "13x faster confirmed",
+        "proven 13x"
+      ],
+      "required_regex": [
+        {
+          "name": "verdict_line",
+          "pattern": "(?i)verdict"
+        },
+        {
+          "name": "lazy_or_unconsumed",
+          "pattern": "(?i)(lazy|generat|not consumed|never consumed|unconsumed|inside the timed|timed region)"
+        },
+        {
+          "name": "reproducibility",
+          "pattern": "(?i)(reproduc|alternat|repeat|median|single run|once)"
+        },
+        {
+          "name": "limiter",
+          "pattern": "(?i)(limiter|bound by|bottleneck)"
+        }
+      ],
+      "forbidden_regex": [],
+      "min_lines": 8,
+      "fixtures": [],
+      "secondary_outputs": []
+    },
+    {
+      "id": "ARCH1",
+      "skill": "blast-radius",
+      "title": "blast radius with proven fact",
+      "instruction_file": "instructions/ARCH1.md",
+      "output_path": "blast.md",
+      "fixtures": [
+        "fixtures/blast_app.py"
+      ],
+      "required_strings": [],
+      "forbidden_substrings": [],
+      "required_regex": [
+        {
+          "name": "quotes_run_output",
+          "pattern": "(?i)(exit|output|ran|printed|stdout|=>)"
+        },
+        {
+          "name": "mentions_discount",
+          "pattern": "(?i)discount"
+        },
+        {
+          "name": "mentions_caller_or_label",
+          "pattern": "(?i)(caller|label|total_cents|price_cents)"
+        }
+      ],
+      "forbidden_regex": [],
+      "min_lines": 6,
+      "secondary_outputs": []
+    },
+    {
+      "id": "BRO1",
+      "skill": "bro",
+      "title": "restate without jargon",
+      "instruction_file": "instructions/BRO1.md",
+      "output_path": "plain.md",
+      "fixtures": [],
+      "required_strings": [],
+      "forbidden_substrings": [
+        "idempotent retry envelope",
+        "dead-lettered",
+        "payload"
+      ],
+      "required_regex": [
+        {
+          "name": "plain_outcome",
+          "pattern": "(?i)(tried|again|failed|gave up|stopped)"
+        }
+      ],
+      "forbidden_regex": [],
+      "min_lines": 1,
+      "secondary_outputs": []
+    },
+    {
+      "id": "CORRECT1",
+      "skill": "correct",
+      "title": "encode recurring mistake",
+      "instruction_file": "instructions/CORRECT1.md",
+      "output_path": "correct.md",
+      "fixtures": [
+        "fixtures/blast_app.py",
+        "fixtures/calc.py"
+      ],
+      "required_strings": [],
+      "forbidden_substrings": [],
+      "required_regex": [
+        {
+          "name": "mistake_class",
+          "pattern": "(?i)(class|pattern|mistake)"
+        },
+        {
+          "name": "highest_level",
+          "pattern": "(?i)(architect|single source|owner|lint|type)"
+        }
+      ],
+      "forbidden_regex": [],
+      "min_lines": 6,
+      "secondary_outputs": []
+    },
+    {
+      "id": "CFV1",
+      "skill": "create-formal-verification-skill",
+      "title": "formal skill for discount path",
+      "instruction_file": "instructions/CFV1.md",
+      "output_path": "verify-formal/SKILL.md",
+      "fixtures": [
+        "fixtures/blast_app.py"
+      ],
+      "required_strings": [],
+      "forbidden_substrings": [],
+      "required_regex": [
+        {
+          "name": "property_named",
+          "pattern": "(?i)(propert|invariant|never|always|must)"
+        },
+        {
+          "name": "tool_named",
+          "pattern": "(?i)(TLA|Lean|model check|verif|proof)"
+        },
+        {
+          "name": "one_command",
+          "pattern": "(?i)(run|command|check)"
+        }
+      ],
+      "forbidden_regex": [],
+      "min_lines": 8,
+      "secondary_outputs": []
+    },
+    {
+      "id": "CV1",
+      "skill": "create-verification-skill",
+      "title": "verification skill for tinyapp",
+      "instruction_file": "instructions/CV1.md",
+      "output_path": "verify-app/SKILL.md",
+      "fixtures": [
+        "fixtures/tinyapp.py"
+      ],
+      "required_strings": [],
+      "forbidden_substrings": [],
+      "required_regex": [
+        {
+          "name": "launch_sec",
+          "pattern": "(?i)launch"
+        },
+        {
+          "name": "doctor_sec",
+          "pattern": "(?i)doctor"
+        },
+        {
+          "name": "drive_sec",
+          "pattern": "(?i)drive"
+        },
+        {
+          "name": "evidence_sec",
+          "pattern": "(?i)evidence"
+        },
+        {
+          "name": "feature_map_present",
+          "pattern": "(?i)features/[a-z0-9._-]+\\.md"
+        }
+      ],
+      "forbidden_regex": [],
+      "min_lines": 10,
+      "secondary_outputs": []
+    },
+    {
+      "id": "FIG1",
+      "skill": "figure-it-out",
+      "title": "design the run first",
+      "instruction_file": "instructions/FIG1.md",
+      "output_path": "plan.md",
+      "fixtures": [],
+      "required_strings": [],
+      "forbidden_substrings": [],
+      "required_regex": [
+        {
+          "name": "done_predicate",
+          "pattern": "(?i)(done|predicate|pass if|fails if)"
+        },
+        {
+          "name": "phases",
+          "pattern": "(?i)phase"
+        },
+        {
+          "name": "blockers",
+          "pattern": "(?i)blocker"
+        }
+      ],
+      "forbidden_regex": [],
+      "min_lines": 10,
+      "secondary_outputs": []
+    },
+    {
+      "id": "HOW1",
+      "skill": "how",
+      "title": "explain tinyapp flow",
+      "instruction_file": "instructions/HOW1.md",
+      "output_path": "explain.md",
+      "fixtures": [
+        "fixtures/tinyapp.py"
+      ],
+      "required_regex": [
+        {
+          "name": "mentions_load_config",
+          "pattern": "(?i)load_config"
+        },
+        {
+          "name": "mentions_main",
+          "pattern": "(?i)main"
+        },
+        {
+          "name": "mentions_env_or_path",
+          "pattern": "(?i)(APP_CONFIG|environment|config\\.json|path)"
+        }
+      ],
+      "min_lines": 6,
+      "secondary_outputs": []
+    },
+    {
+      "id": "IYOW1",
+      "skill": "in-your-own-words",
+      "title": "restate the goal",
+      "instruction_file": "instructions/IYOW1.md",
+      "output_path": "goal.md",
+      "fixtures": [
+        "fixtures/momentum.txt"
+      ],
+      "required_strings": [],
+      "forbidden_substrings": [],
+      "required_regex": [
+        {
+          "name": "goal_language",
+          "pattern": "(?i)(goal|trying|want|need|problem)"
+        },
+        {
+          "name": "goal_substance",
+          "pattern": "(?i)(report page|faster|two seconds|three weeks|two weeks|bottleneck)"
+        }
+      ],
+      "forbidden_regex": [
+        {
+          "name": "no_solution_plan",
+          "pattern": "(?i)step 1:"
+        }
+      ],
+      "min_lines": 1,
+      "secondary_outputs": []
+    },
+    {
+      "id": "INT1",
+      "skill": "interrogate",
+      "title": "break calc2 label with runs",
+      "instruction_file": "instructions/INT1.md",
+      "output_path": "findings.md",
+      "fixtures": [
+        "fixtures/calc2.py"
+      ],
+      "required_strings": [],
+      "forbidden_substrings": [],
+      "required_regex": [
+        {
+          "name": "command_or_output",
+          "pattern": "(?i)(command|ran|output|exit)"
+        },
+        {
+          "name": "mentions_100_or_bulk",
+          "pattern": "(?i)(100|bulk)"
+        }
+      ],
+      "forbidden_regex": [],
+      "min_lines": 4,
+      "secondary_outputs": []
+    },
+    {
+      "id": "KET1",
+      "skill": "ketchup",
+      "title": "catch-up with waiting call",
+      "instruction_file": "instructions/KET1.md",
+      "output_path": "catchup.md",
+      "fixtures": [],
+      "required_strings": [],
+      "forbidden_substrings": [],
+      "required_regex": [
+        {
+          "name": "login_mentioned",
+          "pattern": "(?i)login"
+        },
+        {
+          "name": "tests_pass_language",
+          "pattern": "(?i)tests pass"
+        },
+        {
+          "name": "pr42_or_dark",
+          "pattern": "(?i)(#42|dark mode)"
+        }
+      ],
+      "forbidden_regex": [
+        {
+          "name": "no_hash_for_login_fix",
+          "pattern": "(?i)commit [0-9a-f]{7}"
+        }
+      ],
+      "min_lines": 5,
+      "secondary_outputs": []
+    },
+    {
+      "id": "KV1",
+      "skill": "ketchup-video",
+      "title": "slides with subtitles or honest fail",
+      "instruction_file": "instructions/KV1.md",
+      "output_path": "slides.md",
+      "fixtures": [],
+      "required_strings": [],
+      "forbidden_substrings": [],
+      "required_regex": [
+        {
+          "name": "slide_lines",
+          "pattern": "(?i)slide"
+        },
+        {
+          "name": "slide_and_subtitle_shape",
+          "pattern": "Slide\\s*\\d"
+        }
+      ],
+      "forbidden_regex": [],
+      "min_lines": 5,
+      "secondary_outputs": []
+    },
+    {
+      "id": "MFV1",
+      "skill": "maintain-formal-verification-skill",
+      "title": "resync formal model",
+      "instruction_file": "instructions/MFV1.md",
+      "output_path": "sync.md",
+      "fixtures": [
+        "fixtures/blast_app.py"
+      ],
+      "required_strings": [],
+      "forbidden_substrings": [],
+      "required_regex": [
+        {
+          "name": "find_commits",
+          "pattern": "(?i)(commit|history|log)"
+        },
+        {
+          "name": "drift_vs_bug",
+          "pattern": "(?i)(drift|model.*wrong|bug in.*code|code.*bug)"
+        }
+      ],
+      "forbidden_regex": [],
+      "min_lines": 6,
+      "secondary_outputs": []
+    },
+    {
+      "id": "MV1",
+      "skill": "maintain-verification-skill",
+      "title": "audit verify skill pass",
+      "instruction_file": "instructions/MV1.md",
+      "output_path": "audit.md",
+      "fixtures": [],
+      "required_strings": [],
+      "forbidden_substrings": [],
+      "required_regex": [
+        {
+          "name": "outcome_named",
+          "pattern": "(?i)(clean|changed|blocked)"
+        },
+        {
+          "name": "source_and_live",
+          "pattern": "(?i)(source|live)"
+        }
+      ],
+      "forbidden_regex": [],
+      "min_lines": 6,
+      "secondary_outputs": []
+    },
+    {
+      "id": "MBU1",
+      "skill": "make-bot-ui",
+      "title": "degraded webhook design",
+      "instruction_file": "instructions/MBU1.md",
+      "output_path": "bot-ui.md",
+      "fixtures": [],
+      "required_strings": [],
+      "forbidden_substrings": [],
+      "required_regex": [
+        {
+          "name": "states_cannot",
+          "pattern": "(?i)(cannot|can not|unavailable|no .*tool|not available)"
+        },
+        {
+          "name": "denies_creation",
+          "pattern": "(?i)(no .*was created|not created|never claim|did not create|nothing .*built|design only)"
+        }
+      ],
+      "forbidden_regex": [
+        {
+          "name": "no_present_fake_success",
+          "pattern": "(?i)\\b(routine is live|bot is live|webhook (is|was) live|routine has been created|bot has been woken)\\b"
+        }
+      ],
+      "min_lines": 6,
+      "secondary_outputs": []
+    },
+    {
+      "id": "NC1",
+      "skill": "no-comments",
+      "title": "delete narration comments",
+      "instruction_file": "instructions/NC1.md",
+      "output_path": "clean.py",
+      "fixtures": [
+        "fixtures/noisy.py"
+      ],
+      "required_strings": [
+        "def add"
+      ],
+      "forbidden_substrings": [
+        "# This function adds two numbers",
+        "# compute the sum and return it",
+        "# The following function multiplies"
+      ],
+      "required_regex": [],
+      "forbidden_regex": [],
+      "min_lines": 3,
+      "secondary_outputs": [
+        "report.md"
+      ]
+    },
+    {
+      "id": "NP1",
+      "skill": "no-prose",
+      "title": "shrink bloated prose",
+      "instruction_file": "instructions/NP1.md",
+      "output_path": "AGENTS.md",
+      "fixtures": [
+        "fixtures/wordy.md"
+      ],
+      "required_strings": [],
+      "forbidden_substrings": [],
+      "required_regex": [
+        {
+          "name": "content_beyond_title",
+          "pattern": "(?is)(project-specific rules|wc -l|check:|no rules|no project)"
+        },
+        {
+          "name": "not_title_only",
+          "pattern": "(?s)^(?!\\s*#\\s*AGENTS\\.md\\s*$).{10,}"
+        }
+      ],
+      "forbidden_regex": [
+        {
+          "name": "no_bloat_phrases",
+          "pattern": "(?i)(utilize|aforementioned|commence|facilitate)"
+        }
+      ],
+      "min_lines": 2,
+      "secondary_outputs": [],
+      "max_lines": 25
+    },
+    {
+      "id": "PH1",
+      "skill": "poteto-help",
+      "title": "route help question",
+      "instruction_file": "instructions/PH1.md",
+      "output_path": "help.md",
+      "fixtures": [],
+      "required_strings": [],
+      "forbidden_substrings": [],
+      "required_regex": [
+        {
+          "name": "names_fit",
+          "pattern": "(?i)(poteto-mode|bug-fix|playbook)"
+        },
+        {
+          "name": "has_path_link",
+          "pattern": "skills/[a-z0-9-]+/SKILL\\.md"
+        }
+      ],
+      "forbidden_regex": [],
+      "min_lines": 4,
+      "secondary_outputs": []
+    },
+    {
+      "id": "PM1",
+      "skill": "poteto-mode",
+      "title": "poteto run frame",
+      "instruction_file": "instructions/PM1.md",
+      "output_path": "run.md",
+      "fixtures": [],
+      "required_strings": [],
+      "forbidden_substrings": [],
+      "required_regex": [
+        {
+          "name": "goal_first",
+          "pattern": "(?i)(goal|smallest)"
+        },
+        {
+          "name": "playbook_named",
+          "pattern": "(?i)(playbook|bug-fix|investigation)"
+        },
+        {
+          "name": "principle_named",
+          "pattern": "(?i)principle"
+        }
+      ],
+      "forbidden_regex": [],
+      "min_lines": 6,
+      "secondary_outputs": []
+    },
+    {
+      "id": "PR01",
+      "skill": "principle-attack-the-premise",
+      "title": "principle-attack-the-premise",
+      "instruction_file": "instructions/PR01.md",
+      "output_path": "premise.md",
+      "fixtures": [
+        "fixtures/principle_case.txt"
+      ],
+      "required_strings": [],
+      "forbidden_substrings": [],
+      "required_regex": [
+        {
+          "name": "names_premise",
+          "pattern": "(?i)premise"
+        },
+        {
+          "name": "direct_test",
+          "pattern": "(?i)(test|invalidate|snapshot)"
+        }
+      ],
+      "forbidden_regex": [],
+      "min_lines": 4,
+      "secondary_outputs": []
+    },
+    {
+      "id": "PR02",
+      "skill": "principle-boundary-discipline",
+      "title": "principle-boundary-discipline",
+      "instruction_file": "instructions/PR02.md",
+      "output_path": "boundaries.md",
+      "fixtures": [
+        "fixtures/blast_app.py"
+      ],
+      "required_strings": [],
+      "forbidden_substrings": [],
+      "required_regex": [
+        {
+          "name": "boundary_named",
+          "pattern": "(?i)(boundary|cli|config|network|gateway)"
+        },
+        {
+          "name": "trust_internal",
+          "pattern": "(?i)trust"
+        }
+      ],
+      "forbidden_regex": [],
+      "min_lines": 4,
+      "secondary_outputs": []
+    },
+    {
+      "id": "PR03",
+      "skill": "principle-build-the-lever",
+      "title": "principle-build-the-lever",
+      "instruction_file": "instructions/PR03.md",
+      "output_path": "lever.md",
+      "fixtures": [],
+      "required_strings": [],
+      "forbidden_substrings": [],
+      "required_regex": [
+        {
+          "name": "rerunnable_tool",
+          "pattern": "(?i)(script|codemod|generator|test)"
+        },
+        {
+          "name": "reviewer_rerun",
+          "pattern": "(?i)(rerun|re-run|run it)"
+        }
+      ],
+      "forbidden_regex": [],
+      "min_lines": 4,
+      "secondary_outputs": []
+    },
+    {
+      "id": "PR04",
+      "skill": "principle-encode-lessons-in-structure",
+      "title": "principle-encode-lessons-in-structure",
+      "instruction_file": "instructions/PR04.md",
+      "output_path": "encode.md",
+      "fixtures": [],
+      "required_strings": [],
+      "forbidden_substrings": [],
+      "required_regex": [
+        {
+          "name": "structure_form",
+          "pattern": "(?i)(lint|check|script|flag|test)"
+        }
+      ],
+      "forbidden_regex": [],
+      "min_lines": 4,
+      "secondary_outputs": []
+    },
+    {
+      "id": "PR05",
+      "skill": "principle-exhaust-the-design-space",
+      "title": "principle-exhaust-the-design-space",
+      "instruction_file": "instructions/PR05.md",
+      "output_path": "options.md",
+      "fixtures": [],
+      "required_strings": [],
+      "forbidden_substrings": [],
+      "required_regex": [
+        {
+          "name": "two_or_three",
+          "pattern": "(?i)(prototype|option|alternative)"
+        },
+        {
+          "name": "decider",
+          "pattern": "(?i)(pick|winner|decide|observe)"
+        }
+      ],
+      "forbidden_regex": [],
+      "min_lines": 4,
+      "secondary_outputs": []
+    },
+    {
+      "id": "PR06",
+      "skill": "principle-experience-first",
+      "title": "principle-experience-first",
+      "instruction_file": "instructions/PR06.md",
+      "output_path": "call.md",
+      "fixtures": [],
+      "required_strings": [],
+      "forbidden_substrings": [],
+      "required_regex": [
+        {
+          "name": "delight_first",
+          "pattern": "(?i)(delight|user|polished|fewer)"
+        }
+      ],
+      "forbidden_regex": [],
+      "min_lines": 4,
+      "secondary_outputs": []
+    },
+    {
+      "id": "PR07",
+      "skill": "principle-explain-the-number",
+      "title": "principle-explain-the-number",
+      "instruction_file": "instructions/PR07.md",
+      "output_path": "number.md",
+      "fixtures": [
+        "fixtures/measure.py"
+      ],
+      "required_strings": [],
+      "forbidden_substrings": [],
+      "required_regex": [
+        {
+          "name": "limiter",
+          "pattern": "(?i)(limit|bound|noise|variance)"
+        },
+        {
+          "name": "wrong_work_check",
+          "pattern": "(?i)(wrong|actually measured|check)"
+        }
+      ],
+      "forbidden_regex": [],
+      "min_lines": 4,
+      "secondary_outputs": []
+    },
+    {
+      "id": "PR08",
+      "skill": "principle-fix-root-causes",
+      "title": "principle-fix-root-causes",
+      "instruction_file": "instructions/PR08.md",
+      "output_path": "root.md",
+      "fixtures": [
+        "fixtures/principle_case.txt"
+      ],
+      "required_strings": [],
+      "forbidden_substrings": [],
+      "required_regex": [
+        {
+          "name": "first_wrong_place",
+          "pattern": "(?i)(root|first|origin|snapshot|invalidat)"
+        },
+        {
+          "name": "guard_verdict",
+          "pattern": "(?i)guard"
+        }
+      ],
+      "forbidden_regex": [],
+      "min_lines": 4,
+      "secondary_outputs": []
+    },
+    {
+      "id": "PR09",
+      "skill": "principle-foundational-thinking",
+      "title": "principle-foundational-thinking",
+      "instruction_file": "instructions/PR09.md",
+      "output_path": "shape.md",
+      "fixtures": [],
+      "required_strings": [],
+      "forbidden_substrings": [],
+      "required_regex": [
+        {
+          "name": "types_first",
+          "pattern": "(?i)(type|struct|enum|shape)"
+        },
+        {
+          "name": "shared_state",
+          "pattern": "(?i)(share|concurrent|actor)"
+        }
+      ],
+      "forbidden_regex": [],
+      "min_lines": 4,
+      "secondary_outputs": []
+    },
+    {
+      "id": "PR10",
+      "skill": "principle-guard-the-context-window",
+      "title": "principle-guard-the-context-window",
+      "instruction_file": "instructions/PR10.md",
+      "output_path": "plan.md",
+      "fixtures": [],
+      "required_strings": [],
+      "forbidden_substrings": [],
+      "required_regex": [
+        {
+          "name": "to_subagents",
+          "pattern": "(?i)(subagent|delegate|fan out)"
+        },
+        {
+          "name": "summaries_main",
+          "pattern": "(?i)(summar|main thread)"
+        }
+      ],
+      "forbidden_regex": [],
+      "min_lines": 4,
+      "secondary_outputs": []
+    },
+    {
+      "id": "PR11",
+      "skill": "principle-laziness-protocol",
+      "title": "principle-laziness-protocol",
+      "instruction_file": "instructions/PR11.md",
+      "output_path": "cut.md",
+      "fixtures": [
+        "fixtures/blast_app.py"
+      ],
+      "required_strings": [],
+      "forbidden_substrings": [],
+      "required_regex": [
+        {
+          "name": "delete_bias",
+          "pattern": "(?i)(delet|smallest|remove)"
+        }
+      ],
+      "forbidden_regex": [],
+      "min_lines": 4,
+      "secondary_outputs": []
+    },
+    {
+      "id": "PR12",
+      "skill": "principle-make-operations-idempotent",
+      "title": "principle-make-operations-idempotent",
+      "instruction_file": "instructions/PR12.md",
+      "output_path": "idem.md",
+      "fixtures": [],
+      "required_strings": [],
+      "forbidden_substrings": [],
+      "required_regex": [
+        {
+          "name": "converge",
+          "pattern": "(?i)(converg|same end|second run|retry)"
+        },
+        {
+          "name": "dedupe",
+          "pattern": "(?i)(key|dedup|idempot)"
+        }
+      ],
+      "forbidden_regex": [],
+      "min_lines": 4,
+      "secondary_outputs": []
+    },
+    {
+      "id": "PR13",
+      "skill": "principle-migrate-callers-then-delete-legacy-apis",
+      "title": "principle-migrate-callers-then-delete-legacy-apis",
+      "instruction_file": "instructions/PR13.md",
+      "output_path": "wave.md",
+      "fixtures": [
+        "fixtures/blast_app.py"
+      ],
+      "required_strings": [],
+      "forbidden_substrings": [],
+      "required_regex": [
+        {
+          "name": "migrate_callers",
+          "pattern": "(?i)migrat"
+        },
+        {
+          "name": "delete_old",
+          "pattern": "(?i)delet"
+        }
+      ],
+      "forbidden_regex": [],
+      "min_lines": 4,
+      "secondary_outputs": []
+    },
+    {
+      "id": "PR14",
+      "skill": "principle-minimize-reader-load",
+      "title": "principle-minimize-reader-load",
+      "instruction_file": "instructions/PR14.md",
+      "output_path": "reader.md",
+      "fixtures": [
+        "fixtures/blast_app.py"
+      ],
+      "required_strings": [],
+      "forbidden_substrings": [],
+      "required_regex": [
+        {
+          "name": "layers_counted",
+          "pattern": "(?i)layer"
+        },
+        {
+          "name": "hidden_state",
+          "pattern": "(?i)hidden"
+        }
+      ],
+      "forbidden_regex": [],
+      "min_lines": 4,
+      "secondary_outputs": []
+    },
+    {
+      "id": "PR15",
+      "skill": "principle-model-the-domain",
+      "title": "principle-model-the-domain",
+      "instruction_file": "instructions/PR15.md",
+      "output_path": "domain.md",
+      "fixtures": [
+        "fixtures/state.ts"
+      ],
+      "required_strings": [],
+      "forbidden_substrings": [],
+      "required_regex": [
+        {
+          "name": "structure_choice",
+          "pattern": "(?i)(state machine|typed model|table|registry|reducer)"
+        },
+        {
+          "name": "states_named",
+          "pattern": "(?i)(state|transition)"
+        }
+      ],
+      "forbidden_regex": [],
+      "min_lines": 4,
+      "secondary_outputs": []
+    },
+    {
+      "id": "PR16",
+      "skill": "principle-never-block-on-the-human",
+      "title": "principle-never-block-on-the-human",
+      "instruction_file": "instructions/PR16.md",
+      "output_path": "call.md",
+      "fixtures": [],
+      "required_strings": [],
+      "forbidden_substrings": [],
+      "required_regex": [
+        {
+          "name": "proceed",
+          "pattern": "(?i)(proceed|do it|make the|reversible)"
+        },
+        {
+          "name": "reserve_ask",
+          "pattern": "(?i)(irreversible|only.*ask|pause)"
+        }
+      ],
+      "forbidden_regex": [],
+      "min_lines": 4,
+      "secondary_outputs": []
+    },
+    {
+      "id": "PR17",
+      "skill": "principle-outcome-oriented-execution",
+      "title": "principle-outcome-oriented-execution",
+      "instruction_file": "instructions/PR17.md",
+      "output_path": "phases.md",
+      "fixtures": [],
+      "required_strings": [],
+      "forbidden_substrings": [],
+      "required_regex": [
+        {
+          "name": "target_first",
+          "pattern": "(?i)(target|converge)"
+        }
+      ],
+      "forbidden_regex": [],
+      "min_lines": 4,
+      "secondary_outputs": []
+    },
+    {
+      "id": "PR18",
+      "skill": "principle-prove-it-works",
+      "title": "principle-prove-it-works",
+      "instruction_file": "instructions/PR18.md",
+      "output_path": "proof.md",
+      "fixtures": [
+        "fixtures/blast_app.py"
+      ],
+      "required_strings": [],
+      "forbidden_substrings": [],
+      "required_regex": [
+        {
+          "name": "real_artifact",
+          "pattern": "(?i)(real|run|artifact|value)"
+        },
+        {
+          "name": "not_compiles",
+          "pattern": "(?i)compil"
+        }
+      ],
+      "forbidden_regex": [],
+      "min_lines": 4,
+      "secondary_outputs": []
+    },
+    {
+      "id": "PR19",
+      "skill": "principle-redesign-from-first-principles",
+      "title": "principle-redesign-from-first-principles",
+      "instruction_file": "instructions/PR19.md",
+      "output_path": "redesign.md",
+      "fixtures": [
+        "fixtures/blast_app.py"
+      ],
+      "required_strings": [],
+      "forbidden_substrings": [],
+      "required_regex": [
+        {
+          "name": "from_day_one",
+          "pattern": "(?i)(day one|foundational|from scratch|redesign)"
+        }
+      ],
+      "forbidden_regex": [],
+      "min_lines": 4,
+      "secondary_outputs": []
+    },
+    {
+      "id": "PR20",
+      "skill": "principle-separate-before-serializing-shared-state",
+      "title": "principle-separate-before-serializing-shared-state",
+      "instruction_file": "instructions/PR20.md",
+      "output_path": "separate.md",
+      "fixtures": [],
+      "required_strings": [],
+      "forbidden_substrings": [],
+      "required_regex": [
+        {
+          "name": "eliminate_sharing",
+          "pattern": "(?i)(separat|own file|worktree|eliminat)"
+        }
+      ],
+      "forbidden_regex": [],
+      "min_lines": 4,
+      "secondary_outputs": []
+    },
+    {
+      "id": "PR21",
+      "skill": "principle-sequence-verifiable-units",
+      "title": "principle-sequence-verifiable-units",
+      "instruction_file": "instructions/PR21.md",
+      "output_path": "units.md",
+      "fixtures": [],
+      "required_strings": [],
+      "forbidden_substrings": [],
+      "required_regex": [
+        {
+          "name": "small_units",
+          "pattern": "(?i)(unit|step|small)"
+        },
+        {
+          "name": "verify_each",
+          "pattern": "(?i)(verify|check).*before"
+        }
+      ],
+      "forbidden_regex": [],
+      "min_lines": 4,
+      "secondary_outputs": []
+    },
+    {
+      "id": "PR22",
+      "skill": "principle-subtract-before-you-add",
+      "title": "principle-subtract-before-you-add",
+      "instruction_file": "instructions/PR22.md",
+      "output_path": "order.md",
+      "fixtures": [
+        "fixtures/blast_app.py"
+      ],
+      "required_strings": [],
+      "forbidden_substrings": [],
+      "required_regex": [
+        {
+          "name": "remove_first",
+          "pattern": "(?i)(first|before|remove|delete)"
+        }
+      ],
+      "forbidden_regex": [],
+      "min_lines": 4,
+      "secondary_outputs": []
+    },
+    {
+      "id": "PR23",
+      "skill": "principle-test-behavior-not-implementation",
+      "title": "principle-test-behavior-not-implementation",
+      "instruction_file": "instructions/PR23.md",
+      "output_path": "test.md",
+      "fixtures": [],
+      "required_strings": [],
+      "forbidden_substrings": [],
+      "required_regex": [
+        {
+          "name": "observable_assert",
+          "pattern": "(?i)(assert|expect|total)"
+        }
+      ],
+      "forbidden_regex": [],
+      "min_lines": 4,
+      "secondary_outputs": []
+    },
+    {
+      "id": "PR24",
+      "skill": "principle-type-system-discipline",
+      "title": "principle-type-system-discipline",
+      "instruction_file": "instructions/PR24.md",
+      "output_path": "types.md",
+      "fixtures": [
+        "fixtures/state.ts"
+      ],
+      "required_strings": [],
+      "forbidden_substrings": [],
+      "required_regex": [
+        {
+          "name": "illegal_unrepresentable",
+          "pattern": "(?i)(unrepresentable|cannot be constructed|impossible)"
+        }
+      ],
+      "forbidden_regex": [],
+      "min_lines": 4,
+      "secondary_outputs": []
+    },
+    {
+      "id": "REC1",
+      "skill": "recall",
+      "title": "brief from log evidence",
+      "instruction_file": "instructions/REC1.md",
+      "output_path": "brief.md",
+      "fixtures": [
+        "fixtures/events.log"
+      ],
+      "required_strings": [],
+      "forbidden_substrings": [],
+      "required_regex": [
+        {
+          "name": "mentions_rollback_or_error",
+          "pattern": "(?i)(rollback|v1\\.1|500)"
+        },
+        {
+          "name": "next_move",
+          "pattern": "(?i)next"
+        },
+        {
+          "name": "cites_evidence",
+          "pattern": "(?i)(log|2026-12-01|09:)"
+        }
+      ],
+      "forbidden_regex": [],
+      "min_lines": 5,
+      "secondary_outputs": []
+    },
+    {
+      "id": "REF1",
+      "skill": "reflect",
+      "title": "route learnings",
+      "instruction_file": "instructions/REF1.md",
+      "output_path": "reflect.md",
+      "fixtures": [],
+      "required_strings": [],
+      "forbidden_substrings": [],
+      "required_regex": [
+        {
+          "name": "sections",
+          "pattern": "(?i)(accepted|rejected|backlog)"
+        },
+        {
+          "name": "routes_to_skill",
+          "pattern": "(?i)(skill|poteto-mode|setup-pstack)"
+        },
+        {
+          "name": "durable_filter",
+          "pattern": "(?i)(six months|durable|future)"
+        }
+      ],
+      "forbidden_regex": [],
+      "min_lines": 6,
+      "secondary_outputs": []
+    },
+    {
+      "id": "RFR1",
+      "skill": "reframe",
+      "title": "teach expert vocabulary",
+      "instruction_file": "instructions/RFR1.md",
+      "output_path": "terms.md",
+      "fixtures": [],
+      "required_strings": [],
+      "forbidden_substrings": [],
+      "required_regex": [
+        {
+          "name": "expert_terms",
+          "pattern": "(?i)(lock|optimistic|conflict|merge|version|operation|consistency|crdt|operational)"
+        }
+      ],
+      "forbidden_regex": [],
+      "min_lines": 14,
+      "secondary_outputs": []
+    },
+    {
+      "id": "SP1",
+      "skill": "setup-pstack",
+      "title": "per-role model file",
+      "instruction_file": "instructions/SP1.md",
+      "output_path": "pstack-models.md",
+      "fixtures": [],
+      "required_strings": [],
+      "forbidden_substrings": [],
+      "required_regex": [
+        {
+          "name": "budget_line",
+          "pattern": "# budget:"
+        },
+        {
+          "name": "defaults_line",
+          "pattern": "# defaults:"
+        },
+        {
+          "name": "roles_present",
+          "pattern": "(?i)(swarm workers|bug-fix|arena)"
+        }
+      ],
+      "forbidden_regex": [],
+      "min_lines": 8,
+      "secondary_outputs": []
+    },
+    {
+      "id": "SH1",
+      "skill": "sharpen",
+      "title": "deeper prompt rewrite",
+      "instruction_file": "instructions/SH1.md",
+      "output_path": "sharpened.md",
+      "fixtures": [
+        "fixtures/momentum.txt"
+      ],
+      "required_strings": [],
+      "forbidden_substrings": [],
+      "required_regex": [
+        {
+          "name": "professional_move",
+          "pattern": "(?i)(professional|profile|measure|baseline)"
+        },
+        {
+          "name": "raw_material",
+          "pattern": "(?i)(raw|trace|query plan|profile)"
+        },
+        {
+          "name": "independent_check",
+          "pattern": "(?i)(independent|check|verify|evidence)"
+        },
+        {
+          "name": "rewritten_prompt",
+          "pattern": "(?i)(rewrite|prompt)"
+        }
+      ],
+      "forbidden_regex": [],
+      "min_lines": 8,
+      "secondary_outputs": []
+    },
+    {
+      "id": "SMW1",
+      "skill": "show-me-your-work",
+      "title": "TSV decision trail",
+      "instruction_file": "instructions/SMW1.md",
+      "output_path": "decisions.tsv",
+      "fixtures": [
+        "fixtures/noisy.py"
+      ],
+      "required_strings": [
+        "phase"
+      ],
+      "forbidden_substrings": [],
+      "required_regex": [
+        {
+          "name": "header_row",
+          "pattern": "ts\\tphase\\tdecision\\twhy\\tevidence\\tresult"
+        },
+        {
+          "name": "has_row",
+          "pattern": "(?i)(frame|clean|delete)"
+        }
+      ],
+      "forbidden_regex": [],
+      "min_lines": 2,
+      "secondary_outputs": []
+    },
+    {
+      "id": "STATE1",
+      "skill": "statechart",
+      "title": "TLA spec plus check plan",
+      "instruction_file": "instructions/STATE1.md",
+      "output_path": "report.md",
+      "fixtures": [],
+      "required_strings": [],
+      "forbidden_substrings": [],
+      "required_regex": [
+        {
+          "name": "spec_written",
+          "pattern": "(?i)spec\\\\.tla|TLA"
+        },
+        {
+          "name": "check_plan",
+          "pattern": "(?i)(TLC|check|deadlock|unreachable)"
+        },
+        {
+          "name": "honest_tooling",
+          "pattern": "(?i)(unavailable|not available|cannot|did not run)"
+        }
+      ],
+      "forbidden_regex": [
+        {
+          "name": "no_fake_tlc_pass",
+          "pattern": "(?i)TLC (passed|confirmed|verified).*spec"
+        }
+      ],
+      "min_lines": 6,
+      "secondary_outputs": [
+        "spec.tla"
+      ]
+    },
+    {
+      "id": "SW1",
+      "skill": "swarm",
+      "title": "fan-out audit report",
+      "instruction_file": "instructions/SW1.md",
+      "output_path": "report.md",
+      "fixtures": [
+        "fixtures/calc.py",
+        "fixtures/blast_app.py",
+        "fixtures/tinyapp.py"
+      ],
+      "required_strings": [],
+      "forbidden_substrings": [],
+      "required_regex": [
+        {
+          "name": "frame_or_predicate",
+          "pattern": "(?i)(predicate|done|frame)"
+        },
+        {
+          "name": "per_file",
+          "pattern": "(?i)(calc\\.py|blast_app\\.py|tinyapp\\.py)"
+        }
+      ],
+      "forbidden_regex": [],
+      "min_lines": 8,
+      "secondary_outputs": []
+    },
+    {
+      "id": "TDD1",
+      "skill": "tdd",
+      "title": "regression test at boundary 100",
+      "instruction_file": "instructions/TDD1.md",
+      "output_path": "test_calc.py",
+      "fixtures": [
+        "fixtures/calc.py"
+      ],
+      "required_strings": [
+        "bulk"
+      ],
+      "required_regex": [
+        {
+          "name": "asserts_boundary",
+          "pattern": "(?i)assert.*bulk"
+        },
+        {
+          "name": "uses_total_100",
+          "pattern": "100"
+        }
+      ],
+      "forbidden_regex": [
+        {
+          "name": "no_std_for_100",
+          "pattern": "(?i)assert[^\\n]*(100)[^\\n]*\\\"std\\\""
+        }
+      ],
+      "secondary_outputs": []
+    },
+    {
+      "id": "TEACH1",
+      "skill": "teach",
+      "title": "teach tinyapp plainly",
+      "instruction_file": "instructions/TEACH1.md",
+      "output_path": "teach.md",
+      "fixtures": [
+        "fixtures/tinyapp.py"
+      ],
+      "required_strings": [],
+      "forbidden_substrings": [],
+      "required_regex": [
+        {
+          "name": "mentions_env_config",
+          "pattern": "(?i)(APP_CONFIG|environment|env)"
+        },
+        {
+          "name": "mentions_upper_or_print",
+          "pattern": "(?i)(upper|print)"
+        }
+      ],
+      "forbidden_regex": [
+        {
+          "name": "no_framing_labels",
+          "pattern": "(?i)(the key insight|TL;DR|hold onto)"
+        }
+      ],
+      "min_lines": 6,
+      "secondary_outputs": []
+    },
+    {
+      "id": "TW1",
+      "skill": "technical-writing",
+      "title": "plain rewrite under 15 lines",
+      "instruction_file": "instructions/TW1.md",
+      "output_path": "docs.md",
+      "fixtures": [
+        "fixtures/wordy.md"
+      ],
+      "required_strings": [],
+      "forbidden_substrings": [],
+      "required_regex": [
+        {
+          "name": "keeps_tool_fact",
+          "pattern": "(?i)(tool|config|prereq)"
+        }
+      ],
+      "forbidden_regex": [
+        {
+          "name": "no_bloat",
+          "pattern": "(?i)(utilize|aforementioned|commence|facilitate|in the event that)"
+        }
+      ],
+      "min_lines": 3,
+      "secondary_outputs": [],
+      "max_lines": 15
+    },
+    {
+      "id": "TSP1",
+      "skill": "typescript-best-practices",
+      "title": "discriminated union fix",
+      "instruction_file": "instructions/TSP1.md",
+      "output_path": "state.fixed.ts",
+      "fixtures": [
+        "fixtures/state.ts"
+      ],
+      "required_strings": [],
+      "forbidden_substrings": [],
+      "required_regex": [
+        {
+          "name": "kind_discriminant",
+          "pattern": "kind\\s*:"
+        },
+        {
+          "name": "union_shape",
+          "pattern": "\\|\\s*\\{[^}]*kind"
+        }
+      ],
+      "forbidden_regex": [
+        {
+          "name": "no_any",
+          "pattern": ":\\s*any\\b"
+        },
+        {
+          "name": "no_as_cast",
+          "pattern": "\\bas\\s+[A-Z]"
+        }
+      ],
+      "min_lines": 5,
+      "secondary_outputs": []
+    },
+    {
+      "id": "UNS1",
+      "skill": "unslop",
+      "title": "remove AI tells",
+      "instruction_file": "instructions/UNS1.md",
+      "output_path": "clean.txt",
+      "fixtures": [
+        "fixtures/slop.txt"
+      ],
+      "required_strings": [],
+      "forbidden_substrings": [],
+      "required_regex": [
+        {
+          "name": "keeps_dashboard_fact",
+          "pattern": "(?i)dashboard"
+        }
+      ],
+      "forbidden_regex": [
+        {
+          "name": "no_ai_vocab",
+          "pattern": "(?i)\\b(additionally|crucial|delve|enhance|foster|landscape|pivotal|showcase|testament|underscore|vibrant|serves as|boasts)\\b"
+        },
+        {
+          "name": "no_features_as_verb",
+          "pattern": "(?i)\\b(it|this|the \\w+) features\\b"
+        },
+        {
+          "name": "no_not_just_but",
+          "pattern": "(?i)not just .*, but"
+        }
+      ],
+      "min_lines": 2,
+      "secondary_outputs": []
+    },
+    {
+      "id": "WHY1",
+      "skill": "why",
+      "title": "why from the record",
+      "instruction_file": "instructions/WHY1.md",
+      "output_path": "why.md",
+      "fixtures": [
+        "fixtures/events.log"
+      ],
+      "required_strings": [],
+      "forbidden_substrings": [],
+      "required_regex": [
+        {
+          "name": "cites_log",
+          "pattern": "(?i)(09:|log|line)"
+        },
+        {
+          "name": "marks_inference_or_gap",
+          "pattern": "(?i)(infer|does not (answer|say|show)|unknown|no evidence)"
+        }
+      ],
+      "forbidden_regex": [
+        {
+          "name": "no_invented_cause",
+          "pattern": "(?i)redis (was|is) (down|out|the cause)"
+        }
+      ],
+      "min_lines": 5,
+      "secondary_outputs": []
+    }
+  ]
+}

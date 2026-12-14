@@ -1,0 +1,1 @@
+A payments service needs its retry logic rewritten, but nobody agrees on the approach and the change touches three teams. Design the run before any code: write `plan.md` with a falsifiable definition of done, quantified scope, phases in order that each end in a check, and the blockers to clear first. No implementation.

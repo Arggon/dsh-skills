@@ -1,0 +1,5 @@
+2026-12-01T09:00:00Z INFO deploy v1.2 shipped to prod
+2026-12-01T09:05:00Z ERROR checkout 500s start (redis timeout)
+2026-12-01T09:06:00Z ERROR checkout 500s continue
+2026-12-01T09:20:00Z INFO rollback to v1.1 complete
+2026-12-01T09:21:00Z INFO checkout errors stop

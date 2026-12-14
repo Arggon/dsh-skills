@@ -1,0 +1,1 @@
+Explain how this small program works, in `explain.md`. Cover: what starts it, what `load_config` does step by step, what `main` does with the result, and where a config-path change would go. Write for a senior engineer new to this file: architecture and flow first, no line-by-line narration.

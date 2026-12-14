@@ -268,3 +268,16 @@ bash scripts/validate-skills.sh
 MIT for this repository's own material; see `LICENSE`. Upstream and
 third-party material inside `skills/` keeps its original licences and
 notices, shipped beside it.
+
+
+## pstack (60 skills portadas)
+
+pstack v0.15.51 (`cursor/plugins` @ 67f6abc, MIT Lauren Tan) está
+portado y adaptado a DSH en `skills/<name>/` (60 skills con `LICENSE` y
+`NOTICE.md` por skill), `docs/pstack/` (adapter, guía, modelos, benny
+dormante) y `evals/pstack/` (suite ejecutada en DSH headless:
+baseline vs con-skill, 1 tarea por skill). Lever rerunnable:
+`python3 scripts/migrate-pstack.py` (`--check` no escribe).
+Medido: iter0 93.33%/93.33%, iter1 91.67%/86.67%, iter2 91.67%/83.33%
+(with_skill/baseline); delta iter1→iter2 = 0.00pp con control iter3
+estable. Detalle y limitaciones en `evals/pstack/README.md`.

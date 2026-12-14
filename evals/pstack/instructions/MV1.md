@@ -1,0 +1,1 @@
+A project's verification skill has a feature map that may have rotted. Write `audit.md`: the pass you would run — one outcome (clean/changed/blocked), how you locate the target skill, how each feature gets source coverage and live coverage, and the edit scope you would allow yourself. Do not edit product code.

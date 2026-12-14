@@ -1,0 +1,1 @@
+Rewrite `slop.txt` (here) into `clean.txt`, removing AI tells: no trailing -ing phrases adding no fact, no vague attributions, no AI vocabulary (additionally, crucial, delve, enhance, foster, landscape, pivotal, showcase, testament, underscore, vibrant), "is/has" instead of "serves as/boasts/features", no "not just X, but Y". Preserve every fact. One name per thing, repeated.
