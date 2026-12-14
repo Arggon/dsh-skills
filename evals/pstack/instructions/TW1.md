@@ -1,0 +1,1 @@
+Rewrite `wordy.md` (here) as `docs.md`: tired-engineer-first-read standard. Short everyday words, real symbol names kept, one idea per sentence, prerequisites before steps. Keep every fact; cut every word that does no work. Aim under 15 lines.

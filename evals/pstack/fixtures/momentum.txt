@@ -1,0 +1,1 @@
+We need to make the report page faster. It takes about 2 seconds. The team thinks the database query is the problem but nobody has profiled it yet. There is budget for maybe two weeks of work and the release is in three weeks.

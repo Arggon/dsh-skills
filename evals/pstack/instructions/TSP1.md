@@ -1,0 +1,1 @@
+Fix `state.ts` (here) so illegal states cannot be constructed: replace the optional-field bag with a discriminated union on an event/status `kind`, remove `as` casts and `any`, and keep a `bad()`-style example impossible to write. Write the fixed types to `state.fixed.ts`. No code execution needed beyond a syntax sanity read.

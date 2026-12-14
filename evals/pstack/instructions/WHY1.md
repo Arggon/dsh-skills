@@ -1,0 +1,1 @@
+Using only `events.log` (here) as the record, write `why.md`: why did checkout errors happen and why did they stop? Cite the log lines as evidence, mark anything you infer as inference, and say plainly what the record does not answer. Do not speculate beyond the log.

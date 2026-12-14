@@ -1,0 +1,1 @@
+Teach a senior engineer new to `tinyapp.py` (in this directory) how it works and why it is shaped that way, in `teach.md`: plain definition first, then the flow built up step by step, then the reasons (config via env, read-then-print). Smallest complete answer first; no wall of text; no framing labels like "the key insight".

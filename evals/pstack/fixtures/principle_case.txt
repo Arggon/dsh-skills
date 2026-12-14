@@ -1,0 +1,1 @@
+A checkout retry loop was fixed three times. Each fix added a guard that checked the same stale cart snapshot. All three fixes failed in prod the same way: double-charge on retry. The snapshot was never invalidated before retrying.

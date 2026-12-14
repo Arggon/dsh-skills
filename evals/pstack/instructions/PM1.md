@@ -1,0 +1,1 @@
+Work in poteto style on this: "scroll drifts every 750ms even when idle on the settings page". Write `run.md`: first line restates the goal and the smallest change that meets it; then name the playbook you picked and its steps as a checklist; name each principle that shaped a decision. Do not implement the fix yet.

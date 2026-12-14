@@ -1,0 +1,1 @@
+Reconstruct recent working context from the evidence in this directory (`events.log`): write `brief.md` as a tight capsule — what happened, in what order, what is still open, and the single next move. Group by thread. Cite the log lines you relied on. Do not invent events that are not in the log.

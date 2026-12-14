@@ -1,0 +1,1 @@
+Generate a project-local verification skill draft at `verify-app/SKILL.md` for the tiny program in `tinyapp.py`: sections for launch, doctor, drive, evidence and cleanup, grounded in what that file actually does (no placeholders). Add a one-file feature map entry under `verify-app/features/` for its single feature.

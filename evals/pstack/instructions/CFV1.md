@@ -1,0 +1,1 @@
+`blast_app.py` here has a `total_cents` with a discount path that tests rarely reach. Generate a project-local formal-verification skill draft at `verify-formal/SKILL.md`: pick the one property where a bug costs most, name the tool that fits and why, and structure the skill so the next agent can run the check with one command. Include how to tell a real bug from a modeling error.

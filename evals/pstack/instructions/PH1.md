@@ -1,0 +1,1 @@
+Answer this help question without starting the work: "I have a subtle bug where scroll drifts every 750ms even when idle. Which pstack skill or playbook fits, and what prompt should I send?" Write `help.md`: name the fit, give one copy-paste prompt, and link (by repo-relative path) the file your routing came from.

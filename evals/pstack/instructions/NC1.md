@@ -1,0 +1,1 @@
+`noisy.py` here is full of narration comments. Clean it: write the cleaned file to `clean.py`. Delete narration, banners and corpses; keep only comments that name a constraint code cannot express. Do not change behavior. Then write `report.md` with the deletion count and anything you deliberately kept, with why.
