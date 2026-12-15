@@ -551,9 +551,19 @@ async function applyPstackRole(ctx, repoRoot, role, models) {
   if (!Array.isArray(models) || models.length === 0) failRemote(`role "${role}" needs at least one model`)
   const state = await readPstackState(ctx, repoRoot)
   const detected = state.models
-  const values = models.map((value) => validateModelValue(value, detected))
-  const kind = PSTACK_ROLE_KIND[role]
   const existing = state.roles[role]?.models ?? []
+  // Only seats whose value actually changes are validated. The panel sends
+  // the whole list back (new head + untouched seats), and stored seats can
+  // legitimately hold upstream slugs this host no longer exposes; revalidating
+  // them blocked every pick in the role (e.g. choosing inherit-parent in
+  // arena runners failed on a stale claude-opus seat). Unchanged seats pass
+  // through verbatim; pstack skills already map or drop unexposed slugs when
+  // they spawn (see docs/pstack/dsh-adapter.md).
+  const values = models.map((value, i) => {
+    const v = typeof value === 'string' ? value.trim() : value
+    return typeof v === 'string' && v === existing[i] ? v : validateModelValue(value, detected)
+  })
+  const kind = PSTACK_ROLE_KIND[role]
   let next
   if (kind === 'single') {
     next = [values[0]]
