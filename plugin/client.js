@@ -89,7 +89,7 @@ window.__ModuleLoader__.load({
         background: 'var(--dsw-alias-bg-layer-1)', fontSize: 13,
       },
       // Two lines max in the list; the full text stays in the title tooltip.
-      // Keeps the 75 rows scannable.
+      // Keeps the 60 rows scannable.
       skillDescription: {
         color: 'var(--dsw-alias-label-secondary)', fontSize: 12, lineHeight: 1.45,
         display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical',

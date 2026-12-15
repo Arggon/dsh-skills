@@ -26,6 +26,7 @@ async function makeRepo() {
   const root = await mkdtemp(path.join(tmpdir(), 'pstack-role-'))
   await mkdir(path.join(root, 'docs', 'pstack'), { recursive: true })
   await mkdir(path.join(root, 'skills', 'poteto-mode'), { recursive: true })
+  await writeFile(path.join(root, 'skills', 'poteto-mode', 'LICENSE'), 'MIT\n')
   await writeFile(path.join(root, 'docs', 'pstack', 'pstack-models.md'), [
     '# defaults: 3',
     '# budget: large (xhigh)',
