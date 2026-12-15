@@ -83,6 +83,18 @@ window.__ModuleLoader__.load({
         padding: '6px 10px', borderRadius: 'var(--dsw-radius-md)',
         background: 'var(--dsw-alias-bg-layer-1)', fontSize: 13,
       },
+      skillItem: {
+        display: 'flex', flexDirection: 'column', gap: 4, alignItems: 'flex-start',
+        padding: '8px 10px', borderRadius: 'var(--dsw-radius-md)',
+        background: 'var(--dsw-alias-bg-layer-1)', fontSize: 13,
+      },
+      // Two lines max in the list; the full text stays in the title tooltip.
+      // Keeps the 75 rows scannable.
+      skillDescription: {
+        color: 'var(--dsw-alias-label-secondary)', fontSize: 12, lineHeight: 1.45,
+        display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical',
+        overflow: 'hidden',
+      },
       error: { color: 'var(--dsw-alias-state-error-primary)', fontSize: 13 },
       notice: { color: 'var(--dsw-alias-state-success-primary)', fontSize: 13 },
     };
@@ -227,13 +239,23 @@ window.__ModuleLoader__.load({
         : [];
 
       const skillsList = state?.present && state.skills?.length > 0
-        ? h('ul', { style: styles.list }, state.skills.map((name) => h('li', { key: name, style: styles.listItem },
-            h('button', {
-              type: 'button',
-              style: { ...styles.chipButton, fontSize: 13 },
-              onClick: () => onRun(name, `/${name} `),
-            }, `/${name}`),
-          )))
+        ? h('ul', { style: styles.list }, state.skills.map((name) => {
+            // Additive field from the Host. Older Hosts omit it entirely;
+            // the row then renders the name only, exactly as before.
+            const description = typeof state.skillDescriptions?.[name] === 'string'
+              ? state.skillDescriptions[name]
+              : '';
+            return h('li', { key: name, style: styles.skillItem },
+              h('button', {
+                type: 'button',
+                style: { ...styles.chipButton, fontSize: 13 },
+                onClick: () => onRun(name, `/${name} `),
+              }, `/${name}`),
+              description
+                ? h('span', { style: styles.skillDescription, title: description }, description)
+                : null,
+            );
+          }))
         : h('p', { style: styles.muted }, 'No skills found.');
 
       const agentsList = state?.present && state.agents?.length > 0
@@ -273,7 +295,7 @@ window.__ModuleLoader__.load({
             ),
             h('section', { style: styles.section },
               h('h2', { style: styles.sectionTitle }, 'Skills'),
-              h('p', { style: styles.muted }, 'Click a skill to start a Session with its slash command prefilled.'),
+              h('p', { style: styles.muted }, 'Click a skill to start a Session with its slash command prefilled. Hover a description for its full text.'),
               skillsList,
             ),
             h('section', { style: styles.section },
@@ -327,6 +349,10 @@ window.__ModuleLoader__.load({
         })),
         aliases: z.array(z.string()),
         skills: z.array(z.string()),
+        // Optional on purpose: an older Host that does not send descriptions
+        // yet must still validate, and a newer Host field is inert under an
+        // older client. The panel renders name only when the map is absent.
+        skillDescriptions: z.record(z.string(), z.string()).optional(),
         agents: z.array(z.string()),
         version: z.string().nullable(),
       });
