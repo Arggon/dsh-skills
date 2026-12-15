@@ -74,7 +74,19 @@ only way around the rules — by design.
 
 Secret scanning + push protection, Dependabot alerts and security
 updates, private vulnerability reporting (`SECURITY.md` points there),
-automated security fixes. Non-provider (generic) secret patterns were
-left disabled: enabling requires patterns also configured for push
-protection and was not verified for a personal repo; enable in
-Settings → Code security if wanted.
+automated security fixes.
+
+### Non-provider (generic) secret patterns — attempted, platform-gated
+
+Enabling `secret_scanning_non_provider_patterns` was attempted on
+request via `PATCH /repos/Arggon/dsh-skills` (three payload shapes:
+field-only, raw JSON, combined with scanning + push protection).
+GitHub returned HTTP 200 every time and silently ignored the field:
+re-read state stayed `disabled`. The official "Managing security and
+analysis settings" page does not list a generic-patterns toggle for
+public repositories, and the code-security configurations APIs return
+404 for personal accounts. Conclusion (measured, not assumed): this
+toggle is not available to personal-account public repos through the
+API in 2026-12; revisit if GitHub exposes it. Provider-pattern
+scanning and push protection remain enabled and are the effective
+control. `secret_scanning_validity_checks` shows the same behavior.
