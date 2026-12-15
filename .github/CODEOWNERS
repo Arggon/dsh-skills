@@ -1,0 +1,4 @@
+# Only the repository owner can review/merge changes protected by the
+# "Protect main branch" ruleset. Keep this list to the owner: adding
+# other users would let them approve and merge. See docs/security/.
+* @Arggon
