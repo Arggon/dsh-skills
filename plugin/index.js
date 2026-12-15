@@ -471,7 +471,16 @@ async function readPstackState(ctx, repoRoot) {
   let skillNames = []
   try {
     const entries = await readdir(skillsDir, { withFileTypes: true })
-    skillNames = entries.filter((entry) => entry.isDirectory()).map((entry) => entry.name).sort()
+    const dirs = entries.filter((entry) => entry.isDirectory()).map((entry) => entry.name).sort()
+    // The pstack port is exactly the skills carrying an upstream LICENSE
+    // (docs/pstack/README.md); other skills/ dirs are local skills, not pstack.
+    skillNames = (await Promise.all(dirs.map(async (name) => {
+      try {
+        return (await stat(path.join(skillsDir, name, 'LICENSE'))).isFile() ? name : null
+      } catch {
+        return null
+      }
+    }))).filter(Boolean)
   } catch {
     skillNames = []
   }
