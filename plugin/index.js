@@ -79,9 +79,24 @@ function parseFrontmatter(text) {
   const head = text.slice(3, end)
   const fields = {}
   let currentKey = null
+  // Block scalars (`description: >-` followed by indented lines) fold their
+  // indented continuation into one line with single spaces, as YAML does.
+  // Without this the header value stays the literal `>-` and the text is lost.
+  let blockKey = null
+  let blockLines = []
+  const flushBlock = () => {
+    if (blockKey) fields[blockKey] = blockLines.map((line) => line.trim()).filter(Boolean).join(' ')
+    blockKey = null
+    blockLines = []
+  }
   for (const rawLine of head.split(/\r?\n/)) {
     const line = rawLine.replace(/\s+$/, '')
     if (!line.trim()) continue
+    if (blockKey && /^\s+/.test(line) && !/^\s+-\s+/.test(line)) {
+      blockLines.push(line)
+      continue
+    }
+    flushBlock()
     const item = line.match(/^\s+-\s+(.*)$/)
     if (item && currentKey) {
       const list = Array.isArray(fields[currentKey]) ? fields[currentKey] : []
@@ -93,6 +108,12 @@ function parseFrontmatter(text) {
     if (!match) continue
     currentKey = match[1]
     const value = match[2].trim()
+    if (/^[>|][+-]?\d*$/.test(value)) {
+      blockKey = currentKey
+      blockLines = []
+      fields[currentKey] = ''
+      continue
+    }
     if (value === '') fields[currentKey] = []
     else if (value.startsWith('[') && value.endsWith(']')) {
       fields[currentKey] = value.slice(1, -1).split(',').map((part) => part.trim().replace(/^["']|["']$/g, '')).filter(Boolean)
@@ -100,9 +121,31 @@ function parseFrontmatter(text) {
       fields[currentKey] = value.replace(/^["']|["']$/g, '')
     }
   }
+  flushBlock()
   let body = text.slice(end + 1).replace(/^\n---[^\n]*\n?/, '')
   body = body.replace(/^\r?\n/, '')
   return { fields, body }
+}
+
+// Description shown next to each skill name in the panel. Read from the
+// frontmatter `description` of SKILL.md; a skill without a readable
+// description simply has no entry and the panel shows only its name.
+async function readSkillDescriptions(skillsDir, skillNames) {
+  const descriptions = {}
+  for (const name of skillNames) {
+    let text
+    try {
+      text = await readFile(path.join(skillsDir, name, 'SKILL.md'), 'utf8')
+    } catch {
+      continue
+    }
+    const parsed = parseFrontmatter(text)
+    const description = parsed?.fields?.description
+    if (typeof description === 'string' && description.trim()) {
+      descriptions[name] = description.trim()
+    }
+  }
+  return descriptions
 }
 
 async function readAgentDefinitions(skillsDir) {
@@ -465,6 +508,10 @@ async function readPstackState(ctx, repoRoot) {
     models: await detectPstackModels(ctx),
     aliases: [...PSTACK_ALIASES],
     skills: skillNames,
+    // Additive on purpose: `skills` stays string[] for every existing
+    // consumer (tool text, panel list, strict client schema). The panel
+    // looks the description up by name; a missing entry renders name only.
+    skillDescriptions: await readSkillDescriptions(skillsDir, skillNames),
     agents,
     version: present ? 'dsh-port' : null,
   }
