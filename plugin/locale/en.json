@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "dsh-skills repository",
+    "description": "Loads every skill in this repository's skills/ directory into all five shipped presets, watches for new skills without a restart, registers skills/<name>/agents/ definitions as launchable subagent presets, and exposes eval suites on demand through the dsh_skills tool.",
+    "detail": "docs/DETAIL.md"
+  }
+}

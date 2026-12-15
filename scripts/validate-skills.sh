@@ -261,6 +261,42 @@ for index in "${!skill_names[@]}"; do
     reasons+=("missing evals directory: evals/$name")
   fi
 
+  # Optional: skills/<name>/agents/<id>.md subagent definitions. When the
+  # directory exists, every file must be a kebab-case id matching its
+  # frontmatter name, with a non-empty body — the same contract the
+  # dsh-skills bundle enforces at registration time.
+  agents_dir="$skills_dir/$name/agents"
+  if [ -d "$agents_dir" ]; then
+    shopt -s nullglob
+    for agent_file in "$agents_dir"/*.md; do
+      agent_base="${agent_file##*/}"
+      agent_rel="skills/$name/agents/$agent_base"
+      agent_id="${agent_base%.md}"
+      if [[ ! "$agent_id" =~ ^[a-z0-9]+(-[a-z0-9]+)*$ ]]; then
+        reasons+=("agents: invalid id '$agent_id' in $agent_rel")
+        continue
+      fi
+      agent_first=$(head -n 1 -- "$agent_file" 2>/dev/null || true)
+      if [ "$agent_first" != '---' ]; then
+        reasons+=("agents: missing opening --- fence in $agent_rel")
+        continue
+      fi
+      agent_fm=$(awk 'NR == 1 && $0 == "---" {in_fm = 1; next} in_fm && $0 == "---" {exit} in_fm {print}' "$agent_file")
+      agent_name=$(printf '%s\n' "$agent_fm" | sed -n 's/^name:[[:space:]]*//p' | head -n 1 | sed -e 's/^[[:space:]]*//' -e 's/[[:space:]]*$//')
+      agent_name=$(strip_outer_quotes "$agent_name")
+      if [ -z "$agent_name" ]; then
+        reasons+=("agents: missing name in $agent_rel")
+      elif [ "$agent_name" != "$agent_id" ]; then
+        reasons+=("agents: name '$agent_name' != file '$agent_id' in $agent_rel")
+      fi
+      agent_body=$(awk 'NR == 1 && $0 == "---" {in_fm = 1; next} in_fm && $0 == "---" {found = 1; next} found {print}' "$agent_file")
+      if ! printf '%s' "$agent_body" | grep -q '[^[:space:]]'; then
+        reasons+=("agents: empty body in $agent_rel")
+      fi
+    done
+    shopt -u nullglob
+  fi
+
   if [ "${#reasons[@]}" -eq 0 ]; then
     printf 'PASS %s\n' "$name"
     passed=$((passed + 1))

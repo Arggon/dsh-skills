@@ -7,8 +7,10 @@ skills, and measure whether a change actually helps before keeping it.
 
 ```text
 skills/<name>/       one skill per directory (SKILL.md + references/, scripts/, resources)
+                     + optional agents/<id>.md launchable subagent definitions
 evals/<name>/        eval suite for a skill: tasks, graders, summaries
 scripts/             repo-level runners (run-evals.sh, eval-skill.py)
+plugin/              DSH bundle (@local/dsh-skills): loads skills/ dynamically
 ```
 
 ## Skill format (assumption)
@@ -35,6 +37,36 @@ convention later, adapt the frontmatter here rather than forking content.
    decisions (exclusions, renamed markers, degraded contracts) below or in
    the skill's own notice files.
 5. Add `evals/<name>/` and commit in small, verifiable steps.
+
+## Loading these skills in DSH
+
+The `plugin/` bundle (`@local/dsh-skills`) mounts this repository's
+`skills/` into every shipped Web preset (`standard`, `chat`, `ptc`,
+`minimal`, `cordis`) through `dsh-skill-filesystem`'s `customSkillDirs`,
+with the provider's watcher on: creating `skills/<name>/SKILL.md` makes the
+skill appear in the catalog at the next step, and deleting it retires the
+name — no reinstall, no restart. The repository root outranks
+`~/.agents/skills`, so skills present in both places load from here;
+`references/` and `scripts/` inside each skill resolve relative to the
+skill directory. The bundle also registers a `dsh_skills` tool: list/show
+eval suites, run an eval, and list launchable subagents (below). It never
+copies skills into the profile — `git pull` here is the update path.
+
+Install once from this repo root (then restart DSH, or reload the row in
+Plugins):
+
+- Agent tool: `plugin_manager install_bundle` with target `<this-repo>/plugin`.
+- GUI: **Plugins** → **Add plugin** → local directory `<this-repo>/plugin`.
+
+Verify in a new session: ask for the available skill names — `browse` and
+`design` (repo-only) must appear alongside the `~/.agents/skills` ones.
+Full contract, precedence and limits: `plugin/docs/DETAIL.md`.
+
+Subagents: a skill may ship `skills/<name>/agents/<id>.md` (frontmatter
+`name` matching the file id, optional `description`/`tools`, body = persona
+prompt). Valid definitions register as agent presets `<skill>-<id>` and
+launch with the subagent tools; invalid files are skipped with a warning.
+`scripts/validate-skills.sh` checks the same contract (directory optional).
 
 ## Running evals
 
