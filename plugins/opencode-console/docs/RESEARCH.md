@@ -168,6 +168,13 @@ At capture time (2026-12-17), with the owner sign-in:
   `/inference/anthropic/v1/messages` with that model ID and the route's
   headers returned 200. The free `deepseek-v4.1-flash-free` probe returned
   429 `FreeUsageLimitError`.
+- Selector UI: an isolated DSH instance (scratch `DSH_HOME` and Console data
+  dir, port 3099) opened in an omabox box showed the **OpenCode Console**
+  group with all nine active models in the selector; selecting DeepSeek V4.1
+  Flash 1214 Free there placed the checkmark under that group. Evidence:
+  `docs/evidence/model-selector-console-group.png`. The capture also showed
+  the panel with Go 7% / 98% / 49%, no budgets, and $88.72 / $160.47 spend
+  for 7/30 days; meter and spend values move with usage.
 - Unit suite: `node --test plugins/opencode-console/tests/lib.test.mjs`
   (19 tests, fake Console).
 - Live check: `node plugins/opencode-console/tests/live.mjs` (sanitized

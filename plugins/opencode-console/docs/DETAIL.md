@@ -107,6 +107,12 @@ seconds).
   answered `OK`; its session log records `"provider":"opencode-console"` and
   `"model":"opencode-go/deepseek-v4.1-flash"`. The same model ID returned
   HTTP 200 from Console's Anthropic endpoint with the route's headers.
+- Visual selector check in an isolated omabox validation instance (scratch
+  `DSH_HOME` and Console data dir, port 3099, box Chromium; the user's
+  desktop and profile were not touched): the model selector showed an
+  **OpenCode Console** group with all nine active models, and selecting
+  DeepSeek V4.1 Flash 1214 Free there moved the checkmark to that group's
+  row. Evidence: `docs/evidence/model-selector-console-group.png`.
 - Live check against the signed-in workspace (sanitized output; no token or
   email):
   `node plugins/opencode-console/tests/live.mjs`.
@@ -114,6 +120,7 @@ seconds).
   `docs/evidence/console-panel.png`,
   `docs/evidence/console-panel-models-billing.png`,
   `docs/evidence/composer-chip.png`, and
-  `docs/evidence/sidebar-entry.png`.
+  `docs/evidence/sidebar-entry.png`; the selector group is in
+  `docs/evidence/model-selector-console-group.png`.
 - The full Console feature/API research, including the live values and the
   unverified items, is in `docs/RESEARCH.md`.

@@ -60,7 +60,20 @@ node --test plugins/opencode-console/tests/lib.test.mjs
 The selector route builder is covered together with the existing Console
 snapshot, credential, budget, Go, and usage-CSV tests.
 
-The visual dropdown in the Brave DSH window was not captured at this time
-because that window was on another workspace while the run was verified;
-the live selector reads the same registered route that the headless run
-used.
+4. Visual check in omabox
+-------------------------
+
+To leave the user's desktop and running DSH untouched, an isolated DSH
+instance was started on 127.0.0.1:3099 with its own DSH_HOME and a copy of
+the Console data dir, then opened in a Chromium window inside an omabox box.
+
+  - The model selector showed the group "OpenCode Console" with the nine
+    active models (3 opencode + 6 opencode-go).
+  - Selecting "DeepSeek V4.1 Flash 1214 Free" there put the checkmark on
+    that row under "OpenCode Console", not under the official "Default /
+    OpenCode" group (both groups list a model with that name).
+  - The plugin panel in the same instance showed Go 7% rolling / 98% weekly
+    / 49% monthly, no budget policies, $88.72 (7 days) and $160.47 (30 days),
+    and the active models.
+
+Evidence: docs/evidence/model-selector-console-group.png.
