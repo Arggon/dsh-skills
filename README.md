@@ -11,6 +11,9 @@ skills/<name>/       one skill per directory (SKILL.md + references/, scripts/, 
 evals/<name>/        eval suite for a skill: tasks, graders, summaries
 scripts/             repo-level runners (run-evals.sh, eval-skill.py)
 plugin/              DSH bundle (@local/dsh-skills): loads skills/ dynamically
+plugins/opencode-console/
+                     DSH bundle (@local/dsh-opencode-console): OpenCode Console
+                     usage/models companion UI for the official integration
 ```
 
 ## Skill format (assumption)
@@ -67,6 +70,31 @@ Subagents: a skill may ship `skills/<name>/agents/<id>.md` (frontmatter
 prompt). Valid definitions register as agent presets `<skill>-<id>` and
 launch with the subagent tools; invalid files are skipped with a warning.
 `scripts/validate-skills.sh` checks the same contract (directory optional).
+
+## OpenCode Console usage plugin
+
+`plugins/opencode-console/` (`@local/dsh-opencode-console`) is a companion
+to the official OpenCode Console integration (`npx @opencode/console setup
+deepseek-harness`), which owns the Console sign-in, workspace model routes,
+policies, MCP servers, skills, and instructions. This bundle adds what that
+integration does not show: a composer indicator (OpenCode Go monthly usage,
+or 7-day spend when Go is not subscribed) and an **OpenCode Console**
+sidebar panel with the active models, Go usage meters, budget policies, and
+7- and 30-day spend, plus a link to Console Billing for the prepaid balance
+(the Console API does not expose it).
+
+Install it like the skills bundle:
+
+- Agent tool: `plugin_manager install_bundle` with target
+  `<this-repo>/plugins/opencode-console`.
+- GUI: **Plugins** → **Add plugin** → local directory
+  `<this-repo>/plugins/opencode-console`.
+
+The panel reads the same Console sign-in as the official integration
+(`OPENCODE_API_KEY`, or the Console CLI's stored OAuth session, refreshed
+through the CLI when needed). Details, data sources, limits, and the
+Console feature/API research: `plugins/opencode-console/docs/DETAIL.md` and
+`plugins/opencode-console/docs/RESEARCH.md`.
 
 ## Running evals
 

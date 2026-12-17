@@ -1,0 +1,8 @@
+# opencode-console usage companion: reads the sign-in owned by the official
+# @opencode/console CLI plugin and adds what that integration does not show:
+# Go usage meters, budget policies, usage spend, and the active models.
+- insert:
+    - id: opencode-console-panel
+      name: '@local/dsh-opencode-console'
+      config:
+        refreshIntervalMs: 60000
