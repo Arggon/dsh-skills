@@ -9,7 +9,7 @@
  */
 import path from 'node:path'
 import { pathToFileURL } from 'node:url'
-import { clampTtl, fetchConsoleSnapshot } from './lib.js'
+import { buildConsoleRoute, clampTtl, fetchConsoleSnapshot, seedConsoleRoute } from './lib.js'
 
 let CordisService = null
 let bindTypertRemote = null
@@ -52,6 +52,7 @@ try {
 }
 
 const SERVICE = 'opencodeConsoleUsage'
+const ROUTE = 'opencode-console'
 const REMOTE_METHODS = ['snapshot', 'refresh']
 
 function markRemoteMethods(cls) {
@@ -82,6 +83,7 @@ if (CordisService && bindTypertRemote) {
         ? ctx.__opencodeConsoleConfig
         : {}
       this.ttlMs = clampTtl(config.refreshIntervalMs)
+      this.onSnapshot = typeof config.onSnapshot === 'function' ? config.onSnapshot : null
       this.cached = null
       this.cachedAt = 0
       this.inflight = null
@@ -95,6 +97,9 @@ if (CordisService && bindTypertRemote) {
           value: this[method],
         })
       }
+      // Warm the cache and register the Console model route at startup; the
+      // Web UI then sees it without waiting for the first poll.
+      void this.load().catch(() => undefined)
     }
 
     async load() {
@@ -103,6 +108,13 @@ if (CordisService && bindTypertRemote) {
         .then((snapshot) => {
           this.cached = snapshot
           this.cachedAt = Date.now()
+          if (this.onSnapshot !== null) {
+            try {
+              this.onSnapshot(snapshot)
+            } catch {
+              // A route registration failure must not break the usage snapshot.
+            }
+          }
           return snapshot
         })
         .catch((error) => {
@@ -144,8 +156,55 @@ export function apply(ctx, config = {}) {
     return
   }
   if (ctx.get(SERVICE)) return
+  let registration = null
+  let registeredProfile = ''
+  const announce = () => {
+    try {
+      ctx.emit('llm/models-updated', ROUTE)
+    } catch {
+      // The route change itself is still announced through llm/adapters-updated.
+    }
+  }
+  // Additive: the official integration keeps owning `opencode` and
+  // `opencode-go`; this route surfaces the same active Console models under
+  // one "OpenCode Console" selector group through the shared pi-ai adapter,
+  // so the isolated Console credential, request headers, and policies stay
+  // the ones the official plugin installed.
+  const syncRoute = (snapshot) => {
+    const providers = ctx.get('piAiProviders')
+    if (!providers || typeof providers.register !== 'function') return
+    const profile = buildConsoleRoute(snapshot)
+    if (profile === null) return
+    const json = JSON.stringify(profile)
+    try {
+      if (registration === null) {
+        registration = providers.register(ROUTE, profile)
+        registeredProfile = json
+        announce()
+      } else if (json !== registeredProfile) {
+        registration.replace(profile)
+        registeredProfile = json
+        announce()
+      }
+    } catch (error) {
+      ctx.logger?.warn?.(`[opencode-console] couldn't register the Console model route: ${error?.message ?? error}`)
+    }
+  }
+  // Seed the route synchronously from the CLI manifest so the model selector
+  // can offer it from boot; the first live snapshot replaces the seed.
   try {
-    ctx.__opencodeConsoleConfig = { refreshIntervalMs: config.refreshIntervalMs }
+    const providers = ctx.get('piAiProviders')
+    const seed = seedConsoleRoute()
+    if (registration === null && seed !== null && providers && typeof providers.register === 'function') {
+      registration = providers.register(ROUTE, seed)
+      registeredProfile = JSON.stringify(seed)
+      announce()
+    }
+  } catch (error) {
+    ctx.logger?.warn?.(`[opencode-console] couldn't seed the Console model route: ${error?.message ?? error}`)
+  }
+  try {
+    ctx.__opencodeConsoleConfig = { refreshIntervalMs: config.refreshIntervalMs, onSnapshot: syncRoute }
   } catch {
     // A read-only context falls back to the default interval.
   }

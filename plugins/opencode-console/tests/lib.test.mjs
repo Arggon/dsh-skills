@@ -7,6 +7,7 @@ import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 
 import {
+  buildConsoleRoute,
   clampTtl,
   consoleDataRoot,
   fetchConsoleSnapshot,
@@ -17,6 +18,7 @@ import {
   parseCliTokenOutput,
   parseCsv,
   resolveConsoleAuth,
+  seedConsoleRoute,
   summarizeUsageCsv,
 } from '../lib.js'
 
@@ -465,4 +467,63 @@ test('fetchConsoleSnapshot surfaces partial source failures as warnings', async 
     assert.equal(snapshot.availability.models, 'unavailable')
     assert.equal(snapshot.availability.go, 'unavailable')
   })
+})
+
+test('buildConsoleRoute exposes active Console chat models under one selector route', () => {
+  const snapshot = {
+    status: 'ok',
+    server: 'https://console.test/console',
+    providers: normalizeModels(MODELS),
+  }
+  const route = buildConsoleRoute(snapshot)
+  assert.equal(route.displayName, 'OpenCode Console')
+  assert.equal(route.api, 'anthropic-messages')
+  assert.equal(route.baseURL, 'https://console.test/inference/anthropic')
+  assert.equal(route.apiKeyEnv, 'OPENCODE_CONSOLE_TOKEN')
+  assert.equal(route.headers['x-opencode-plugin'], 'dsh-opencode-console/0.2.0')
+  assert.deepEqual(route.models.map((model) => model.id), [
+    'claude-paid',
+    'free-chat',
+    'opencode-go/glm-5.3',
+    'console-openai/gpt-x',
+  ])
+  const free = route.models.find((model) => model.id === 'free-chat')
+  assert.equal(free.name, 'Free Chat')
+  assert.equal(free.contextWindow, 1000000)
+  assert.equal(free.maxTokens, 32000)
+  assert.deepEqual(free.input, ['text'])
+  assert.equal(buildConsoleRoute({ status: 'signed-out' }), null)
+  assert.equal(buildConsoleRoute({ status: 'ok', server: 'https://console.test/console', providers: [] }), null)
+})
+
+test('seedConsoleRoute rebuilds the selector route from the official CLI manifest', async () => {
+  await withHome(async (home) => {
+    const dir = path.join(home, '.local', 'share', 'opencode-console')
+    await mkdir(dir, { recursive: true })
+    await writeFile(path.join(dir, 'deepseek-harness.json'), JSON.stringify({
+      routes: {
+        opencode: {
+          baseURL: 'https://console.test/inference/anthropic',
+          models: [{ id: 'm1', name: 'M1', contextWindow: 10, maxTokens: 5, input: ['text'] }],
+        },
+        'opencode-go': {
+          baseURL: 'https://console.test/inference/anthropic',
+          models: [{ id: 'opencode-go/g1', name: 'G1' }],
+        },
+        'console-acme': {
+          baseURL: 'https://console.test/inference/custom/x',
+          models: [{ id: 'raw', name: 'Raw' }],
+        },
+      },
+    }))
+    const route = seedConsoleRoute({ HOME: home }, home)
+    assert.equal(route.displayName, 'OpenCode Console')
+    assert.equal(route.baseURL, 'https://console.test/inference/anthropic')
+    assert.equal(route.apiKeyEnv, 'OPENCODE_CONSOLE_TOKEN')
+    assert.deepEqual(route.models.map((model) => model.id), ['m1', 'opencode-go/g1', 'console-acme/raw'])
+    assert.equal(route.models[0].contextWindow, 10)
+    assert.equal(route.models[0].maxTokens, 5)
+    assert.deepEqual(route.models[0].input, ['text'])
+  })
+  assert.equal(seedConsoleRoute({ HOME: '/nonexistent' }, '/nonexistent'), null)
 })

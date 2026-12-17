@@ -130,6 +130,16 @@ official plugin. It reads the same sign-in and Console API:
   `conversation.input.left` beside the composer controls. Clicking the chip
   opens the panel. English and Spanish dictionaries are registered through
   the Client locale service. No Host page or iframe is used.
+- **Model selector route.** The Host also registers an additive pi-ai route
+  `opencode-console` ("OpenCode Console") through `ctx.piAiProviders`, with
+  every active Console chat model: `opencode` models keep raw IDs,
+  `opencode-go`/`console-*` models use `<provider>/<model>`. It uses
+  `<Console origin>/inference/anthropic`, `apiKeyEnv: OPENCODE_CONSOLE_TOKEN`
+  and the `x-opencode-plugin` header (so the official plugin resolves the
+  isolated credential and adds `x-opencode-session`). It is seeded from the
+  CLI's `deepseek-harness.json` manifest at boot and replaced by each live
+  snapshot, announcing `llm/models-updated`. The official `opencode` and
+  `opencode-go` routes are not touched.
 
 States handled: signed out (hint to run the Console setup/login), expired
 session, unreachable Console, per-source failures (`warnings` plus a
@@ -151,8 +161,15 @@ At capture time (2026-12-17), with the owner sign-in:
   active models), `console-panel-models-billing.png` (all active models and
   the Billing link), `composer-chip.png` (composer indicator), and
   `sidebar-entry.png` (sidebar entry).
+- Selector route: a headless DSH run (temporary `--patch` overlay setting
+  `agent-default-model` to `opencode-console/opencode-go/deepseek-v4.1-flash`)
+  answered `OK`; its session log records `"provider":"opencode-console"` and
+  `"model":"opencode-go/deepseek-v4.1-flash"`. A direct probe of
+  `/inference/anthropic/v1/messages` with that model ID and the route's
+  headers returned 200. The free `deepseek-v4.1-flash-free` probe returned
+  429 `FreeUsageLimitError`.
 - Unit suite: `node --test plugins/opencode-console/tests/lib.test.mjs`
-  (17 tests, fake Console).
+  (19 tests, fake Console).
 - Live check: `node plugins/opencode-console/tests/live.mjs` (sanitized
   snapshot; no token/email printed).
 
@@ -169,3 +186,8 @@ At capture time (2026-12-17), with the owner sign-in:
   but are not documented public API; their stability is not guaranteed.
 - Usage export excludes web search spend, and its totals reflect the UTC days
   returned by Console.
+- Workspace provider policies are evaluated by the official plugin against
+  the request's provider id; the additive route's id is `opencode-console`
+  rather than `opencode`/`opencode-go`, so existing provider rules written
+  for those IDs do not automatically apply to it. Server-side budgets, Go
+  limits, and model access still apply.

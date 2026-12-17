@@ -7,6 +7,7 @@
  * ever logged or returned to the client.
  */
 import { execFile } from 'node:child_process'
+import { readFileSync } from 'node:fs'
 import { access, readFile } from 'node:fs/promises'
 import os from 'node:os'
 import path from 'node:path'
@@ -14,7 +15,7 @@ import { promisify } from 'node:util'
 
 const execFileAsync = promisify(execFile)
 
-export const VERSION = '0.1.0'
+export const VERSION = '0.2.0'
 export const DEFAULT_SERVER = 'https://opencode.ai/console'
 export const DEFAULT_TTL_MS = 60_000
 const REFRESH_MARGIN_MS = 5 * 60_000
@@ -405,6 +406,97 @@ export function summarizeUsageCsv(text) {
     cacheReadTokens,
     days: [...days.values()].sort((a, b) => a.day.localeCompare(b.day)),
     models: [...models.values()].sort((a, b) => b.cost - a.cost || b.requests - a.requests).slice(0, 8),
+  }
+}
+
+/**
+ * The pi-ai provider route that exposes every active Console chat model under
+ * one DSH group. `opencode` models keep their raw IDs; other Console providers
+ * use `<provider>/<model>`, the same convention the official Console DSH
+ * integration uses on its mixed-protocol route.
+ */
+export function buildConsoleRoute(snapshot) {
+  if (!snapshot || snapshot.status !== 'ok' || !Array.isArray(snapshot.providers)) return null
+  let origin = 'https://opencode.ai'
+  try {
+    origin = new URL(snapshot.server).origin
+  } catch {
+    // Keep the default origin for a malformed server value.
+  }
+  const models = []
+  const seen = new Set()
+  for (const provider of snapshot.providers) {
+    if (!provider || typeof provider.id !== 'string') continue
+    for (const model of provider.models ?? []) {
+      if (!model || typeof model.id !== 'string') continue
+      const id = provider.id === 'opencode' ? model.id : `${provider.id}/${model.id}`
+      if (seen.has(id)) continue
+      seen.add(id)
+      const entry = { id }
+      if (typeof model.name === 'string' && model.name) entry.name = model.name
+      if (typeof model.contextWindow === 'number') entry.contextWindow = model.contextWindow
+      if (typeof model.maxTokens === 'number') entry.maxTokens = model.maxTokens
+      if (Array.isArray(model.input) && model.input.length > 0) entry.input = model.input
+      models.push(entry)
+    }
+  }
+  if (models.length === 0) return null
+  return {
+    displayName: 'OpenCode Console',
+    api: 'anthropic-messages',
+    baseURL: `${origin}/inference/anthropic`,
+    apiKeyEnv: 'OPENCODE_CONSOLE_TOKEN',
+    headers: { 'x-opencode-plugin': `dsh-opencode-console/${VERSION}` },
+    models,
+  }
+}
+
+/**
+ * Seed the "OpenCode Console" route from the official CLI's last synced
+ * manifest, so the selector has models from boot, before the first live
+ * Console request finishes. The live snapshot replaces this profile later.
+ */
+export function seedConsoleRoute(env = process.env, home = env.HOME || os.homedir()) {
+  try {
+    const manifest = JSON.parse(readFileSync(path.join(consoleDataRoot(env, home), 'deepseek-harness.json'), 'utf8'))
+    const routes = manifest?.routes
+    if (!routes || typeof routes !== 'object' || Array.isArray(routes)) return null
+    const models = []
+    const seen = new Set()
+    let origin = 'https://opencode.ai'
+    for (const [providerId, route] of Object.entries(routes)) {
+      if (!route || typeof route !== 'object') continue
+      if (typeof route.baseURL === 'string') {
+        try {
+          origin = new URL(route.baseURL).origin
+        } catch {
+          // Keep the default origin for a malformed route endpoint.
+        }
+      }
+      for (const model of Array.isArray(route.models) ? route.models : []) {
+        if (!model || typeof model.id !== 'string' || !model.id) continue
+        const id = providerId === 'opencode' ? model.id : (model.id.startsWith(`${providerId}/`) ? model.id : `${providerId}/${model.id}`)
+        if (seen.has(id)) continue
+        seen.add(id)
+        const entry = { id }
+        if (typeof model.name === 'string' && model.name) entry.name = model.name
+        if (typeof model.contextWindow === 'number') entry.contextWindow = model.contextWindow
+        if (typeof model.maxTokens === 'number') entry.maxTokens = model.maxTokens
+        if (Array.isArray(model.input) && model.input.length > 0) entry.input = model.input
+        models.push(entry)
+      }
+    }
+    if (models.length === 0) return null
+    return {
+      displayName: 'OpenCode Console',
+      api: 'anthropic-messages',
+      baseURL: `${origin}/inference/anthropic`,
+      apiKeyEnv: 'OPENCODE_CONSOLE_TOKEN',
+      headers: { 'x-opencode-plugin': `dsh-opencode-console/${VERSION}` },
+      models,
+    }
+  } catch {
+    return null
   }
 }
 

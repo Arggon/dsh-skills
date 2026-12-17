@@ -83,6 +83,11 @@ sidebar panel with the active models, Go usage meters, budget policies, and
 7- and 30-day spend, plus a link to Console Billing for the prepaid balance
 (the Console API does not expose it).
 
+It also adds an **OpenCode Console** group to the composer's model selector
+with the workspace's active chat models (plus Console-managed provider
+connections). This is additive: the official `opencode` and `opencode-go`
+groups and the current default model stay as they are.
+
 Install it like the skills bundle:
 
 - Agent tool: `plugin_manager install_bundle` with target

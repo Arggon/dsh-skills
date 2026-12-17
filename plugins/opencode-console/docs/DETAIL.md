@@ -19,6 +19,14 @@ sign-in and adds the part that integration does not show:
   card rather than shown as empty.
 - **Open Console.** Links to the workspace's Activity page, where Console
   Billing shows the prepaid credit balance.
+- **Model selector group.** An additive pi-ai route, `opencode-console`
+  ("OpenCode Console"), offers every active Console chat model in the
+  composer's model selector beside the official `opencode` and `opencode-go`
+  groups, which stay untouched. Models from the `opencode` provider keep
+  their IDs; `opencode-go` and `console-*` connection models use
+  `<provider>/<model>`, the same convention the official integration uses on
+  its mixed-protocol route. The route is seeded from the CLI's last synced
+  manifest at boot and replaced by each live Console snapshot.
 
 ## Data sources
 
@@ -42,6 +50,14 @@ cross-process lock.
 The snapshot is cached in the Host for the configured interval (default 60
 seconds) and the panel refreshes on the same cadence.
 
+The `opencode-console` route uses the official integration's Console
+gateway (`<Console origin>/inference/anthropic`), its isolated
+`OPENCODE_CONSOLE_TOKEN` credential, and the `x-opencode-plugin` header (the
+official plugin then adds `x-opencode-session`). Registering the route
+through the shared `piAiProviders` service means the existing adapter,
+credential realm, and request headers serve it; no duplicate adapter is
+created. Model updates replace the profile and announce `llm/models-updated`.
+
 ## Limits
 
 - **Prepaid credit balance is not an API value.** The public Console API
@@ -54,6 +70,15 @@ seconds) and the panel refreshes on the same cadence.
 - **The official plugin remains required** for the Console sign-in at
   runtime (its credentials service answers `OPENCODE_CONSOLE_TOKEN`) and for
   policy enforcement, MCP, skills, instructions, and watches.
+- **Policies and the new route.** The official plugin evaluates workspace
+  provider rules against the request's provider id; that id is now
+  `opencode-console` for the additive route, so rules written for
+  `opencode`/`opencode-go` do not automatically cover it. Console's
+  server-side model access, budgets, and Go limits still apply. This
+  workspace has no workspace policies.
+- **Free-tier models** are listed like the official routes, but Console
+  limits their use outside OpenCode (the live probe returned `429
+  FreeUsageLimitError`); paid/Go models work.
 - The plugin runs no timers in the Host beyond the request cache; the panel
   and the composer chip poll only while mounted and clear their interval on
   unmount.
@@ -74,9 +99,14 @@ seconds).
 ## Verification
 
 - Unit tests (fake Console, no network):
-  `node --test plugins/opencode-console/tests/lib.test.mjs` — 17 tests
+  `node --test plugins/opencode-console/tests/lib.test.mjs` — 19 tests
   covering credential resolution, model/budget/Go normalization, CSV
-  aggregation, and snapshot assembly.
+  aggregation, snapshot assembly, and the selector route.
+- End-to-end: a headless DSH run with a temporary `--patch` overlay setting
+  `agent-default-model` to `opencode-console/opencode-go/deepseek-v4.1-flash`
+  answered `OK`; its session log records `"provider":"opencode-console"` and
+  `"model":"opencode-go/deepseek-v4.1-flash"`. The same model ID returned
+  HTTP 200 from Console's Anthropic endpoint with the route's headers.
 - Live check against the signed-in workspace (sanitized output; no token or
   email):
   `node plugins/opencode-console/tests/live.mjs`.
