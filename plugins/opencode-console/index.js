@@ -9,7 +9,7 @@
  */
 import path from 'node:path'
 import { pathToFileURL } from 'node:url'
-import { buildConsoleRoute, clampTtl, fetchConsoleSnapshot, seedConsoleRoute } from './lib.js'
+import { buildConsoleRoute, clampTtl, fetchConsoleSnapshot, seedConsoleRoute, writeConsoleRouteCache } from './lib.js'
 
 let CordisService = null
 let bindTypertRemote = null
@@ -175,6 +175,7 @@ export function apply(ctx, config = {}) {
     if (!providers || typeof providers.register !== 'function') return
     const profile = buildConsoleRoute(snapshot)
     if (profile === null) return
+    void writeConsoleRouteCache(profile).catch(() => undefined)
     const json = JSON.stringify(profile)
     try {
       if (registration === null) {

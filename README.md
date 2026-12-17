@@ -86,7 +86,8 @@ sidebar panel with the active models, Go usage meters, budget policies, and
 It also adds an **OpenCode Console** group to the composer's model selector
 with the workspace's active chat models (plus Console-managed provider
 connections). This is additive: the official `opencode` and `opencode-go`
-groups and the current default model stay as they are.
+groups and the current default model stay as they are. Each model's thinking
+levels from Console appear as the selector's **Effort** menu and in the panel.
 
 Install it like the skills bundle:
 

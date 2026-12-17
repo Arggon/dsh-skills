@@ -3,13 +3,14 @@
 // Run: node --test plugins/opencode-console/tests/lib.test.mjs
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises'
+import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 
 import {
   buildConsoleRoute,
   clampTtl,
   consoleDataRoot,
+  consoleReasoningEfforts,
   fetchConsoleSnapshot,
   normalizeBudgets,
   normalizeGoUsage,
@@ -20,6 +21,8 @@ import {
   resolveConsoleAuth,
   seedConsoleRoute,
   summarizeUsageCsv,
+  VERSION,
+  writeConsoleRouteCache,
 } from '../lib.js'
 
 const TMP_BASE = path.join(import.meta.dirname, '.tmp')
@@ -60,7 +63,7 @@ const MODELS = {
         type: 'chat',
         id: 'claude-paid',
         name: 'Claude Paid',
-        capabilities: { tools: { supported: true }, reasoning: { supported: true, effort: ['low', 'high'] } },
+        capabilities: { tools: { supported: true }, reasoning: { supported: true, effort: ['none', 'low', 'high', 'turbo'] } },
         modalities: { input: ['text', 'image/png'], output: ['text'] },
         limit: { context: 200000, output: 64000 },
         cost: { text: { input: { price: 3 }, output: { price: 15 } } },
@@ -258,7 +261,7 @@ test('normalizeModels groups providers, keeps usable chat models, and counts the
   assert.equal(paid.maxTokens, 64000)
   assert.deepEqual(paid.input, ['text', 'image'])
   assert.equal(paid.reasoning, true)
-  assert.deepEqual(paid.efforts, ['low', 'high'])
+  assert.deepEqual(paid.efforts, ['none', 'low', 'high', 'turbo'])
   assert.equal(paid.free, false)
 
   const free = opencode.models[1]
@@ -480,7 +483,7 @@ test('buildConsoleRoute exposes active Console chat models under one selector ro
   assert.equal(route.api, 'anthropic-messages')
   assert.equal(route.baseURL, 'https://console.test/inference/anthropic')
   assert.equal(route.apiKeyEnv, 'OPENCODE_CONSOLE_TOKEN')
-  assert.equal(route.headers['x-opencode-plugin'], 'dsh-opencode-console/0.2.0')
+  assert.equal(route.headers['x-opencode-plugin'], `dsh-opencode-console/${VERSION}`)
   assert.deepEqual(route.models.map((model) => model.id), [
     'claude-paid',
     'free-chat',
@@ -492,8 +495,25 @@ test('buildConsoleRoute exposes active Console chat models under one selector ro
   assert.equal(free.contextWindow, 1000000)
   assert.equal(free.maxTokens, 32000)
   assert.deepEqual(free.input, ['text'])
+  assert.equal(free.reasoningEfforts, undefined)
+  assert.equal(free.compat, undefined)
+  const paid = route.models.find((model) => model.id === 'claude-paid')
+  assert.deepEqual(paid.reasoningEfforts, { off: null, low: 'low', high: 'high' })
+  assert.deepEqual(paid.compat, { forceAdaptiveThinking: true })
+  const glm = route.models.find((model) => model.id === 'opencode-go/glm-5.3')
+  assert.deepEqual(glm.reasoningEfforts, { high: 'high' })
   assert.equal(buildConsoleRoute({ status: 'signed-out' }), null)
   assert.equal(buildConsoleRoute({ status: 'ok', server: 'https://console.test/console', providers: [] }), null)
+})
+
+test('consoleReasoningEfforts maps Console effort names onto DSH levels', () => {
+  assert.deepEqual(consoleReasoningEfforts(['minimal', 'low', 'medium', 'high', 'xhigh', 'max']), {
+    minimal: 'minimal', low: 'low', medium: 'medium', high: 'high', xhigh: 'xhigh', max: 'max',
+  })
+  assert.deepEqual(consoleReasoningEfforts(['none', 'high', 'off', 'bogus']), { off: null, high: 'high' })
+  assert.equal(consoleReasoningEfforts(['none']), null)
+  assert.equal(consoleReasoningEfforts([]), null)
+  assert.equal(consoleReasoningEfforts(undefined), null)
 })
 
 test('seedConsoleRoute rebuilds the selector route from the official CLI manifest', async () => {
@@ -516,6 +536,13 @@ test('seedConsoleRoute rebuilds the selector route from the official CLI manifes
         },
       },
     }))
+    await writeFile(path.join(dir, 'dsh-opencode-console-route.json'), JSON.stringify({
+      version: 1,
+      models: {
+        m1: { low: 'low', high: 'high' },
+        'opencode-go/g1': { off: null, high: 'high' },
+      },
+    }))
     const route = seedConsoleRoute({ HOME: home }, home)
     assert.equal(route.displayName, 'OpenCode Console')
     assert.equal(route.baseURL, 'https://console.test/inference/anthropic')
@@ -524,6 +551,30 @@ test('seedConsoleRoute rebuilds the selector route from the official CLI manifes
     assert.equal(route.models[0].contextWindow, 10)
     assert.equal(route.models[0].maxTokens, 5)
     assert.deepEqual(route.models[0].input, ['text'])
+    assert.deepEqual(route.models[0].reasoningEfforts, { low: 'low', high: 'high' })
+    assert.deepEqual(route.models[0].compat, { forceAdaptiveThinking: true })
+    assert.deepEqual(route.models[1].reasoningEfforts, { off: null, high: 'high' })
+    assert.equal(route.models[2].reasoningEfforts, undefined)
   })
   assert.equal(seedConsoleRoute({ HOME: '/nonexistent' }, '/nonexistent'), null)
+})
+
+test('writeConsoleRouteCache stores only models with reasoning efforts', async () => {
+  await withHome(async (home) => {
+    const route = buildConsoleRoute({
+      status: 'ok',
+      server: 'https://console.test/console',
+      providers: normalizeModels(MODELS),
+    })
+    await writeConsoleRouteCache(route, { HOME: home }, home)
+    const cached = JSON.parse(await readFile(
+      path.join(home, '.local', 'share', 'opencode-console', 'dsh-opencode-console-route.json'),
+      'utf8',
+    ))
+    assert.equal(cached.version, 1)
+    assert.deepEqual(cached.models['claude-paid'], { off: null, low: 'low', high: 'high' })
+    assert.deepEqual(cached.models['opencode-go/glm-5.3'], { high: 'high' })
+    assert.equal(cached.models['free-chat'], undefined)
+    assert.equal(cached.models['console-openai/gpt-x'], undefined)
+  })
 })

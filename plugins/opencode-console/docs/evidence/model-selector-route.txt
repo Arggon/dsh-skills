@@ -55,7 +55,7 @@ FreeUsageLimitError (Console's free-tier limit outside OpenCode).
 ------------------
 
 node --test plugins/opencode-console/tests/lib.test.mjs
-  tests 19, pass 19, fail 0
+  tests 21, pass 21, fail 0
 
 The selector route builder is covered together with the existing Console
 snapshot, credential, budget, Go, and usage-CSV tests.

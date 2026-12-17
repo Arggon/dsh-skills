@@ -27,6 +27,14 @@ sign-in and adds the part that integration does not show:
   `<provider>/<model>`, the same convention the official integration uses on
   its mixed-protocol route. The route is seeded from the CLI's last synced
   manifest at boot and replaced by each live Console snapshot.
+- **Per-model thinking effort.** Console reports each model's supported effort
+  levels (`capabilities.reasoning.effort`). The route declares them in pi-ai's
+  `reasoningEfforts`, mapping Console's `none` to DSH's `off` and keeping the
+  other names, with `compat.forceAdaptiveThinking` so the gateway receives
+  `output_config.effort`. The composer's model menu therefore shows an
+  **Effort** row with only that model's levels (DeepSeek V4.1 Flash:
+  Low/High/Max; Hy4 flash: Off/High; Flint: none), and the panel lists the
+  detected levels per model.
 
 ## Data sources
 
@@ -42,7 +50,7 @@ cross-process lock.
 | Data | Source | Notes |
 | --- | --- | --- |
 | Workspace and role | `GET /api/v2/me` | Same session endpoint Console uses |
-| Active models | `GET /api/v1/models` | Already filtered by the workspace; the panel lists tool-capable chat models and counts the rest |
+| Active models | `GET /api/v1/models` | Already filtered by the workspace; the panel lists tool-capable chat models and counts the rest; each model's `capabilities.reasoning.effort` feeds the effort selector |
 | Go usage | `GET /zen/go/v1/usage` | Rolling, weekly, and monthly percent used; 403 means no Go subscription |
 | Budgets | `GET /api/policies/current-budgets` | Spent versus limit per policy; 403 is treated as none |
 | Usage spend | `GET /api/v2/usage/export?range=7d` and `30d` | CSV aggregated to totals, daily spend, and top models; 403 is treated as unavailable |
@@ -57,6 +65,10 @@ official plugin then adds `x-opencode-session`). Registering the route
 through the shared `piAiProviders` service means the existing adapter,
 credential realm, and request headers serve it; no duplicate adapter is
 created. Model updates replace the profile and announce `llm/models-updated`.
+
+The per-model effort map is persisted with the Console data store
+(`dsh-opencode-console-route.json`) so the boot-time seed carries the last
+live levels; each live snapshot replaces them.
 
 ## Limits
 
@@ -78,7 +90,15 @@ created. Model updates replace the profile and announce `llm/models-updated`.
   workspace has no workspace policies.
 - **Free-tier models** are listed like the official routes, but Console
   limits their use outside OpenCode (the live probe returned `429
-  FreeUsageLimitError`); paid/Go models work.
+   FreeUsageLimitError`); paid/Go models work.
+- **The gateway accepts levels outside a model's Console list.** The selector
+  offers only the reported levels; the API itself answered 200 for `medium`
+  on a model that lists low/high/max. The list is guidance, not a
+  server-side guard.
+- **Effort levels at boot come from the last live map.** A model new to the
+  workspace, or a changed level list, has no selector levels until the first
+  Console fetch after boot completes; this is a startup window, not the
+  refresh interval.
 - The plugin runs no timers in the Host beyond the request cache; the panel
   and the composer chip poll only while mounted and clear their interval on
   unmount.
@@ -99,20 +119,29 @@ seconds).
 ## Verification
 
 - Unit tests (fake Console, no network):
-  `node --test plugins/opencode-console/tests/lib.test.mjs` — 19 tests
+  `node --test plugins/opencode-console/tests/lib.test.mjs` — 21 tests
   covering credential resolution, model/budget/Go normalization, CSV
-  aggregation, snapshot assembly, and the selector route.
+  aggregation, snapshot assembly, the selector route, and effort mapping.
 - End-to-end: a headless DSH run with a temporary `--patch` overlay setting
   `agent-default-model` to `opencode-console/opencode-go/deepseek-v4.1-flash`
   answered `OK`; its session log records `"provider":"opencode-console"` and
   `"model":"opencode-go/deepseek-v4.1-flash"`. The same model ID returned
-  HTTP 200 from Console's Anthropic endpoint with the route's headers.
+  HTTP 200 from Console's Anthropic endpoint with the route's headers. With
+  `reasoningEffort: high` added to the same configuration the run also
+  answered `OK`, and the session header records `"reasoningEffort":"high"`.
 - Visual selector check in an isolated omabox validation instance (scratch
   `DSH_HOME` and Console data dir, port 3099, box Chromium; the user's
   desktop and profile were not touched): the model selector showed an
   **OpenCode Console** group with all nine active models, and selecting
   DeepSeek V4.1 Flash 1214 Free there moved the checkmark to that group's
   row. Evidence: `docs/evidence/model-selector-console-group.png`.
+- Effort selector check in the same omabox instance: selecting an OpenCode
+  Console model showed the **Effort** row; for DeepSeek V4.1 Flash 1214 it
+  listed Default, Low, High, and Max. The panel listed each model's Console
+  values (Hy4 flash `none · high`, Muse Ember
+  `minimal · low · medium · high · xhigh · max`, and no line for Flint).
+  Evidence: `docs/evidence/reasoning-effort-selector.png` and
+  `docs/evidence/reasoning-efforts-panel.png`.
 - Live check against the signed-in workspace (sanitized output; no token or
   email):
   `node plugins/opencode-console/tests/live.mjs`.
@@ -121,6 +150,8 @@ seconds).
   `docs/evidence/console-panel-models-billing.png`,
   `docs/evidence/composer-chip.png`, and
   `docs/evidence/sidebar-entry.png`; the selector group is in
-  `docs/evidence/model-selector-console-group.png`.
+  `docs/evidence/model-selector-console-group.png`; the effort selector and
+  panel are in `docs/evidence/reasoning-effort-selector.png` and
+  `docs/evidence/reasoning-efforts-panel.png`.
 - The full Console feature/API research, including the live values and the
   unverified items, is in `docs/RESEARCH.md`.

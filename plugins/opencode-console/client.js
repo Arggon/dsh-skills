@@ -82,6 +82,7 @@ window.__ModuleLoader__.load({
       reasoning: 'Reasoning',
       image: 'Image',
       modelMeta: '{context} context · {output} output',
+      modelEfforts: 'Efforts: {efforts}',
       billing: 'Billing',
       billingNote: 'The Console API does not expose the prepaid credit balance; open Console Activity, then Billing.',
       billingLink: 'Open Console Activity',
@@ -145,6 +146,7 @@ window.__ModuleLoader__.load({
       reasoning: 'Razonamiento',
       image: 'Imagen',
       modelMeta: '{context} contexto · {output} salida',
+      modelEfforts: 'Esfuerzos: {efforts}',
       billing: 'Facturación',
       billingNote: 'La API de Console no expone el saldo prepago de créditos; abrí Actividad de Console y luego Facturación.',
       billingLink: 'Abrir actividad de Console',
@@ -400,6 +402,9 @@ window.__ModuleLoader__.load({
           context: model.contextWindow ? formatTokens(model.contextWindow) : '—',
           output: model.maxTokens ? formatTokens(model.maxTokens) : '—',
         })),
+        Array.isArray(model.efforts) && model.efforts.length > 0
+          ? h(Muted, null, t('modelEfforts', { efforts: model.efforts.join(' · ') }))
+          : null,
       );
     }
 

@@ -8,14 +8,14 @@
  */
 import { execFile } from 'node:child_process'
 import { readFileSync } from 'node:fs'
-import { access, readFile } from 'node:fs/promises'
+import { access, mkdir, readFile, writeFile } from 'node:fs/promises'
 import os from 'node:os'
 import path from 'node:path'
 import { promisify } from 'node:util'
 
 const execFileAsync = promisify(execFile)
 
-export const VERSION = '0.2.0'
+export const VERSION = '0.3.0'
 export const DEFAULT_SERVER = 'https://opencode.ai/console'
 export const DEFAULT_TTL_MS = 60_000
 const REFRESH_MARGIN_MS = 5 * 60_000
@@ -415,6 +415,77 @@ export function summarizeUsageCsv(text) {
  * use `<provider>/<model>`, the same convention the official Console DSH
  * integration uses on its mixed-protocol route.
  */
+const CONSOLE_THINKING_LEVELS = new Set(['off', 'minimal', 'low', 'medium', 'high', 'xhigh', 'max'])
+
+/**
+ * Translate Console's per-model effort vocabulary into pi-ai's
+ * `reasoningEfforts` map. Console spells "no thinking" as "none", while DSH
+ * spells it "off" with an empty wire value so pi-ai sends the protocol's own
+ * instruction; every other level already shares DSH's name. Unknown values are
+ * ignored, and a model with only "none" declares nothing.
+ */
+export function consoleReasoningEfforts(efforts) {
+  if (!Array.isArray(efforts)) return null
+  const levels = {}
+  for (const effort of efforts) {
+    if (typeof effort !== 'string' || !effort) continue
+    const level = effort === 'none' ? 'off' : effort
+    if (!CONSOLE_THINKING_LEVELS.has(level)) continue
+    levels[level] = level === 'off' ? null : effort
+  }
+  return Object.keys(levels).some((level) => level !== 'off') ? levels : null
+}
+
+const ROUTE_CACHE = 'dsh-opencode-console-route.json'
+
+function sanitizeReasoningEfforts(value) {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) return null
+  const levels = {}
+  for (const [level, wire] of Object.entries(value)) {
+    if (!CONSOLE_THINKING_LEVELS.has(level)) continue
+    if (level === 'off') {
+      if (wire === null) levels.off = null
+      continue
+    }
+    if (typeof wire === 'string' && wire) levels[level] = wire
+  }
+  return Object.keys(levels).some((level) => level !== 'off') ? levels : null
+}
+
+function routeCachePath(env, home) {
+  return path.join(consoleDataRoot(env, home), ROUTE_CACHE)
+}
+
+/** Read the last live route's per-model effort map for the boot-time seed. */
+export function readConsoleRouteCache(env = process.env, home = env.HOME || os.homedir()) {
+  try {
+    const parsed = JSON.parse(readFileSync(routeCachePath(env, home), 'utf8'))
+    return parsed && typeof parsed === 'object' ? parsed : null
+  } catch {
+    return null
+  }
+}
+
+/**
+ * Persist the live route's effort maps beside the Console store so the next
+ * DSH boot can seed models with their levels before the first fetch finishes.
+ * Best effort: the file contains no credentials or model data beyond efforts.
+ */
+export async function writeConsoleRouteCache(route, env = process.env, home = env.HOME || os.homedir()) {
+  try {
+    const models = {}
+    for (const model of route?.models ?? []) {
+      const efforts = sanitizeReasoningEfforts(model.reasoningEfforts)
+      if (efforts !== null) models[model.id] = efforts
+    }
+    const dir = consoleDataRoot(env, home)
+    await mkdir(dir, { recursive: true })
+    await writeFile(routeCachePath(env, home), JSON.stringify({ version: 1, models }))
+  } catch {
+    // The cache only accelerates boot; losing it must never break the plugin.
+  }
+}
+
 export function buildConsoleRoute(snapshot) {
   if (!snapshot || snapshot.status !== 'ok' || !Array.isArray(snapshot.providers)) return null
   let origin = 'https://opencode.ai'
@@ -437,6 +508,13 @@ export function buildConsoleRoute(snapshot) {
       if (typeof model.contextWindow === 'number') entry.contextWindow = model.contextWindow
       if (typeof model.maxTokens === 'number') entry.maxTokens = model.maxTokens
       if (Array.isArray(model.input) && model.input.length > 0) entry.input = model.input
+      const reasoningEfforts = consoleReasoningEfforts(model.efforts)
+      if (reasoningEfforts !== null) {
+        entry.reasoningEfforts = reasoningEfforts
+        // pi-ai only dispatches thinking levels as `output_config.effort` on
+        // an adaptive-thinking Anthropic route; Console's gateway accepts it.
+        entry.compat = { forceAdaptiveThinking: true }
+      }
       models.push(entry)
     }
   }
@@ -461,6 +539,7 @@ export function seedConsoleRoute(env = process.env, home = env.HOME || os.homedi
     const manifest = JSON.parse(readFileSync(path.join(consoleDataRoot(env, home), 'deepseek-harness.json'), 'utf8'))
     const routes = manifest?.routes
     if (!routes || typeof routes !== 'object' || Array.isArray(routes)) return null
+    const cache = readConsoleRouteCache(env, home)
     const models = []
     const seen = new Set()
     let origin = 'https://opencode.ai'
@@ -483,6 +562,11 @@ export function seedConsoleRoute(env = process.env, home = env.HOME || os.homedi
         if (typeof model.contextWindow === 'number') entry.contextWindow = model.contextWindow
         if (typeof model.maxTokens === 'number') entry.maxTokens = model.maxTokens
         if (Array.isArray(model.input) && model.input.length > 0) entry.input = model.input
+        const cachedEfforts = sanitizeReasoningEfforts(cache?.models?.[id])
+        if (cachedEfforts !== null) {
+          entry.reasoningEfforts = cachedEfforts
+          entry.compat = { forceAdaptiveThinking: true }
+        }
         models.push(entry)
       }
     }

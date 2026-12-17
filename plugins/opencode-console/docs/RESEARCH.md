@@ -88,6 +88,9 @@ operations at the time of research).
   - syncs workspace config every 60 seconds and refetches models / rewrites
     the home patch when the workspace `providers` hash or the CLI version
     changes (DSH HMR recomposes the running host).
+  - declares no per-model `reasoningEfforts` on its route profiles (the
+    manifest routes carry id, name, capacity, and input only), so DSH shows
+    no Effort row for those models.
 
 Live check: the `opencode-console` row is active in the running DSH, its
 `console_watch_*` tools are present, and the effective model routes are the
@@ -107,6 +110,9 @@ workspace's (3 `opencode` chat models + 6 `opencode-go` chat models).
   workspace edits (enable/disable a model, add a connection) that hash
   changes and the official plugin refreshes. A model-list refresh that does
   not change `providers` is not fetched until the next change.
+- **No per-model effort metadata.** `/api/v1/models` reports each model's
+  `capabilities.reasoning.effort`, but the official route profiles omit it,
+  so DSH offers no effort choice for Console models.
 
 ## What this plugin adds
 
@@ -140,6 +146,18 @@ official plugin. It reads the same sign-in and Console API:
   CLI's `deepseek-harness.json` manifest at boot and replaced by each live
   snapshot, announcing `llm/models-updated`. The official `opencode` and
   `opencode-go` routes are not touched.
+- **Per-model thinking effort.** Console's `capabilities.reasoning.effort`
+  lists each model's levels (deepseek-v4.1-flash: low/high/max; hy4-flash:
+  none/high; muse-ember: minimal/low/medium/high/xhigh/max; flint: none).
+  The route turns them into pi-ai `reasoningEfforts` (Console `none` → DSH
+  `off: null`; the other names stay), and sets
+  `compat.forceAdaptiveThinking: true`, which makes pi-ai's Anthropic
+  provider send `thinking: {type: adaptive}` plus `output_config.effort` on
+  the Console gateway. The composer's model menu therefore shows an
+  **Effort** row with only that model's levels; the panel prints the detected
+  list. The effort map persists at
+  `<Console data root>/dsh-opencode-console-route.json` so the boot-time
+  seed has levels before the first fetch.
 
 States handled: signed out (hint to run the Console setup/login), expired
 session, unreachable Console, per-source failures (`warnings` plus a
@@ -175,8 +193,25 @@ At capture time (2026-12-17), with the owner sign-in:
   `docs/evidence/model-selector-console-group.png`. The capture also showed
   the panel with Go 7% / 98% / 49%, no budgets, and $88.72 / $160.47 spend
   for 7/30 days; meter and spend values move with usage.
+- Thinking efforts: `/api/v1/models` reported per-model
+  `capabilities.reasoning.effort` (deepseek-v4.1-flash `low,high,max`;
+  hy4-flash `none,high`; muse-ember
+  `minimal,low,medium,high,xhigh,max`; flint none). Gateway probes with
+  `thinking: adaptive` and `output_config.effort` returned 200 for low,
+  high, max, minimal, xhigh, and none (also `thinking: disabled`); `medium`
+  on a model that does not list it also returned 200. A headless DSH run
+  with `agent-default-model.reasoningEffort: high` answered `OK`; the session
+  header records `"reasoningEffort":"high"`. Without the boot effort cache
+  the same run fails with `UNSUPPORTED_REASONING_EFFORT` while the first
+  fetch is in flight, which is why the map is persisted.
+- Effort UI: the isolated DSH instance in omabox showed the **Effort** row
+  with Default/Low/High/Max for Console DeepSeek V4.1 Flash 1214; the panel
+  lists each model's levels (Hy4 `none · high`, Muse Ember `minimal…max`,
+  Flint no effort line). Evidence:
+  `docs/evidence/reasoning-effort-selector.png` and
+  `docs/evidence/reasoning-efforts-panel.png`.
 - Unit suite: `node --test plugins/opencode-console/tests/lib.test.mjs`
-  (19 tests, fake Console).
+  (21 tests, fake Console).
 - Live check: `node plugins/opencode-console/tests/live.mjs` (sanitized
   snapshot; no token/email printed).
 
@@ -198,3 +233,10 @@ At capture time (2026-12-17), with the owner sign-in:
   rather than `opencode`/`opencode-go`, so existing provider rules written
   for those IDs do not automatically apply to it. Server-side budgets, Go
   limits, and model access still apply.
+- The gateway does not enforce a model's listed effort set: `medium` on
+  deepseek-v4.1-flash (listed low/high/max) returned 200 with thinking. The
+  selector's levels are therefore Console guidance, not a server-side bound.
+- pi-ai 1.10's `AnthropicEffort` type does not name `minimal` or `none`; DSH
+  passes the mapped string at runtime and the Console gateway accepted both
+  (`none` is mapped to `off`, so pi-ai sends disabled thinking). A future
+  pi-ai release that validates levels could reject `minimal`.

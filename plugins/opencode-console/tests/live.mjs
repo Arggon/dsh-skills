@@ -27,6 +27,7 @@ if (snapshot.status !== 'ok') {
         maxTokens: model.maxTokens,
         input: model.input,
         reasoning: model.reasoning,
+        efforts: model.efforts,
         free: model.free,
       })),
     })),
