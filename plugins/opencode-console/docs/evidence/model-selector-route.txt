@@ -1,0 +1,79 @@
+Model selector route verification (2026-12-17)
+================================================
+
+Goal: an additive "OpenCode Console" group in DSH's model selector, without
+changing the official opencode/opencode-go routes or the current default
+model.
+
+1. Headless DSH run through the new route
+-----------------------------------------
+
+The web profile was not modified. A temporary overlay inserted this plugin
+and set the default model to the new route:
+
+  - id: agent-default-model
+    config:
+      provider: opencode-console
+      model: opencode-go/deepseek-v4.1-flash
+
+Command:
+
+  node apps/cli/lib/bin.js --profile headless \
+    --patch <worktree>/.tmp/headless-route-test.yml \
+    "Reply with the single word OK. Do not call any tools."
+
+stdout:  OK
+stderr:  (empty)
+exit:    0
+
+Headless session log
+(~/.dsh/sessions/.../session-28acda60-7e76-4cfd-b983-348ad5416966/session.v4.jsonl.zstd):
+
+  "provider":"opencode-console"  7 times
+  "model":"opencode-go/deepseek-v4.1-flash"  7 times
+
+So DSH resolved the new route and served the request through it.
+
+2. Console inference probe for the route's contract
+---------------------------------------------------
+
+POST https://opencode.ai/inference/anthropic/v1/messages
+Authorization: Bearer <Console session token, redacted>
+anthropic-version: 2023-06-01
+x-opencode-plugin: dsh-opencode-console/0.2.0
+x-opencode-session: ses_probe_route_001
+
+{"model":"opencode-go/deepseek-v4.1-flash","max_tokens":16,
+ "messages":[{"role":"user","content":"Reply with the single word OK."}]}
+
+Response: HTTP 200, message text "OK".
+
+Free-model probe: deepseek-v4.1-flash-free returned HTTP 429
+FreeUsageLimitError (Console's free-tier limit outside OpenCode).
+
+3. Automated tests
+------------------
+
+node --test plugins/opencode-console/tests/lib.test.mjs
+  tests 21, pass 21, fail 0
+
+The selector route builder is covered together with the existing Console
+snapshot, credential, budget, Go, and usage-CSV tests.
+
+4. Visual check in omabox
+-------------------------
+
+To leave the user's desktop and running DSH untouched, an isolated DSH
+instance was started on 127.0.0.1:3099 with its own DSH_HOME and a copy of
+the Console data dir, then opened in a Chromium window inside an omabox box.
+
+  - The model selector showed the group "OpenCode Console" with the nine
+    active models (3 opencode + 6 opencode-go).
+  - Selecting "DeepSeek V4.1 Flash 1214 Free" there put the checkmark on
+    that row under "OpenCode Console", not under the official "Default /
+    OpenCode" group (both groups list a model with that name).
+  - The plugin panel in the same instance showed Go 7% rolling / 98% weekly
+    / 49% monthly, no budget policies, $88.72 (7 days) and $160.47 (30 days),
+    and the active models.
+
+Evidence: docs/evidence/model-selector-console-group.png.

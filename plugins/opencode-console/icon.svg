@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36" role="img" aria-label="OpenCode Console">
+  <rect x="3" y="3" width="30" height="30" rx="8" fill="#12202e"/>
+  <path d="M9 24a9 9 0 1 1 18 0" fill="none" stroke="#5aa9ff" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M18 24l4.5-5" fill="none" stroke="#34b37a" stroke-width="2.4" stroke-linecap="round"/>
+  <circle cx="18" cy="24" r="2.2" fill="#d9ecff"/>
+</svg>

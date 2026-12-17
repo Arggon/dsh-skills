@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Uso de OpenCode Console",
+    "description": "Muestra los modelos activos del workspace de OpenCode Console, los medidores de uso de Go, los presupuestos y el gasto de uso en un panel nativo y un indicador junto al compositor. Reutiliza la sesión del plugin oficial @opencode/console; el saldo prepago de créditos queda en Console Billing.",
+    "detail": "docs/DETAIL.md"
+  }
+}

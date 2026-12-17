@@ -8,7 +8,7 @@
 set -euo pipefail
 
 REPO="${REPO:-Arggon/dsh-skills}"
-CHECK_CONTEXT="validate / validate-skills"
+CHECK_CONTEXT="validate-skills"
 RULESET_NAME="Protect main branch"
 TAG_RULESET_NAME="Protect tags"
 
@@ -80,7 +80,7 @@ JSON
 
 classic_payload=$(cat <<JSON
 {
-  "required_status_checks": {"strict": true, "contexts": ["${CHECK_CONTEXT}"], "checks": [{"context": "${CHECK_CONTEXT}", "app_id": 15368}]},
+  "required_status_checks": {"strict": true, "checks": [{"context": "${CHECK_CONTEXT}", "app_id": 15368}]},
   "enforce_admins": true,
   "required_pull_request_reviews": {"dismiss_stale_reviews": false, "require_code_owner_reviews": false, "required_approving_review_count": 0, "require_last_push_approval": false},
   "restrictions": null,

@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "OpenCode Console usage",
+    "description": "Shows the OpenCode Console workspace's active models, Go usage meters, budget policies, and usage spend in a native panel and composer indicator. Reuses the official @opencode/console sign-in; the prepaid credit balance stays in Console Billing.",
+    "detail": "docs/DETAIL.md"
+  }
+}
