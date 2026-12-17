@@ -1,0 +1,70 @@
+Reasoning effort detection and selector verification (2026-12-17)
+=================================================================
+
+Console sources
+---------------
+
+GET /api/v1/models exposes per model capabilities.reasoning.effort.
+Live values (owner workspace, 2026-12-17):
+
+  opencode/deepseek-v4.1-flash-free        low, high, max
+  opencode/flint-v1.1-free                 (none listed)
+  opencode/muse-ember-1.1-free             minimal, low, medium, high, xhigh, max
+  opencode-go/beam-contributor             low, medium, high, xhigh, max
+  opencode-go/deepseek-v4.1-flash          low, high, max
+  opencode-go/glm-5.3                      low, high, max
+  opencode-go/hy4-flash                    none, high
+  opencode-go/muse-ember-1.1               minimal, low, medium, high, xhigh, max
+  opencode-go/subq-savant-1.4-free         low, high, max
+
+DSH mapping
+-----------
+
+The additive opencode-console route declares per model:
+  reasoningEfforts = { <Console effort>: <same value>, none -> off: null }
+  compat.forceAdaptiveThinking = true (so pi-ai sends output_config.effort)
+A model with no effort list declares no reasoningEfforts.
+The last live map is cached at
+~/.local/share/opencode-console/dsh-opencode-console-route.json and used by
+the boot-time seed.
+
+Gateway probes (POST /inference/anthropic/v1/messages, model
+opencode-go/deepseek-v4.1-flash unless noted, thinking: adaptive,
+output_config.effort = X):
+  low 200, high 200, max 200
+  opencode-go/muse-ember-1.1 minimal 200, xhigh 200
+  opencode-go/hy4-flash none (adaptive) 200, thinking: disabled 200
+  medium on deepseek-v4.1-flash (not listed) 200
+The gateway accepts levels outside the model's Console list; the selector
+offers only the levels Console reports.
+
+End-to-end headless DSH
+-----------------------
+
+Temporary overlay (not the web profile) inserted the plugin and set:
+  agent-default-model: {provider: opencode-console,
+    model: opencode-go/deepseek-v4.1-flash, reasoningEffort: high}
+Run: dsh --profile headless --patch <overlay> "Reply with the single word OK..."
+stdout: OK, exit 0.
+Session header config: {"provider":"opencode-console",
+  "model":"opencode-go/deepseek-v4.1-flash","reasoningEffort":"high"}.
+The seed needed the effort cache: without the cached map the same run failed
+with UNSUPPORTED_REASONING_EFFORT while the first Console fetch was in flight.
+
+Visual selector check (omabox, isolated DSH instance)
+------------------------------------------------------
+
+Scratch DSH_HOME + copied Console data dir, port 3099, Chromium in an omabox
+box; the user's desktop and profile were not touched.
+
+- Selecting an OpenCode Console model showed the new "Effort" row in the
+  DSH model menu. Its pane listed Default, Low, High, Max for
+  DeepSeek V4.1 Flash 1214 (Console model, efforts low/high/max).
+  Evidence: docs/evidence/reasoning-effort-selector.png.
+- The plugin panel shows the Console-detected list per model, including
+  Hy4 flash "none · high", Muse Ember "minimal · low · medium · high · xhigh
+  · max", and no efforts line for Flint (no levels listed).
+  Evidence: docs/evidence/reasoning-efforts-panel.png.
+
+Unit tests: node --test plugins/opencode-console/tests/lib.test.mjs
+  tests 21, pass 21, fail 0
